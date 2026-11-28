@@ -64,6 +64,8 @@ class ScenarioChunk:
         self.is_target = torch.tensor([r["is_target_key"] for r in rows_o], device=device)
         self.sc_idx = torch.tensor(sc_idx, device=device)
         wp = [sc["value_pos"][sc["changed"]] for sc in scenarios]
+        self.key_pos1 = torch.tensor([sc["key_pos"][sc["changed"]] for sc in scenarios], device=device)
+        self.value_pos1 = torch.tensor(wp, device=device)
         self.write_pos = torch.tensor(wp, device=device)[self.sc_idx]
         # one sequence per scenario: the target-key query (sources and AtP use these)
         tsel = self.is_target.nonzero().squeeze(1)
@@ -79,6 +81,24 @@ class ScenarioChunk:
 
     def groups(self, group_by):
         return self.changed_key if group_by == "key" else self.changed_slot
+
+
+def aligned_alpha(fam, ch: ScenarioChunk, with_key: bool) -> torch.Tensor | None:
+    """Token-aligned selection: the changed write's value (and key) token positions, all heads."""
+    if isinstance(fam, MultiLayer):
+        parts = [aligned_alpha(f, ch, with_key) for f in fam.fams]
+        return None if any(p is None for p in parts) else torch.cat(parts, 1)
+    if fam.name not in ("kv_pos", "kv_head_pos"):
+        return None
+    T = fam.T
+    a = torch.zeros(ch.S, T, device=ch.idx.device)
+    ar = torch.arange(ch.S, device=a.device)
+    a[ar, ch.value_pos1] = 1.0
+    if with_key:
+        a[ar, ch.key_pos1] = 1.0
+    if fam.name == "kv_head_pos":
+        a = a[:, None, :].expand(ch.S, fam.model.config.n_head, T).reshape(ch.S, -1)
+    return a
 
 
 def answer_logits(model, idx, qpos):
@@ -172,6 +192,11 @@ def eval_family(model, fam, ch: ScenarioChunk, fitted, budgets, rng, base_logits
     run(ones, "orig", "sham", C)
     run(ones, "cf", "whole", C)
     run(ones, "zero", "whole_ablation", C)
+    for nm, wk in (("aligned_value", False), ("aligned_key_value", True)):
+        a = aligned_alpha(fam, ch, wk)
+        if a is not None:
+            run(a, "cf", nm, int(a[0].sum().item()))
+            run(a, "zero", nm + "_ablation", int(a[0].sum().item()))
     groups = ch.groups(fam.group_by)
     g_glob = fitted["global_"].to(dev)[None].expand(ch.S, C)
     g_grp = torch.stack([fitted["group"].get(int(g), fitted["global_"]) for g in groups]).to(dev)

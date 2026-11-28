@@ -5,3 +5,6 @@ Consider using tensor.detach() first. (Triggered internally at /Users/runner/wor
   rec = dict(step=step, train_loss=float(loss), val_loss=s["loss"], val_acc=s["accuracy"],
 [step 250] train_loss=2.2349 val_loss=2.0477 val_acc=0.3590 by_task={'interference': 0.439, 'overwrite': 0.277, 'recall': 0.364} t=88s
 [step 500] train_loss=1.3869 val_loss=1.3319 val_acc=0.5400 by_task={'interference': 0.678, 'overwrite': 0.47, 'recall': 0.511} t=181s
+[step 750] train_loss=0.7994 val_loss=0.7651 val_acc=0.7100 by_task={'interference': 0.87, 'overwrite': 0.659, 'recall': 0.66} t=285s
+[step 1000] train_loss=0.4398 val_loss=0.6957 val_acc=0.7290 by_task={'interference': 0.9, 'overwrite': 0.659, 'recall': 0.684} t=463s
+[step 1250] train_loss=0.4402 val_loss=0.5752 val_acc=0.7710 by_task={'interference': 0.916, 'overwrite': 0.754, 'recall': 0.71} t=657s

@@ -1,0 +1,28 @@
+# Small-scale pilot: which trained runs to analyse and how.
+defaults: [data.yaml]
+run_dir: results/pilot
+archs: [bdh, transformer, linear_attention]
+seeds: [0]
+models:                      # per-architecture training configs
+  bdh: configs/bdh.yaml
+  transformer: configs/transformer.yaml
+  linear_attention: configs/linear_attention.yaml
+train_overrides: {}          # merged into every model's train: block
+model_overrides: {}          # per-arch model overrides, e.g. {bdh: {n_layer: 4}}
+analysis:
+  device: auto
+  n_train_scenarios: 1000   # probes are fitted on these (cf_train prefixes) only
+  n_test_scenarios: 300
+  n_transfer: 300
+  probe_steps: 300
+  topk: [1, 4, 16, 64, 256]
+  n_random_subsets: 3
+  topk_resid: true
+interventions:
+  device: auto
+  seed: 0
+  scenarios_per_batch: 16
+  n_fit: 500                # cf_train scenarios used to fit component rankings
+  n_cf_val: 300             # budget/setting selection
+  n_cf_test: 300            # reported results
+  families: null            # null = all; or e.g. [state_rows, kv_pos]

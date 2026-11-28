@@ -5,3 +5,5 @@ __pycache__/
 checkpoints/
 results/**/*.pt
 .pytest_cache/
+results/smoke/
+results/pilot/**/last.pt
