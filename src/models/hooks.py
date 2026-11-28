@@ -81,6 +81,20 @@ def rope_rotate(phases: torch.Tensor, v: torch.Tensor) -> torch.Tensor:
     return (v * torch.cos(phases)).to(v.dtype) + (v_rot * torch.sin(phases)).to(v.dtype)
 
 
+def rope_phasor(phases: torch.Tensor) -> torch.Tensor:
+    """Complex unit phasors for one member of each rotation pair (pairs share a frequency)."""
+    ph = (phases[..., ::2] % 1) * (2 * torch.pi)
+    return torch.polar(torch.ones_like(ph), ph)
+
+
+def rope_apply(phasor: torch.Tensor, v: torch.Tensor) -> torch.Tensor:
+    """Same result as ``rope_rotate`` (out[2i] = a cos - b sin, out[2i+1] = b cos + a sin) but
+    computed as a complex multiplication, which is ~4x faster on MPS."""
+    shp = v.shape
+    vc = torch.view_as_complex(v.float().contiguous().view(*shp[:-1], shp[-1] // 2, 2))
+    return torch.view_as_real(vc * phasor).view(shp).to(v.dtype)
+
+
 def rope_freqs(n: int, theta: float) -> torch.Tensor:
     """Upstream BDH ``get_freqs`` (quantized so both members of a pair share a frequency)."""
     q = (torch.arange(0, n, 1, dtype=torch.float32) / 2).floor() * 2

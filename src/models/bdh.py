@@ -29,7 +29,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from .hooks import HookedModel, prefix_mask, rope_freqs, rope_rotate
+from .hooks import HookedModel, prefix_mask, rope_apply, rope_freqs, rope_phasor
 
 
 @dataclasses.dataclass
@@ -81,14 +81,17 @@ class BDH(HookedModel):
         x = self.site("embed", x)
 
         phases = torch.arange(T, device=idx.device, dtype=torch.float32).view(1, 1, -1, 1) * self.attn.freqs
+        phasor = rope_phasor(phases)
         bidx = torch.arange(B, device=idx.device)
+        # (B,1,T,D) @ (nh,D,N) computed as one flat matmul (identical result, much faster on MPS)
+        enc = self.encoder.permute(1, 0, 2).reshape(D, nh * N)
 
         for l in range(C.n_layer):
             x = self.site(f"L{l}.resid_pre", x)
-            x_sparse = F.relu(x @ self.encoder)  # B, nh, T, N
+            x_sparse = F.relu(x.reshape(B * T, D) @ enc).view(B, T, nh, N).transpose(1, 2)  # B, nh, T, N
             x_sparse = self.site(f"L{l}.x_sparse", x_sparse)
 
-            QR = rope_rotate(phases, x_sparse)
+            QR = rope_apply(phasor, x_sparse)
             KR = self.site(f"L{l}.attn_k", QR)  # identity unless patched: K is Q upstream
             Vv = self.site(f"L{l}.attn_v", x)  # B, 1, T, D
             yKV = (QR @ KR.mT).tril(diagonal=-1) @ Vv  # B, nh, T, D
@@ -103,7 +106,7 @@ class BDH(HookedModel):
 
             yKV = self.site(f"L{l}.attn_out", yKV)
             yKV = self.ln(yKV)
-            y_sparse = F.relu(yKV @ self.encoder_v)
+            y_sparse = F.relu(torch.bmm(yKV.transpose(0, 1).reshape(nh, B * T, D), self.encoder_v)).view(nh, B, T, N).transpose(0, 1)
             y_sparse = self.site(f"L{l}.y_sparse", y_sparse)
             xy_sparse = x_sparse * y_sparse  # B, nh, T, N
             xy_sparse = self.site(f"L{l}.xy_sparse", xy_sparse)

@@ -1,0 +1,5 @@
+# Official BDH-GPU architecture (adapted, instrumented). ~3.16M params.
+defaults: [data.yaml, train_defaults.yaml]
+name: bdh
+model: {arch: bdh, n_layer: 6, n_embd: 128, n_head: 4, mlp_internal_dim_multiplier: 64, dropout: 0.0}
+out_dir: results/pilot/bdh/seed0
