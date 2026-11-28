@@ -119,6 +119,7 @@ def main():
     valid_groups = sorted(g for g, rs in by_group.items() if len(rs) == 4 and all(r["valid"] for r in rs))
     print(f"valid balanced groups: {len(valid_groups)} / {len(by_group)}", flush=True)
     sel = [gens[(g, c)] for g in valid_groups for c in CONDITIONS]
+    write_jsonl(out / "selected.jsonl", sel)
 
     # ------------------------------------------------------- 4. activations
     if model is None:
