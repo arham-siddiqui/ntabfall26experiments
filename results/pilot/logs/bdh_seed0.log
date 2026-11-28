@@ -1,0 +1,7 @@
+[data] built splits in 2.5s: test=2000, val=2000, heldout_length=1000, heldout_composition=1000, heldout_kv=1000, train=30000
+[model] bdh params=3,159,040 device=mps
+/Users/arhamsiddiqui/Desktop/ntabfall26experiments/bdh-mech-interp/src/training/trainer.py:132: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:837.)
+  rec = dict(step=step, train_loss=float(loss), val_loss=s["loss"], val_acc=s["accuracy"],
+[step 250] train_loss=2.2349 val_loss=2.0477 val_acc=0.3590 by_task={'interference': 0.439, 'overwrite': 0.277, 'recall': 0.364} t=88s
+[step 500] train_loss=1.3869 val_loss=1.3319 val_acc=0.5400 by_task={'interference': 0.678, 'overwrite': 0.47, 'recall': 0.511} t=181s

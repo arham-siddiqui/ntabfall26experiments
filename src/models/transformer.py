@@ -106,6 +106,28 @@ class Transformer(HookedModel):
             out = out.index_put((bidx[:, None].expand(B, H), hidx, qpos[:, None].expand(B, H)), yq)
         return out
 
+    def readout(self, q, k, v, qpos):
+        """Attention output at ``qpos`` (B,H,dh) from full q,k,v (B,H,T,dh), attending to s <= qpos.
+
+        Used for query-only memory patching: the query reads a (patched) KV cache while all
+        prefix positions keep their original computation. Matches the parallel forward exactly
+        when k, v are unpatched (tested)."""
+        c = self.config
+        B, H, T, dh = q.shape
+        bidx = torch.arange(B, device=q.device)
+        phases = torch.arange(T, device=q.device, dtype=torch.float32).view(1, 1, -1, 1) * self.freqs
+        mask = (torch.arange(T, device=q.device)[None, :] <= qpos[:, None])[:, None, :]  # B,1,T
+        if c.attention == "softmax":
+            qr, kr = rope_rotate(phases, q), rope_rotate(phases, k)
+            s = torch.einsum("bhd,bhtd->bht", qr[bidx, :, qpos], kr) / dh**0.5
+            s = s.masked_fill(~mask, float("-inf")).softmax(-1)
+            return torch.einsum("bht,bhtd->bhd", s, v)
+        qf, kf = F.elu(q) + 1, F.elu(k) + 1
+        qr, kr = rope_rotate(phases, qf), rope_rotate(phases, kf)
+        num = torch.einsum("bhd,bhtd->bht", qr[bidx, :, qpos], kr).masked_fill(~mask, 0.0)
+        den = torch.einsum("bhd,bhtd->bht", qf[bidx, :, qpos], kf).masked_fill(~mask, 0.0).sum(-1, keepdim=True)
+        return torch.einsum("bht,bhtd->bhd", num, v) / (den + c.eps)
+
     def forward(self, idx, qpos=None):
         c = self.config
         B, T = idx.shape

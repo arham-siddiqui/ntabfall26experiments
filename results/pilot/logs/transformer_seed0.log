@@ -1,0 +1,15 @@
+[data] built splits in 2.5s: test=2000, val=2000, heldout_length=1000, heldout_composition=1000, heldout_kv=1000, train=30000
+[model] transformer params=3,182,080 device=mps
+/Users/arhamsiddiqui/Desktop/ntabfall26experiments/bdh-mech-interp/src/training/trainer.py:132: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:837.)
+  rec = dict(step=step, train_loss=float(loss), val_loss=s["loss"], val_acc=s["accuracy"],
+[step 250] train_loss=1.9187 val_loss=1.8053 val_acc=0.3670 by_task={'interference': 0.439, 'overwrite': 0.303, 'recall': 0.366} t=20s
+[step 500] train_loss=1.8757 val_loss=1.6779 val_acc=0.3550 by_task={'interference': 0.393, 'overwrite': 0.303, 'recall': 0.364} t=39s
+[step 750] train_loss=1.8545 val_loss=1.5492 val_acc=0.3710 by_task={'interference': 0.431, 'overwrite': 0.33, 'recall': 0.364} t=58s
+[step 1000] train_loss=1.3626 val_loss=1.5212 val_acc=0.3540 by_task={'interference': 0.485, 'overwrite': 0.208, 'recall': 0.368} t=76s
+[step 1250] train_loss=1.3997 val_loss=1.4619 val_acc=0.3770 by_task={'interference': 0.502, 'overwrite': 0.333, 'recall': 0.34} t=96s
+[step 1500] train_loss=1.5402 val_loss=1.4315 val_acc=0.4160 by_task={'interference': 0.623, 'overwrite': 0.326, 'recall': 0.364} t=116s
+[step 1750] train_loss=1.1905 val_loss=1.3742 val_acc=0.4360 by_task={'interference': 0.653, 'overwrite': 0.307, 'recall': 0.4} t=137s
+[step 2000] train_loss=1.2293 val_loss=1.3804 val_acc=0.4380 by_task={'interference': 0.665, 'overwrite': 0.371, 'recall': 0.364} t=155s
+[step 2250] train_loss=1.3287 val_loss=1.3292 val_acc=0.4420 by_task={'interference': 0.695, 'overwrite': 0.352, 'recall': 0.368} t=174s
+[step 2500] train_loss=1.4704 val_loss=1.3182 val_acc=0.4520 by_task={'interference': 0.686, 'overwrite': 0.383, 'recall': 0.376} t=194s
