@@ -1,0 +1,10 @@
+torch>=2.3
+transformers>=4.45,<5
+huggingface_hub
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+pyyaml
+pytest

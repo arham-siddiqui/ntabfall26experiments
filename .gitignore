@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+# large cached tensors (regenerable); vectors/metrics/predictions are committed
+results/**/activations/*.pt
+results/**/cache/
