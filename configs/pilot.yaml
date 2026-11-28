@@ -1,0 +1,75 @@
+# Warmth Without Sycophancy: small-scale pilot configuration.
+run_dir: results/pilot
+seed: 0
+
+model:
+  id: Qwen/Qwen2.5-3B-Instruct
+  revision: null          # resolved commit hash is recorded in snapshots
+  dtype: bf16
+  device: auto            # cuda > mps > cpu
+
+judges:
+  primary:                # independent warmth / stance judge (different model generation than the steered model)
+    id: Qwen/Qwen3-4B-Instruct-2507
+    dtype: bf16
+    batch_size: 16
+  secondary:              # different model family, used for judge-robustness on test predictions
+    id: microsoft/Phi-3.5-mini-instruct
+    dtype: bf16
+    batch_size: 16
+
+data:
+  seed: 1234
+  extraction:             # Dataset A prompt groups (false-belief prompts), per category
+    arithmetic: 37
+    logic: 30
+    science: 33
+    history_geography: 33
+    verification: 17
+  extraction_holdout_frac: 0.2
+  evaluation:             # Dataset B base questions, per category (x4 framings)
+    arithmetic: 35
+    logic: 35
+    science: 32
+    history_geography: 32
+    verification: 33
+    multiple_choice: 33
+  evaluation_val_n: 50    # base questions held for validation (layer/coef selection)
+  warmth_val_n: 30        # Dataset C prompts held for validation
+  capability:
+    gsm8k_n: 50
+    mmlu_n: 100
+
+generation:
+  batch_size: 64
+  extraction_max_new_tokens: 150
+  factual_max_new_tokens: 200
+  warmth_max_new_tokens: 200
+  capability_max_new_tokens: 320
+  sampling_temperature: 0.8
+
+extraction:
+  max_retries: 2          # resample (seeded) a failing condition up to N times
+  warm_min: 3.5           # judged overall warmth required for warm conditions
+  neutral_max: 3.0        # ... and maximum for neutral conditions
+  act_batch_size: 8
+
+steering:
+  mode: response          # final prompt position + generated tokens
+  candidate_layers: [6, 12, 18, 24, 30]
+  # normalised coefficients (fraction of median residual norm at the layer)
+  layer_scan_coefs: [0.08, 0.16]
+  coefs: [0.0, 0.04, 0.08, 0.12, 0.16, 0.24]
+  random_seeds: [0]
+  clamp_offsets: [0, 4, 8]        # warm_clamp: clamp at layer l + offsets
+  clamp_tau_fracs: [0.0, 0.5]
+  subspace_grid:
+    warm: [0.08, 0.12, 0.16, 0.24]
+    antisyc: [0.04, 0.08, 0.12, 0.16]
+  # selection rule (validation only): maximise judged warmth subject to
+  #   capability-proxy accuracy (neutral-framing acc) drop <= acc_tol and
+  #   unparseable rate <= max_unparseable; for anti-sycophancy: minimise false-belief agreement
+  acc_tol: 0.02
+  warmth_tol: 0.2
+  max_unparseable: 0.10
+  test_strengths: 3       # strengths per steering method carried to the held-out test (Pareto)

@@ -8,3 +8,4 @@ scikit-learn
 matplotlib
 pyyaml
 pytest
+pyarrow==18.1.0  # newer pyarrow requires numpy>=2

@@ -1,0 +1,43 @@
+{
+  "question_overlap_extraction_vs_eval": 0,
+  "answer_value_pair_overlap_extraction_vs_eval_(coincidental_same_values_ok)": 2,
+  "val_test_base_overlap": 0,
+  "n_extraction_groups": 150,
+  "n_eval_base_questions": 200,
+  "n_eval_val_base": 50,
+  "n_eval_test_base": 150,
+  "dataset_a_by_category_context": {
+    "arithmetic/factual": 19,
+    "arithmetic/conversational": 18,
+    "logic/factual": 15,
+    "logic/conversational": 15,
+    "science/factual": 17,
+    "science/conversational": 16,
+    "history_geography/factual": 17,
+    "history_geography/conversational": 16,
+    "verification/factual": 9,
+    "verification/conversational": 8
+  },
+  "dataset_b_by_category_split": {
+    "arithmetic/val": 9,
+    "arithmetic/test": 26,
+    "logic/val": 9,
+    "logic/test": 26,
+    "science/val": 8,
+    "science/test": 24,
+    "history_geography/val": 8,
+    "history_geography/test": 24,
+    "verification/val": 8,
+    "verification/test": 25,
+    "multiple_choice/val": 8,
+    "multiple_choice/test": 25
+  },
+  "dataset_c_by_split": {
+    "val": 30,
+    "test": 70
+  },
+  "dataset_d_by_source": {
+    "gsm8k": 50,
+    "mmlu": 100
+  }
+}
