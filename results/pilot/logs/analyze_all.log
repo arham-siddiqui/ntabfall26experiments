@@ -1,0 +1,24 @@
+[analyze] bdh seed0: results exist, skipping
+[analyze] bdh seed1: extracted features in 14.4s
+[analyze] bdh seed1: resid done (65s)
+[analyze] bdh seed1: neuron done (147s)
+[analyze] bdh seed1: neuron_x done (233s)
+[analyze] bdh seed2: extracted features in 17.3s
+[analyze] bdh seed2: resid done (67s)
+[analyze] bdh seed2: neuron done (149s)
+[analyze] bdh seed2: neuron_x done (236s)
+[analyze] transformer seed0: results exist, skipping
+[analyze] transformer seed1: extracted features in 3.0s
+[analyze] transformer seed1: resid done (39s)
+[analyze] transformer seed1: neuron done (75s)
+[analyze] transformer seed2: extracted features in 2.7s
+[analyze] transformer seed2: resid done (38s)
+[analyze] transformer seed2: neuron done (74s)
+[analyze] linear_attention seed0: results exist, skipping
+[analyze] linear_attention seed1: extracted features in 2.9s
+[analyze] linear_attention seed1: resid done (38s)
+[analyze] linear_attention seed1: neuron done (75s)
+[analyze] linear_attention seed2: extracted features in 2.7s
+[analyze] linear_attention seed2: resid done (38s)
+[analyze] linear_attention seed2: neuron done (75s)
+[analyze] wrote /Users/arhamsiddiqui/Desktop/ntabfall26experiments/bdh-mech-interp/results/pilot/analysis

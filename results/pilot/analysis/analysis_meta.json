@@ -113,7 +113,9 @@
       "linear_attention"
     ],
     "seeds": [
-      0
+      0,
+      1,
+      2
     ],
     "models": {
       "bdh": "configs/bdh.yaml",

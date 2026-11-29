@@ -113,7 +113,8 @@
       "linear_attention"
     ],
     "seeds": [
-      0
+      1,
+      2
     ],
     "models": {
       "bdh": "configs/bdh.yaml",
@@ -143,7 +144,7 @@
       "seed": 0,
       "scenarios_per_batch": 16,
       "n_fit": 500,
-      "n_cf_val": 300,
+      "n_cf_val": 150,
       "n_cf_test": 300,
       "families": [
         "state_rows",
@@ -151,11 +152,11 @@
         "kv_pos",
         "write_resid"
       ],
-      "tag": "_extra",
       "parts_single": [
-        "donor"
+        "controls"
       ],
       "parts_multi": [
+        "controls",
         "budgets",
         "donor"
       ],

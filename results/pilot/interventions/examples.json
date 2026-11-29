@@ -181,7 +181,7 @@
         "key": "K20",
         "pred_orig": "v2",
         "pred_cf": "v6",
-        "pred_patched": "v6"
+        "pred_patched": "v2"
       },
       {
         "key": "K9",
@@ -227,7 +227,7 @@
         "key": "K4",
         "pred_orig": "v3",
         "pred_cf": "v5",
-        "pred_patched": "v5"
+        "pred_patched": "v3"
       },
       {
         "key": "K6",
@@ -317,7 +317,7 @@
         "key": "K20",
         "pred_orig": "v2",
         "pred_cf": "v6",
-        "pred_patched": "v2"
+        "pred_patched": "v11"
       },
       {
         "key": "K9",
@@ -351,7 +351,7 @@
         "key": "K1",
         "pred_orig": "v3",
         "pred_cf": "v3",
-        "pred_patched": "v3"
+        "pred_patched": "v5"
       },
       {
         "key": "K0",
@@ -369,7 +369,7 @@
         "key": "K6",
         "pred_orig": "v3",
         "pred_cf": "v3",
-        "pred_patched": "v3"
+        "pred_patched": "v5"
       }
     ]
   },

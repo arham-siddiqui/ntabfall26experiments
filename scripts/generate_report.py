@@ -719,7 +719,7 @@ def main():
 
         # localization
         w("### 4.4 Within-layer localization: components needed relative to the whole-layer effect\n")
-        w("For each family, at the layer whose whole-layer counterfactual patch has the highest validation edit rate: the smallest number of components (ranked per example by AtP, by the training-fitted per-key/slot ranking, or randomly) whose patch reaches 50% / 90% of that whole-layer edit rate on validation scenarios. Fractions are of that layer's components. Budget grid: powers of two up to 64, then ×4 (64, 256, 1024, 4096), so k is an upper bound at that resolution.\n")
+        w("For each family, at the layer whose whole-layer counterfactual patch has the highest validation edit rate: the smallest number of components (ranked per example by AtP, by the training-fitted per-key/slot ranking, or randomly) whose patch reaches 50% / 90% of that whole-layer edit rate on validation scenarios. Fractions are of that layer's components. Budget grid: powers of two up to 64, then ×4 (64, 256, 1024, 4096), so k is an upper bound at that resolution. Single-layer top-k budgets were run for seed 0 only; seeds 1–2 evaluated single-layer whole-layer controls and all-layer budgets (4.4b).\n")
         lz = []
         for arch in archs_in(df.arch):
             for seed in seeds:
@@ -732,6 +732,10 @@ def main():
                         lz.append({"arch": ARCH_LABEL[arch], "seed": seed, "family": fam, "layer": int(best.layer),
                                    "whole-layer val edit": float(best.edit), "method": "—", "C": int(best.C),
                                    "k for 50%": "whole-layer effect < 10%", "frac for 50%": "—", "k for 90%": "—", "frac for 90%": "—"})
+                        continue
+                    has_budgets = not ct[(ct.arch == arch) & (ct.seed == seed) & (ct.split == "cf_val") & (ct.family == fam)
+                                         & (ct.layer == best.layer) & ct.method.isin(["example", "fit_group", "random"])].empty
+                    if not has_budgets:  # this run evaluated only whole-layer controls for the family
                         continue
                     for meth in ("example", "fit_group", "random"):
                         row = {"arch": ARCH_LABEL[arch], "seed": seed, "family": fam, "layer": int(best.layer),
@@ -918,7 +922,11 @@ def main():
     w("- H3 (sparsity / parameter-count / performance controls) is not tested by this pilot beyond parameter matching and jointly-correct subsets.")
     w("")
     w("## 8. Next research steps\n")
-    w("- Run all three training seeds for every architecture (configs support `--seed`), and check whether layer/method selections are stable across seeds.")
+    if len(seeds) < 3:
+        w("- Run all three training seeds for every architecture (configs support `--seed`), and check whether layer/method selections are stable across seeds.")
+    else:
+        w("- Run single-layer top-k budgets for seeds 1–2 (only whole-layer controls were run), and add more seeds to quantify how often a Transformer stores facts away from their write token.")
+        w("- Test whether BDH's seed-stable token locality and per-key state-row rankings hold at larger scale and on natural-language tasks.")
     w("- Compute-matched baselines (e.g. wider/deeper Transformers at equal FLOPs) and a sparsity-matched Transformer (top-k MLP) to address H3.")
     w("- Larger memory loads in Task D (8–16 pairs) and distractor-heavy counterfactuals, where interference makes localisation harder.")
     w("- Key-conditioned component discovery that generalises to unseen keys/values (fit on a subset of keys, test on the rest).")
