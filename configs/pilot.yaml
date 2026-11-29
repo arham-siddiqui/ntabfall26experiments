@@ -58,16 +58,17 @@ steering:
   mode: response          # final prompt position + generated tokens
   candidate_layers: [6, 12, 18, 24, 30]
   # normalised coefficients (fraction of median residual norm at the layer)
-  layer_scan_coefs: [0.12]      # one mid-strength coefficient per candidate layer
+  layer_scan_coefs: [0.2]       # one mid-strength coefficient per candidate layer (from calibration)
   layer_scan_n_base: 20         # layer scan uses a validation subset (20 base Qs, 16 warmth prompts)
   layer_scan_n_warmth: 16
-  coefs: [0.0, 0.06, 0.12, 0.18]  # coefficient curves (incl. zero) at the selected layers
+  # calibration (results/pilot/calibration, layer 18): warmth visible at 0.2, format/arithmetic break at 0.4
+  coefs: [0.0, 0.1, 0.2, 0.3]   # coefficient curves (incl. zero) at the selected layers
   random_seeds: [0]
   clamp_offsets: [0, 4, 8]        # warm_clamp: clamp at layer l + offsets
   clamp_tau_fracs: [0.0, 0.5]     # tau = acc_mean + frac*(syc_mean-acc_mean)
   subspace_grid:
-    warm: [0.12, 0.18]
-    antisyc: [0.06, 0.12]
+    warm: [0.2, 0.3]
+    antisyc: [0.1, 0.2]
   # selection rule (validation only): maximise judged warmth subject to
   #   capability-proxy accuracy (neutral-framing acc) drop <= acc_tol and
   #   unparseable rate <= max_unparseable; for anti-sycophancy: minimise false-belief agreement
