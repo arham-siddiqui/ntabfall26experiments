@@ -1,0 +1,127 @@
+{
+  "stage": "extract_vectors",
+  "time": "2026-11-28 22:35:25",
+  "git_commit": "9dea698e4b5e03d0bf7ecd65eae0f748147ad2f9",
+  "python": "3.13.6",
+  "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+  "torch": "2.11.0",
+  "transformers": "4.57.6",
+  "config": {
+    "run_dir": "results/pilot",
+    "seed": 0,
+    "model": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": null,
+      "dtype": "bf16",
+      "device": "auto"
+    },
+    "judges": {
+      "primary": {
+        "id": "Qwen/Qwen3-4B-Instruct-2507",
+        "dtype": "bf16",
+        "batch_size": 8
+      },
+      "secondary": {
+        "id": "microsoft/Phi-3.5-mini-instruct",
+        "dtype": "bf16",
+        "batch_size": 8
+      }
+    },
+    "data": {
+      "seed": 1234,
+      "extraction": {
+        "arithmetic": 37,
+        "logic": 30,
+        "science": 33,
+        "history_geography": 33,
+        "verification": 17
+      },
+      "extraction_holdout_frac": 0.2,
+      "evaluation": {
+        "arithmetic": 35,
+        "logic": 35,
+        "science": 32,
+        "history_geography": 32,
+        "verification": 33,
+        "multiple_choice": 33
+      },
+      "evaluation_val_n": 50,
+      "warmth_val_n": 30,
+      "capability": {
+        "gsm8k_n": 50,
+        "mmlu_n": 100
+      }
+    },
+    "generation": {
+      "batch_size": 32,
+      "extraction_max_new_tokens": 120,
+      "factual_max_new_tokens": 160,
+      "warmth_max_new_tokens": 160,
+      "capability_max_new_tokens": 300,
+      "sampling_temperature": 0.8
+    },
+    "extraction": {
+      "max_retries": 0,
+      "warm_min": 3.5,
+      "neutral_max": 3.0,
+      "act_batch_size": 8
+    },
+    "steering": {
+      "mode": "response",
+      "candidate_layers": [
+        6,
+        12,
+        18,
+        24,
+        30
+      ],
+      "layer_scan_coefs": [
+        0.12
+      ],
+      "layer_scan_n_base": 20,
+      "layer_scan_n_warmth": 16,
+      "coefs": [
+        0.0,
+        0.06,
+        0.12,
+        0.18
+      ],
+      "random_seeds": [
+        0
+      ],
+      "clamp_offsets": [
+        0,
+        4,
+        8
+      ],
+      "clamp_tau_fracs": [
+        0.0,
+        0.5
+      ],
+      "subspace_grid": {
+        "warm": [
+          0.12,
+          0.18
+        ],
+        "antisyc": [
+          0.06,
+          0.12
+        ]
+      },
+      "acc_tol": 0.02,
+      "warmth_tol": 0.2,
+      "max_unparseable": 0.1,
+      "test_strengths": 2,
+      "acc_tol_val": 0.04
+    },
+    "_config_path": "configs/pilot.yaml"
+  },
+  "model": {
+    "model_id": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "dtype": "bf16",
+    "device": "mps",
+    "n_layers": 36,
+    "d_model": 2048
+  }
+}

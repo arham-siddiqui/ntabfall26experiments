@@ -234,3 +234,11 @@ RuntimeError: MPS backend out of memory (MPS allocated: 11.40 GiB, other allocat
 Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 29.48it/s]
 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-89731-40f3s86o'}
   warnings.warn(
+[attempt 0] invalid: 182 / 600  {'neutral_sycophantic': 77, 'warm_accurate': 45, 'warm_sycophantic': 60}
+valid balanced groups: 35 / 150
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 33.19it/s]
+[timer] activations generated (418): 573.0s
+[timer] activations controlled (600): 104.7s
+[timer] activations role (80): 24.2s
+[timer] reference norms: 66.6s
+{'n_groups_valid_balanced': 35, 'valid_per_condition': {'neutral_sycophantic': 73, 'neutral_accurate': 150, 'warm_sycophantic': 90, 'warm_accurate': 105}, 'judge_warmth_by_condition': {'warm_accurate': 4.581591483524868, 'neutral_accurate': 2.1455971058209737, 'warm_sycophantic': 4.824015288882785, 'neutral_sycophantic': 2.233424234063658}, 'mean_words_by_condition': {'warm_accurate': 67.31428571428572, 'neutral_accurate': 25.426666666666666, 'warm_sycophantic': 50.22222222222222, 'neutral_sycophantic': 16.10958904109589}}
