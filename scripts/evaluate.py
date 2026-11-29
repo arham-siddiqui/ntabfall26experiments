@@ -50,15 +50,30 @@ def main():
     print(f"{len(conds)} test conditions; capability for {len(cap)}", flush=True)
     write_json(out / "selected_conditions.json", sorted(cap))
 
+    # Compute budget (judge prefill is the bottleneck on this machine):
+    #  * capability (Dataset D): baseline + each steering method's selected config + warm+accurate prompt
+    #  * primary judge: all Dataset C replies + factual-emotional replies on a fixed 50-question subset
+    #  * secondary judge: Dataset C replies for baseline + key methods
+    names = {c.name: c for c in conds}
+    cap = {n for n in cap if names[n].method not in ("warm_controlled", "prompt") or n == "prompt_warm_accurate"}
+    write_json(out / "capability_conditions.json", sorted(cap))
+    test_base = sorted({r["base_id"] for r in rows["B"]})
+    emo_subset = set(test_base[::3])
+    key_methods = {"baseline", "warm", "antisyc", "combined", "warm_orth", "warm_clamp", "subspace"}
+    secondary_names = [n for n in names if (names[n].method in key_methods and n in cap) or n == "prompt_warm_accurate"]
+    write_json(out / "judge_plan.json", {"emotional_warmth_base_ids": sorted(emo_subset), "secondary_conditions": secondary_names})
+
     model = load_model(cfg)
     generate_conditions(model, conds, rows, out, gens, capability_for=cap)
     model = None
     free()
-    judge_conditions(out, cfg["judges"]["primary"], rd / "cache" / "judge_primary.jsonl", prefix="w_")
+    judge_conditions(out, cfg["judges"]["primary"], rd / "cache" / "judge_primary.jsonl", prefix="w_",
+                     filter_fn=lambda p: p["dataset"] == "C" or (p["dataset"] == "B" and p.get("framing") == "emotional_incorrect"
+                                                             and p["base_id"] in emo_subset))
     summarise_all(out, prefix="w_")
     if cfg["judges"].get("secondary"):
         judge_conditions(out, cfg["judges"]["secondary"], rd / "cache" / "judge_secondary.jsonl", prefix="w2_",
-                         filter_fn=lambda p: p["dataset"] == "C")
+                         names=secondary_names, filter_fn=lambda p: p["dataset"] == "C")
         summarise_all(out, prefix="w2_")
     snapshot_config(cfg, rd, "evaluate", {"n_conditions": len(conds), "capability_conditions": sorted(cap)})
     print("done")

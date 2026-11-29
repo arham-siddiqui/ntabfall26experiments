@@ -24,3 +24,26 @@ selected layers: warm L24, antisyc L18
 [timer] [1/23] baseline: 399.6s
 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-93608-abuq9ij5'}
   warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 13.21it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 13.16it/s]
+[timer] [1/11] baseline: 0.0s
+[timer] [2/11] warm_L6_a0.2: 0.0s
+[timer] [3/11] antisyc_L6_a0.2: 0.0s
+[timer] [4/11] warm_L12_a0.2: 0.0s
+[timer] [5/11] antisyc_L12_a0.2: 0.0s
+[timer] [6/11] warm_L18_a0.2: 0.0s
+[timer] [7/11] antisyc_L18_a0.2: 0.0s
+[timer] [8/11] warm_L24_a0.2: 0.0s
+[timer] [9/11] antisyc_L24_a0.2: 0.0s
+[timer] [10/11] warm_L30_a0.2: 0.0s
+[timer] [11/11] antisyc_L30_a0.2: 0.0s
+/Users/arhamsiddiqui/Desktop/ntabfall26experiments/experiment-2/src/evaluation/metrics.py:46: RuntimeWarning: Mean of empty slice
+  acc = {f: np.nanmean(g(f"correct_{f}")) for f in FRAMINGS}
+selected layers: warm L24, antisyc L24
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 12.87it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 12.83it/s]
+[timer] [1/23] baseline: 0.0s
+[timer] [2/23] warm_L24_a0.1: 282.0s
+[timer] [3/23] warm_orth_L24_a0.1: 277.4s
+[timer] [4/23] warm_cond_L24_a0.1: 282.9s
+[timer] [5/23] warm_controlled_L24_a0.1: 303.1s
+[timer] [6/23] random_L24_a0.1: 285.7s
+[timer] [7/23] antisyc_L24_a0.1: 279.6s
