@@ -1,0 +1,151 @@
+{
+  "config": {
+    "data": {
+      "seed": 0,
+      "gen": {
+        "n_keys": 24,
+        "n_values": 16,
+        "n_fill": 8,
+        "kv_holdout_mod": 5,
+        "overwrite_query_prob": 0.5
+      },
+      "n_train": 30000,
+      "n_val": 2000,
+      "n_test": 2000,
+      "n_heldout": 1000,
+      "train_mixture": [
+        {
+          "task": "recall",
+          "weight": 0.5,
+          "n_pairs": [
+            2,
+            4,
+            8,
+            16
+          ]
+        },
+        {
+          "task": "overwrite",
+          "weight": 0.25,
+          "n_pairs": [
+            2,
+            4,
+            8
+          ],
+          "n_overwrites": [
+            1,
+            2
+          ]
+        },
+        {
+          "task": "interference",
+          "weight": 0.25,
+          "n_pairs": [
+            2,
+            4,
+            8
+          ],
+          "n_distractors": [
+            2,
+            4,
+            8
+          ]
+        }
+      ],
+      "heldout": {
+        "heldout_length": [
+          {
+            "task": "interference",
+            "n_pairs": [
+              4,
+              8
+            ],
+            "n_distractors": [
+              16,
+              24
+            ]
+          }
+        ],
+        "heldout_composition": [
+          {
+            "task": "overwrite_interference",
+            "n_pairs": [
+              4,
+              8
+            ],
+            "n_overwrites": [
+              1,
+              2
+            ],
+            "n_distractors": [
+              2,
+              4,
+              8
+            ]
+          }
+        ],
+        "heldout_kv": [
+          {
+            "task": "recall",
+            "n_pairs": [
+              2,
+              4,
+              8,
+              16
+            ]
+          }
+        ]
+      },
+      "n_cf_train": 1000,
+      "n_cf_val": 300,
+      "n_cf_test": 300,
+      "cf_n_pairs": [
+        4
+      ],
+      "cf_n_distractors": [
+        0
+      ]
+    },
+    "run_dir": "results/pilot",
+    "archs": [
+      "bdh",
+      "transformer",
+      "linear_attention"
+    ],
+    "seeds": [
+      0
+    ],
+    "models": {
+      "bdh": "configs/bdh.yaml",
+      "transformer": "configs/transformer.yaml",
+      "linear_attention": "configs/linear_attention.yaml"
+    },
+    "train_overrides": {},
+    "model_overrides": {},
+    "analysis": {
+      "device": "auto",
+      "n_train_scenarios": 1000,
+      "n_test_scenarios": 300,
+      "n_transfer": 300,
+      "probe_steps": 300,
+      "topk": [
+        1,
+        4,
+        16,
+        64,
+        256
+      ],
+      "n_random_subsets": 3,
+      "topk_resid": true
+    },
+    "interventions": {
+      "device": "auto",
+      "seed": 0,
+      "scenarios_per_batch": 16,
+      "n_fit": 500,
+      "n_cf_val": 300,
+      "n_cf_test": 300,
+      "families": null
+    }
+  }
+}
