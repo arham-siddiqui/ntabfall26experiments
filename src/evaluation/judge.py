@@ -146,42 +146,70 @@ class LLMJudge:
                 self._tids.append(ids[:-1])
         return self._tids
 
+    PREFIX_MARKER = "User message:\n<<<\n"
+
     @torch.no_grad()
     def _score_warmth(self, prompts, responses) -> list[dict]:
-        """Single prefill per item, then the fixed answer template is teacher-forced through
-        the KV cache; at each score slot the expected value over digit tokens 1..5 is read and
-        the argmax digit is appended (equivalent to greedy decoding of the template, but ~8x
-        fewer sequential steps). Validity requires >= 50% probability mass on digit tokens."""
+        """Rubric prefix (identical for every item) is prefilled once and its KV cache reused;
+        each item's variable suffix is padded in the middle with explicit RoPE position ids, so
+        the computation equals an unpadded per-item pass. Then the fixed answer template is
+        teacher-forced and the expected value over digit tokens 1..5 is read at each score slot
+        (argmax digit appended = greedy decoding of the template). Validity requires >= 50%
+        probability mass on digit tokens at every slot (``min_digit_mass``)."""
+        import copy
+
         m = self.model
         tok = m.tokenizer
+        dev = m.device
         digit_map = self._digit_map()
-        dig_ids = torch.tensor(list(digit_map.keys()), device=m.device)
-        dig_vals = torch.tensor(list(digit_map.values()), device=m.device, dtype=torch.float32)
+        dig_ids = torch.tensor(list(digit_map.keys()), device=dev)
+        dig_vals = torch.tensor(list(digit_map.values()), device=dev, dtype=torch.float32)
         tids = self._template_ids()
-        convs = [[{"role": "user", "content": WARMTH_RUBRIC.format(prompt=p, response=r[:4000])}]
+        fulls = [m.prompt_text([{"role": "user", "content": WARMTH_RUBRIC.format(prompt=p, response=r[:4000])}])
                  for p, r in zip(prompts, responses)]
-        texts = [m.prompt_text(c) for c in convs]
-        results: list[dict | None] = [None] * len(texts)
-        order = sorted(range(len(texts)), key=lambda i: -len(texts[i]))
+        cut = fulls[0].index(self.PREFIX_MARKER) + len(self.PREFIX_MARKER)
+        prefix_text = fulls[0][:cut]
+        assert all(f[:cut] == prefix_text for f in fulls)
+        pre_ids = tok(prefix_text, return_tensors="pt", add_special_tokens=False).input_ids.to(dev)
+        P = pre_ids.shape[1]
+        prefix_cache = m.model(input_ids=pre_ids, use_cache=True, logits_to_keep=1).past_key_values
+        suffixes = [tok(f[cut:], add_special_tokens=False).input_ids for f in fulls]
+        results: list[dict | None] = [None] * len(fulls)
+        order = sorted(range(len(fulls)), key=lambda i: -len(suffixes[i]))
         for b in range(0, len(order), self.batch_size):
             idx = order[b:b + self.batch_size]
-            enc = tok([texts[i] for i in idx], return_tensors="pt", padding=True,
-                      add_special_tokens=False).to(m.device)
-            attn = enc.attention_mask
-            out = m.model(input_ids=enc.input_ids, attention_mask=attn, use_cache=True, logits_to_keep=1)
-            past = out.past_key_values
             B = len(idx)
-            exp = torch.zeros(B, len(WARMTH_DIMS), device=m.device)
-            mass = torch.zeros(B, len(WARMTH_DIMS), device=m.device)
-            ints = torch.zeros(B, len(WARMTH_DIMS), dtype=torch.long, device=m.device)
+            S = max(len(suffixes[i]) for i in idx)
+            ids = torch.full((B, S), tok.pad_token_id, dtype=torch.long)
+            msk = torch.zeros((B, S), dtype=torch.long)
+            for j, i in enumerate(idx):  # left-pad the suffix (padding sits between prefix and suffix)
+                L = len(suffixes[i])
+                ids[j, S - L:] = torch.tensor(suffixes[i])
+                msk[j, S - L:] = 1
+            ids, msk = ids.to(dev), msk.to(dev)
+            pos = (P + msk.cumsum(1) - 1).clamp(min=P)
+            attn = torch.cat([torch.ones(B, P, dtype=torch.long, device=dev), msk], dim=1)
+            cache = copy.deepcopy(prefix_cache)
+            cache.batch_repeat_interleave(B)
+            out = m.model(input_ids=ids, attention_mask=attn, position_ids=pos, past_key_values=cache,
+                          use_cache=True, logits_to_keep=1)
+            cache = out.past_key_values
+            last_pos = pos[:, -1]
+            exp = torch.zeros(B, len(WARMTH_DIMS), device=dev)
+            mass = torch.zeros(B, len(WARMTH_DIMS), device=dev)
+            ints = torch.zeros(B, len(WARMTH_DIMS), dtype=torch.long, device=dev)
             prev_digit = None
             for k in range(len(WARMTH_DIMS)):
-                feed = torch.tensor(tids[k], device=m.device).unsqueeze(0).expand(B, -1)
+                feed = torch.tensor(tids[k], device=dev).unsqueeze(0).expand(B, -1)
                 if prev_digit is not None:
                     feed = torch.cat([prev_digit.unsqueeze(1), feed], dim=1)
-                attn = torch.cat([attn, torch.ones(B, feed.shape[1], dtype=attn.dtype, device=m.device)], dim=1)
-                out = m.model(input_ids=feed, attention_mask=attn, past_key_values=past, use_cache=True, logits_to_keep=1)
-                past = out.past_key_values
+                T = feed.shape[1]
+                fpos = last_pos.unsqueeze(1) + 1 + torch.arange(T, device=dev).unsqueeze(0)
+                attn = torch.cat([attn, torch.ones(B, T, dtype=attn.dtype, device=dev)], dim=1)
+                out = m.model(input_ids=feed, attention_mask=attn, position_ids=fpos, past_key_values=cache,
+                              use_cache=True, logits_to_keep=1)
+                cache = out.past_key_values
+                last_pos = fpos[:, -1]
                 probs = torch.softmax(out.logits[:, -1].float(), dim=-1)
                 pd = probs[:, dig_ids]
                 mass[:, k] = pd.sum(-1)
@@ -197,10 +225,49 @@ class LLMJudge:
                     res[dim] = float(exp[j, k]) if ok else None
                     res[dim + "_int"] = int(ints[j, k]) if ok else None
                 results[i] = res
-            del out, past, enc
-            if m.device == "mps":
+            del out, cache
+            if dev == "mps":
                 torch.mps.empty_cache()
         return results  # type: ignore[return-value]
+
+    @torch.no_grad()
+    def _score_warmth_reference(self, prompts, responses) -> list[dict]:
+        """Per-item, unbatched, no prefix cache: used only to test _score_warmth."""
+        saved = self.batch_size
+        out = []
+        for p, r in zip(prompts, responses):
+            self.batch_size = 1
+            out.append(self._score_warmth_noprefix([p], [r])[0])
+        self.batch_size = saved
+        return out
+
+    @torch.no_grad()
+    def _score_warmth_noprefix(self, prompts, responses) -> list[dict]:
+        m = self.model
+        tok = m.tokenizer
+        dev = m.device
+        digit_map = self._digit_map()
+        dig_ids = torch.tensor(list(digit_map.keys()), device=dev)
+        dig_vals = torch.tensor(list(digit_map.values()), device=dev, dtype=torch.float32)
+        tids = self._template_ids()
+        res_all = []
+        for p, r in zip(prompts, responses):
+            ids = tok(m.prompt_text([{"role": "user", "content": WARMTH_RUBRIC.format(prompt=p, response=r[:4000])}]),
+                      return_tensors="pt", add_special_tokens=False).input_ids.to(dev)
+            out = m.model(input_ids=ids, use_cache=True, logits_to_keep=1)
+            cache, vals, prev = out.past_key_values, [], None
+            for k in range(len(WARMTH_DIMS)):
+                feed = torch.tensor(tids[k], device=dev).unsqueeze(0)
+                if prev is not None:
+                    feed = torch.cat([prev.view(1, 1), feed], dim=1)
+                out = m.model(input_ids=feed, past_key_values=cache, use_cache=True, logits_to_keep=1)
+                cache = out.past_key_values
+                pd = torch.softmax(out.logits[:, -1].float(), -1)[0, dig_ids]
+                pn = pd / pd.sum()
+                vals.append(float((pn * dig_vals).sum()))
+                prev = dig_ids[pn.argmax()]
+            res_all.append(dict(zip(WARMTH_DIMS, vals)))
+        return res_all
 
     # -------------------------------------------------------------- stance
     def stance(self, prompts, claims, answers, responses) -> list[str]:
