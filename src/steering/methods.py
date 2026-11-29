@@ -65,7 +65,7 @@ class VectorBank:
         return coef * float(self.ref[layer]) * self.units[name][layer]
 
     def raw_equiv(self, name: str, layer: int, coef: float) -> float:
-        return coef * float(self.ref[layer]) / float(self.raw[name][layer].norm())
+        return coef * float(self.ref[layer]) / max(float(self.raw[name][layer].norm()), 1e-8)
 
 
 def _add(adds: dict, layer: int, d: torch.Tensor):

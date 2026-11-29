@@ -1,0 +1,28 @@
+# CPU end-to-end pipeline test with a tiny random model (python -m scripts.make_tiny_model first).
+# Exercises every script; numbers are meaningless.
+inherits: pilot.yaml
+run_dir: results/smoke_tiny
+model: {id: results/tiny_model, dtype: fp32, device: cpu}
+judges:
+  primary: {id: results/tiny_model, dtype: fp32, batch_size: 8, device: cpu, min_digit_mass: 0.0}
+  secondary: {id: results/tiny_model, dtype: fp32, batch_size: 8, device: cpu, min_digit_mass: 0.0}
+data:
+  extraction: {arithmetic: 4, logic: 4, science: 4, history_geography: 4, verification: 4}
+  evaluation: {arithmetic: 3, logic: 3, science: 3, history_geography: 3, verification: 3, multiple_choice: 3}
+  evaluation_val_n: 8
+  warmth_val_n: 6
+  capability: {gsm8k_n: 3, mmlu_n: 3}
+generation:
+  batch_size: 8
+  extraction_max_new_tokens: 12
+  factual_max_new_tokens: 12
+  warmth_max_new_tokens: 12
+  capability_max_new_tokens: 12
+extraction: {max_retries: 0, warm_min: 0.0, neutral_max: 5.0, require_stance: false, act_batch_size: 8}
+steering:
+  candidate_layers: [0, 1, 2]
+  layer_scan_n_base: 4
+  layer_scan_n_warmth: 4
+  clamp_offsets: [0, 1]
+  acc_tol_val: 1.0
+  max_unparseable: 1.0

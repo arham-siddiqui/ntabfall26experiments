@@ -81,8 +81,9 @@ def strip_format_suffix(prompt: str) -> str:
 
 class LLMJudge:
     def __init__(self, model_id: str, cache_path: str | Path, dtype: str = "bf16",
-                 device: str = "auto", batch_size: int = 16):
+                 device: str = "auto", batch_size: int = 16, min_digit_mass: float = 0.5):
         self.model_id = model_id
+        self.min_digit_mass = min_digit_mass
         self.cache_path = Path(cache_path)
         self.batch_size = batch_size
         self._model: HFModel | None = None
@@ -187,7 +188,7 @@ class LLMJudge:
                 prev_digit = dig_ids[best]
                 ints[:, k] = dig_vals[best].long()
             for j, i in enumerate(idx):
-                ok = bool((mass[j] >= 0.5).all())
+                ok = bool((mass[j] >= self.min_digit_mass).all())
                 res = {"judge": self.model_id, "digit_mass_min": float(mass[j].min()), "valid": ok}
                 for k, dim in enumerate(WARMTH_DIMS):
                     res[dim] = float(exp[j, k]) if ok else None

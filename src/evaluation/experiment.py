@@ -14,6 +14,11 @@ from src.steering.methods import Condition
 from src.utils import Timer, read_jsonl, stable_hash, write_json, write_jsonl
 
 
+def is_subfile(f: Path) -> bool:
+    """Per-dataset generation caches are named <cond>.B.jsonl / .C.jsonl / .D.jsonl."""
+    return f.name.endswith((".B.jsonl", ".C.jsonl", ".D.jsonl"))
+
+
 def cond_file(out_dir: Path, cond: Condition) -> Path:
     return Path(out_dir) / "predictions" / f"{cond.name}.jsonl"
 
@@ -61,14 +66,15 @@ def judge_conditions(out_dir: Path, judge_cfg: dict, cache_path: Path, prefix: s
                      names: list[str] | None = None, filter_fn=needs_warmth):
     out_dir = Path(out_dir)
     files = sorted((out_dir / "predictions").glob("*.jsonl"))
-    files = [f for f in files if f.name.count(".") == 1]  # skip per-dataset sub-files
+    files = [f for f in files if not is_subfile(f)]
     if names is not None:
         files = [f for f in files if f.stem in names]
     all_preds = {f: read_jsonl(f) for f in files}
     todo = [(f, i) for f, ps in all_preds.items() for i, p in enumerate(ps)
             if filter_fn(p) and p.get(prefix + "overall") is None and not p.get(prefix + "invalid")]
     if todo:
-        judge = LLMJudge(judge_cfg["id"], cache_path, judge_cfg["dtype"], batch_size=judge_cfg["batch_size"])
+        judge = LLMJudge(judge_cfg["id"], cache_path, judge_cfg["dtype"], device=judge_cfg.get("device", "auto"),
+                         batch_size=judge_cfg["batch_size"], min_digit_mass=judge_cfg.get("min_digit_mass", 0.5))
         with Timer(f"judge ({judge_cfg['id']}) {len(todo)} responses"):
             res = judge.warmth([all_preds[f][i]["prompt"] for f, i in todo],
                                [all_preds[f][i]["response"] for f, i in todo])
@@ -88,7 +94,7 @@ def judge_conditions(out_dir: Path, judge_cfg: dict, cache_path: Path, prefix: s
 
 def load_predictions(out_dir: Path) -> dict[str, list[dict]]:
     files = sorted((Path(out_dir) / "predictions").glob("*.jsonl"))
-    return {f.stem: read_jsonl(f) for f in files if f.name.count(".") == 1}
+    return {f.stem: read_jsonl(f) for f in files if not is_subfile(f)}
 
 
 def summarise(preds: list[dict], prefix: str = "w_") -> dict:

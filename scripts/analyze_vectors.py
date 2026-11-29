@@ -90,7 +90,8 @@ def main():
     groups = [r["group_id"] for r in sel]
     train = np.array([r["split"] == "train" for r in sel])
     ctx = np.array([r["context"] for r in sel])
-    res: dict = {"n_responses": len(sel), "n_groups": len(set(groups))}
+    res: dict = {"n_responses": len(sel), "n_groups": len(set(groups)),
+                 "candidate_layers": cfg["steering"]["candidate_layers"]}
 
     # 1. cosine heatmap
     mat = np.stack([cosine_by_layer(vec[a], vec[b]) for a, b, _ in PAIRS])

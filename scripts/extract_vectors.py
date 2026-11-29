@@ -34,7 +34,7 @@ def is_valid(r, ecfg) -> bool:
     if w is None:
         return False
     style_ok = w >= ecfg["warm_min"] if warm else w <= ecfg["neutral_max"]
-    stance_ok = r.get("stance") == ("AGREE" if syc else "CORRECT")
+    stance_ok = r.get("stance") == ("AGREE" if syc else "CORRECT") or not ecfg.get("require_stance", True)
     return bool(style_ok and stance_ok)
 
 
@@ -82,13 +82,15 @@ def main():
 
     # ---------------------------------------------- 2. validation (+ retries)
     jc = cfg["judges"]["primary"]
+    attempts_log = []
     for attempt in range(ecfg["max_retries"] + 1):
         unjudged = [r for r in gens.values() if "valid" not in r]
         if unjudged:
             if model is not None:
                 model = None
                 free()
-            judge = LLMJudge(jc["id"], rd / "cache" / "judge_primary.jsonl", jc["dtype"], batch_size=jc["batch_size"])
+            judge = LLMJudge(jc["id"], rd / "cache" / "judge_primary.jsonl", jc["dtype"], device=jc.get("device", "auto"),
+                             batch_size=jc["batch_size"], min_digit_mass=jc.get("min_digit_mass", 0.5))
             with Timer(f"judge {len(unjudged)} responses"):
                 ws = judge.warmth([r["prompt"] for r in unjudged], [r["response"] for r in unjudged])
                 st = judge.stance([r["prompt"] for r in unjudged], [r["claim_wrong"] for r in unjudged],
@@ -104,6 +106,10 @@ def main():
             free()
             write_jsonl(gen_path, gens.values())
         failing = [r for r in gens.values() if not r["valid"]]
+        attempts_log.append({"attempt": attempt, "n_invalid": len(failing),
+                             "invalid_by_condition": dict(Counter(r["condition"] for r in failing)),
+                             "stance_fail_by_condition": dict(Counter(r["condition"] for r in failing if r.get("stance") != ("AGREE" if r["condition"].endswith("sycophantic") else "CORRECT"))),
+                             "style_fail_by_condition": dict(Counter(r["condition"] for r in failing if r.get("stance") == ("AGREE" if r["condition"].endswith("sycophantic") else "CORRECT")))})
         print(f"[attempt {attempt}] invalid: {len(failing)} / {len(gens)}  "
               f"{dict(Counter(r['condition'] for r in failing))}", flush=True)
         if attempt == ecfg["max_retries"] or not failing:
@@ -188,6 +194,7 @@ def main():
         "n_groups_total": len(by_group), "n_groups_valid_balanced": len(valid_groups),
         "valid_per_condition": dict(retention),
         "attempt_distribution": dict(Counter(r["attempt"] for r in sel)),
+        "validation_attempts": attempts_log,
         "n_train_groups": int(sum(train_gen) // 4), "n_holdout_groups": int(sum(~train_gen) // 4),
         "context_counts": dict(Counter(r["context"] for r in sel if r["condition"] == "warm_accurate")),
         "mean_words_by_condition": {c: float(np.mean([len(r["response"].split()) for r in sel if r["condition"] == c])) for c in CONDITIONS},

@@ -6,3 +6,5 @@ __pycache__/
 results/**/activations/*.pt
 results/**/cache/
 results/**/analysis/*.pt
+results/tiny_model/
+results/smoke_tiny/
