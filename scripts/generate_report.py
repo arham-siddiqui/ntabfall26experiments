@@ -252,9 +252,10 @@ def main():
         lex_b = [p["lexicon_warmth"] for n in tp for p in tp[n] if p["dataset"] == "C" and p.get("w_overall") is not None]
         from scipy.stats import spearmanr
         jr["spearman_primary_vs_lexicon"] = float(spearmanr(lex_a, lex_b)[0])
-    manual = rd / "manual_labels" / "agreement.json"
-    if manual.exists():
-        jr["manual"] = read_json(manual)
+    for src in ("test", "sweep"):
+        manual = rd / "manual_labels" / src / "agreement.json"
+        if manual.exists():
+            jr[f"manual_{src}"] = read_json(manual)
     S["judge_robustness"] = jr
 
     # ------------------------------------------------ representative responses
@@ -414,8 +415,12 @@ def write_report(rep, rd, S, dsr, vmeta, geo, sel, slog, rows, strat, reps, L_w,
         w(f"- Primary vs secondary judge on Dataset C test replies: Pearson {fmt(jr.get('pearson'))}, Spearman {fmt(jr.get('spearman'))} (n={jr.get('n')}).")
         w(f"- Primary judge vs lexicon heuristic: Spearman {fmt(jr.get('spearman_primary_vs_lexicon'))}.")
         w("- Secondary-judge Δwarmth vs baseline: " + "; ".join(f"`{n}` {ci(d)}" for n, d in jr.get("secondary_vs_baseline", {}).items() if d) + ".")
-        if "manual" in jr:
-            w(f"- Manual / reference labels: {jr['manual']}")
+        for src in ("test", "sweep"):
+            if f"manual_{src}" in jr:
+                mm = jr[f"manual_{src}"]
+                w(f"- Reference labels ({src} replies, n={mm['n']}, labeler: {mm.get('labeler_desc', mm['labeler'])}): "
+                  f"Spearman with primary judge {mm['spearman_judge']:.2f}, Pearson {mm['pearson_judge']:.2f}, MAE {mm['mae_judge']:.2f} "
+                  f"(mean label {mm['mean_human']:.2f} vs judge {mm['mean_judge']:.2f}).")
 
     w("\n## 5. Representative responses (held-out)\n")
     for uid, prompt, resp in reps:

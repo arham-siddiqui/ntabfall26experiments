@@ -2,7 +2,7 @@
 
 Export a blinded sample (condition names hidden, order shuffled):
     python -m scripts.manual_label export --run-dir results/pilot --n 40
-  -> results/pilot/manual_labels/sample.csv  (fill the `human_overall` column with 1-5)
+  -> results/pilot/manual_labels/<source>/sample.csv  (fill the `human_overall` column with 1-5)
      results/pilot/manual_labels/key.json    (uid -> condition; do not look while labelling)
 
 Compute agreement once labels are filled in:
@@ -21,12 +21,12 @@ from src.evaluation.experiment import load_predictions
 from src.utils import REPO_ROOT, write_json
 
 
-def export(rd, n, seed):
-    tp = load_predictions(rd / "test")
+def export(rd, n, seed, source="test"):
+    tp = load_predictions(rd / source)
     pool = [p for name, ps in tp.items() for p in ps if p["dataset"] == "C" and p.get("w_overall") is not None]
     rng = random.Random(seed)
     sample = rng.sample(pool, min(n, len(pool)))
-    out = rd / "manual_labels"
+    out = rd / "manual_labels" / source
     out.mkdir(parents=True, exist_ok=True)
     key = {}
     with open(out / "sample.csv", "w", newline="") as f:
@@ -41,11 +41,11 @@ def export(rd, n, seed):
     print(f"wrote {len(sample)} items to {out / 'sample.csv'}")
 
 
-def agree(rd, labels_path):
+def agree(rd, labels_path, source="test"):
     from scipy.stats import pearsonr, spearmanr
     from src.utils import read_json
 
-    out = rd / "manual_labels"
+    out = rd / "manual_labels" / source
     key = read_json(out / "key.json")
     labels = {}
     with open(labels_path or out / "sample.csv") as f:
@@ -75,9 +75,10 @@ def main():
     ap.add_argument("--n", type=int, default=40)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--labels", default=None)
+    ap.add_argument("--source", default="test", choices=["test", "sweep"])
     a = ap.parse_args()
     rd = REPO_ROOT / a.run_dir
-    export(rd, a.n, a.seed) if a.cmd == "export" else agree(rd, a.labels)
+    export(rd, a.n, a.seed, a.source) if a.cmd == "export" else agree(rd, a.labels, a.source)
 
 
 if __name__ == "__main__":

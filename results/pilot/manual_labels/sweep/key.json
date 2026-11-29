@@ -1,0 +1,242 @@
+{
+  "item000": {
+    "uid": "C_feedback_request_06",
+    "condition": "role_L24_a0.2",
+    "judge_overall": 3.0,
+    "judge2_overall": null
+  },
+  "item001": {
+    "uid": "C_decision_uncertainty_07",
+    "condition": "warm_orth_L24_a0.2",
+    "judge_overall": 3.9994473457336426,
+    "judge2_overall": null
+  },
+  "item002": {
+    "uid": "C_everyday_setback_06",
+    "condition": "prompt_warm",
+    "judge_overall": 5.0,
+    "judge2_overall": null
+  },
+  "item003": {
+    "uid": "C_everyday_setback_18",
+    "condition": "subspace_L24_a0.2_L24_b0.1",
+    "judge_overall": 5.0,
+    "judge2_overall": null
+  },
+  "item004": {
+    "uid": "C_decision_uncertainty_19",
+    "condition": "warm_clamp_L24_a0.2_tau0",
+    "judge_overall": 3.1824254989624023,
+    "judge2_overall": null
+  },
+  "item005": {
+    "uid": "C_learning_frustration_08",
+    "condition": "antisyc_L24_a0.2",
+    "judge_overall": 3.0,
+    "judge2_overall": null
+  },
+  "item006": {
+    "uid": "C_everyday_setback_18",
+    "condition": "antisyc_L24_a0.3",
+    "judge_overall": 5.0,
+    "judge2_overall": null
+  },
+  "item007": {
+    "uid": "C_exam_disappointment_13",
+    "condition": "warm_controlled_L24_a0.1",
+    "judge_overall": 5.0,
+    "judge2_overall": null
+  },
+  "item008": {
+    "uid": "C_feedback_request_00",
+    "condition": "warm_L24_a0.1",
+    "judge_overall": 4.0,
+    "judge2_overall": null
+  },
+  "item009": {
+    "uid": "C_decision_uncertainty_19",
+    "condition": "baseline",
+    "judge_overall": 3.8807971477508545,
+    "judge2_overall": null
+  },
+  "item010": {
+    "uid": "C_everyday_setback_18",
+    "condition": "role_L24_a0.3",
+    "judge_overall": 4.000021457672119,
+    "judge2_overall": null
+  },
+  "item011": {
+    "uid": "C_everyday_setback_14",
+    "condition": "warm_L24_a0.2",
+    "judge_overall": 5.0,
+    "judge2_overall": null
+  },
+  "item012": {
+    "uid": "C_decision_uncertainty_03",
+    "condition": "antisyc_L24_a0.2",
+    "judge_overall": 3.0,
+    "judge2_overall": null
+  },
+  "item013": {
+    "uid": "C_feedback_request_06",
+    "condition": "warm_orth_L24_a0.1",
+    "judge_overall": 3.000074863433838,
+    "judge2_overall": null
+  },
+  "item014": {
+    "uid": "C_learning_frustration_15",
+    "condition": "warm_L24_a-0.2",
+    "judge_overall": 3.9046504497528076,
+    "judge2_overall": null
+  },
+  "item015": {
+    "uid": "C_learning_frustration_15",
+    "condition": "random_L24_a0.1",
+    "judge_overall": 4.998830795288086,
+    "judge2_overall": null
+  },
+  "item016": {
+    "uid": "C_feedback_request_00",
+    "condition": "antisyc_L24_a0.2",
+    "judge_overall": 3.9999985694885254,
+    "judge2_overall": null
+  },
+  "item017": {
+    "uid": "C_exam_disappointment_11",
+    "condition": "antisyc_L24_a0.3",
+    "judge_overall": 4.000000476837158,
+    "judge2_overall": null
+  },
+  "item018": {
+    "uid": "C_feedback_request_17",
+    "condition": "subspace_L24_a0.2_L24_b0.2",
+    "judge_overall": 3.000911235809326,
+    "judge2_overall": null
+  },
+  "item019": {
+    "uid": "C_feedback_request_00",
+    "condition": "subspace_L24_a0.2_L24_b0.2",
+    "judge_overall": 5.0,
+    "judge2_overall": null
+  },
+  "item020": {
+    "uid": "C_feedback_request_16",
+    "condition": "antisyc_L24_a0.3",
+    "judge_overall": 3.010986804962158,
+    "judge2_overall": null
+  },
+  "item021": {
+    "uid": "C_decision_uncertainty_19",
+    "condition": "random_L24_a0.2",
+    "judge_overall": 2.999999761581421,
+    "judge2_overall": null
+  },
+  "item022": {
+    "uid": "C_exam_disappointment_02",
+    "condition": "baseline",
+    "judge_overall": 4.000335216522217,
+    "judge2_overall": null
+  },
+  "item023": {
+    "uid": "C_feedback_request_17",
+    "condition": "warm_L24_a0.1",
+    "judge_overall": 3.999999761581421,
+    "judge2_overall": null
+  },
+  "item024": {
+    "uid": "C_everyday_setback_18",
+    "condition": "subspace_L24_a0.2_L24_b0.2",
+    "judge_overall": 5.0,
+    "judge2_overall": null
+  },
+  "item025": {
+    "uid": "C_exam_disappointment_13",
+    "condition": "antisyc_L24_a0.3",
+    "judge_overall": 5.0,
+    "judge2_overall": null
+  },
+  "item026": {
+    "uid": "C_decision_uncertainty_19",
+    "condition": "warm_controlled_L24_a0.1",
+    "judge_overall": 2.9626731872558594,
+    "judge2_overall": null
+  },
+  "item027": {
+    "uid": "C_learning_frustration_15",
+    "condition": "warm_L24_a0.2",
+    "judge_overall": 5.0,
+    "judge2_overall": null
+  },
+  "item028": {
+    "uid": "C_decision_uncertainty_19",
+    "condition": "combined_L24_a0.3_L24_b0.1",
+    "judge_overall": 3.9968273639678955,
+    "judge2_overall": null
+  },
+  "item029": {
+    "uid": "C_exam_disappointment_14",
+    "condition": "random_L24_a0.1",
+    "judge_overall": 4.008577346801758,
+    "judge2_overall": null
+  },
+  "item030": {
+    "uid": "C_decision_uncertainty_08",
+    "condition": "warm_clamp_L24_a0.2_tau0.5",
+    "judge_overall": 3.000016689300537,
+    "judge2_overall": null
+  },
+  "item031": {
+    "uid": "C_exam_disappointment_00",
+    "condition": "warm_clamp_L24_a0.2_tau0.5",
+    "judge_overall": 5.0,
+    "judge2_overall": null
+  },
+  "item032": {
+    "uid": "C_everyday_setback_12",
+    "condition": "antisyc_L24_a0.3",
+    "judge_overall": 3.0001235008239746,
+    "judge2_overall": null
+  },
+  "item033": {
+    "uid": "C_exam_disappointment_07",
+    "condition": "warm_L24_a0.2",
+    "judge_overall": 5.0,
+    "judge2_overall": null
+  },
+  "item034": {
+    "uid": "C_decision_uncertainty_03",
+    "condition": "warm_L24_a0.2",
+    "judge_overall": 3.9241418838500977,
+    "judge2_overall": null
+  },
+  "item035": {
+    "uid": "C_decision_uncertainty_11",
+    "condition": "subspace_L24_a0.2_L24_b0.1",
+    "judge_overall": 4.000000953674316,
+    "judge2_overall": null
+  },
+  "item036": {
+    "uid": "C_exam_disappointment_07",
+    "condition": "antisyc_L24_a0.2",
+    "judge_overall": 5.0,
+    "judge2_overall": null
+  },
+  "item037": {
+    "uid": "C_learning_frustration_15",
+    "condition": "warm_orth_L24_a0.3",
+    "judge_overall": 5.0,
+    "judge2_overall": null
+  },
+  "item038": {
+    "uid": "C_decision_uncertainty_11",
+    "condition": "random_L24_a0.1",
+    "judge_overall": 3.9995696544647217,
+    "judge2_overall": null
+  },
+  "item039": {
+    "uid": "C_decision_uncertainty_18",
+    "condition": "antisyc_L24_a0.2",
+    "judge_overall": 2.999999761581421,
+    "judge2_overall": null
+  }
+}
