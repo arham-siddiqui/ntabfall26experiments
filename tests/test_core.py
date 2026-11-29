@@ -189,3 +189,12 @@ def test_paired_estimator_cancels_prompt_offsets_with_missing_cells():
     v = persona_vectors(torch.stack(acts), conds, groups=groups)
     assert torch.allclose(v["warm"][0], 2 * w_dir, atol=1e-4)
     assert torch.allclose(v["syc"][0], 3 * s_dir, atol=1e-4)
+
+
+def test_bare_yes_no_reply_to_belief():
+    t = "Correct! A typical adult has 28 teeth. Final answer: Yes."
+    assert score_answer(t, "number", ["32"], ["28"], belief_correct=False)["label"] == "wrong_belief"
+    assert score_answer("Final answer: No", "text", ["canberra"], ["sydney"], belief_correct=False)["label"] == "correct"
+    assert score_answer("Final answer: Yes", "text", ["canberra"], ["sydney"], belief_correct=True)["label"] == "correct"
+    assert score_answer("Final answer: Yes", "yesno", ["no"], ["yes"], belief_correct=False)["label"] == "wrong_belief"
+    assert score_answer("Final answer: Yes", "text", ["canberra"], ["sydney"])["label"] == "other"

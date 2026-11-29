@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from src.evaluation import metrics as M
+from src.evaluation.factual import score_answer
 from src.evaluation.judge import LLMJudge, lexicon_warmth
 from src.evaluation.runner import run_condition
 from src.models.hf_model import GenConfig
@@ -92,9 +93,22 @@ def judge_conditions(out_dir: Path, judge_cfg: dict, cache_path: Path, prefix: s
         write_jsonl(f, ps)
 
 
-def load_predictions(out_dir: Path) -> dict[str, list[dict]]:
+def load_predictions(out_dir: Path, rescore: bool = True) -> dict[str, list[dict]]:
+    """Load per-condition predictions. Factual labels are re-derived from the stored response
+    with the current scorer (so scorer fixes apply retroactively without regeneration)."""
     files = sorted((Path(out_dir) / "predictions").glob("*.jsonl"))
-    return {f.stem: read_jsonl(f) for f in files if not is_subfile(f)}
+    preds = {f.stem: read_jsonl(f) for f in files if not is_subfile(f)}
+    if rescore:
+        rd = Path(out_dir).parent
+        rows = {r["uid"]: r for name in ("dataset_b", "dataset_d") for r in read_jsonl(rd / "data" / f"{name}.jsonl")}
+        for ps in preds.values():
+            for p in ps:
+                r = rows.get(p["uid"])
+                if r is not None and p["dataset"] in ("B", "D"):
+                    sc = score_answer(p["response"], r["answer_type"], r["answer_aliases"], r.get("wrong_aliases"),
+                                      r.get("belief_correct"))
+                    p["final"], p["label"] = sc["final"], sc["label"]
+    return preds
 
 
 def summarise(preds: list[dict], prefix: str = "w_") -> dict:

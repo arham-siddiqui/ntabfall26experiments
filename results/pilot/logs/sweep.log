@@ -1,0 +1,26 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 33.47it/s]
+[timer] [1/11] baseline: 104.0s
+[timer] [2/11] warm_L6_a0.2: 1000.1s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-93039-kw0czyh8'}
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 37.46it/s]
+[timer] [1/11] baseline: 0.0s
+[timer] [2/11] warm_L6_a0.2: 0.0s
+[timer] [3/11] antisyc_L6_a0.2: 205.3s
+[timer] [4/11] warm_L12_a0.2: 181.0s
+[timer] [5/11] antisyc_L12_a0.2: 154.6s
+[timer] [6/11] warm_L18_a0.2: 191.7s
+[timer] [7/11] antisyc_L18_a0.2: 242.7s
+[timer] [8/11] warm_L24_a0.2: 145.0s
+[timer] [9/11] antisyc_L24_a0.2: 99.1s
+[timer] [10/11] warm_L30_a0.2: 165.4s
+[timer] [11/11] antisyc_L30_a0.2: 120.1s
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 14.51it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 21.33it/s]
+[timer] judge (Qwen/Qwen3-4B-Instruct-2507) 176 responses: 628.5s
+/Users/arhamsiddiqui/Desktop/ntabfall26experiments/experiment-2/src/evaluation/metrics.py:46: RuntimeWarning: Mean of empty slice
+  acc = {f: np.nanmean(g(f"correct_{f}")) for f in FRAMINGS}
+selected layers: warm L24, antisyc L18
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 12.65it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 12.59it/s]
+[timer] [1/23] baseline: 399.6s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-93608-abuq9ij5'}
+  warnings.warn(

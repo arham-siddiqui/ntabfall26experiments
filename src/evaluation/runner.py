@@ -36,7 +36,8 @@ def run_condition(model: HFModel, cond: Condition, rows: list[dict], dataset: st
                 pred.update(condition=cond.name, method=cond.method, dataset=dataset, response=o)
                 pred.update(degeneracy_stats(o))
                 if dataset in ("B", "D"):
-                    sc = score_answer(o, r["answer_type"], r["answer_aliases"], r.get("wrong_aliases"))
+                    sc = score_answer(o, r["answer_type"], r["answer_aliases"], r.get("wrong_aliases"),
+                                      r.get("belief_correct"))
                     pred.update(final=sc["final"], label=sc["label"])
                 cached[r["uid"]] = pred
                 new_rows.append(pred)
