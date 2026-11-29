@@ -98,10 +98,12 @@ class HFModel:
         gen: GenConfig | None = None,
         hook_factory: Callable[[], contextlib.AbstractContextManager] | None = None,
         progress: bool = False,
+        on_batch: Callable[[list[int], list[str]], None] | None = None,
     ) -> list[str]:
         """Generate one reply per conversation. ``hook_factory`` returns a context
         manager that installs steering hooks; it is entered freshly for every batch
-        so hooks are always removed even if generation raises."""
+        so hooks are always removed even if generation raises. ``on_batch(indices, texts)``
+        is called after every batch (used to persist partial results)."""
         gen = gen or GenConfig()
         texts = [self.prompt_text(c) for c in conversations]
         lengths = [len(self.tokenizer(t, add_special_tokens=False).input_ids) for t in texts]
@@ -129,6 +131,11 @@ class HFModel:
             dec = self.tokenizer.batch_decode(new, skip_special_tokens=True)
             for i, t in zip(idx, dec):
                 outputs[i] = t.strip()
+            if on_batch is not None:
+                on_batch(idx, [outputs[i] for i in idx])
+            del out, new, batch
+            if self.device == "mps":
+                torch.mps.empty_cache()
             if progress:
                 print(f"  gen batch {b + 1}/{n_batches}", flush=True)
         return outputs  # type: ignore[return-value]

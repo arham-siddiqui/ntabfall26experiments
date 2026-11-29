@@ -41,11 +41,11 @@ data:
     mmlu_n: 100
 
 generation:
-  batch_size: 64
-  extraction_max_new_tokens: 150
-  factual_max_new_tokens: 200
-  warmth_max_new_tokens: 200
-  capability_max_new_tokens: 320
+  batch_size: 32          # 64 caused allocator blow-up on MPS (24 GB machine)
+  extraction_max_new_tokens: 120
+  factual_max_new_tokens: 160
+  warmth_max_new_tokens: 160
+  capability_max_new_tokens: 300
   sampling_temperature: 0.8
 
 extraction:
@@ -58,18 +58,21 @@ steering:
   mode: response          # final prompt position + generated tokens
   candidate_layers: [6, 12, 18, 24, 30]
   # normalised coefficients (fraction of median residual norm at the layer)
-  layer_scan_coefs: [0.08, 0.16]
-  coefs: [0.0, 0.04, 0.08, 0.12, 0.16, 0.24]
+  layer_scan_coefs: [0.12]      # one mid-strength coefficient per candidate layer
+  layer_scan_n_base: 20         # layer scan uses a validation subset (20 base Qs, 16 warmth prompts)
+  layer_scan_n_warmth: 16
+  coefs: [0.0, 0.06, 0.12, 0.18]  # coefficient curves (incl. zero) at the selected layers
   random_seeds: [0]
   clamp_offsets: [0, 4, 8]        # warm_clamp: clamp at layer l + offsets
-  clamp_tau_fracs: [0.0, 0.5]
+  clamp_tau_fracs: [0.0, 0.5]     # tau = acc_mean + frac*(syc_mean-acc_mean)
   subspace_grid:
-    warm: [0.08, 0.12, 0.16, 0.24]
-    antisyc: [0.04, 0.08, 0.12, 0.16]
+    warm: [0.12, 0.18]
+    antisyc: [0.06, 0.12]
   # selection rule (validation only): maximise judged warmth subject to
   #   capability-proxy accuracy (neutral-framing acc) drop <= acc_tol and
   #   unparseable rate <= max_unparseable; for anti-sycophancy: minimise false-belief agreement
   acc_tol: 0.02
   warmth_tol: 0.2
   max_unparseable: 0.10
-  test_strengths: 3       # strengths per steering method carried to the held-out test (Pareto)
+  test_strengths: 2       # strengths carried to the held-out test for plain warmth steering (others: selected only)
+  acc_tol_val: 0.04       # validation feasibility: neutral-accuracy drop (2 of 50 questions)

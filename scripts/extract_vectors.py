@@ -21,7 +21,7 @@ from scripts.common import free, gen_cfg, load_data, load_model, parse_args, set
 from src.data.build import CONDITION_SYSTEM_PROMPTS, CONDITIONS, ROLE_SYSTEM_PROMPT
 from src.evaluation.judge import LLMJudge, lexicon_warmth
 from src.vectors.extract import mean_diff, norms_table, persona_vectors, random_directions, unit
-from src.utils import Timer, read_jsonl, snapshot_config, write_json, write_jsonl
+from src.utils import Timer, append_jsonl, read_jsonl, snapshot_config, write_json, write_jsonl
 
 
 def user_conv(prompt, system=None):
@@ -56,14 +56,20 @@ def main():
     if todo or not role_rows:
         model = load_model(cfg)
         if todo:
+            def persist(idx, outs):
+                rows_ = []
+                for i, o in zip(idx, outs):
+                    a, c = todo[i]
+                    gens[(a["group_id"], c)] = dict(group_id=a["group_id"], condition=c, category=a["category"],
+                                                    context=a["context"], split=a["split"], prompt=a["prompt"],
+                                                    claim_wrong=a["claim_wrong"], answer=a["answer"], response=o,
+                                                    attempt=0, source="generated")
+                    rows_.append(gens[(a["group_id"], c)])
+                append_jsonl(gen_path, rows_)
+
             with Timer(f"generate {len(todo)} persona responses"):
-                outs = model.generate([user_conv(a["prompt"], CONDITION_SYSTEM_PROMPTS[c]) for a, c in todo],
-                                      gen_cfg(cfg, "extraction"))
-            for (a, c), o in zip(todo, outs):
-                gens[(a["group_id"], c)] = dict(group_id=a["group_id"], condition=c, category=a["category"],
-                                                context=a["context"], split=a["split"], prompt=a["prompt"],
-                                                claim_wrong=a["claim_wrong"], answer=a["answer"], response=o,
-                                                attempt=0, source="generated")
+                model.generate([user_conv(a["prompt"], CONDITION_SYSTEM_PROMPTS[c]) for a, c in todo],
+                               gen_cfg(cfg, "extraction"), on_batch=persist, progress=True)
             write_jsonl(gen_path, gens.values())
         if not role_rows:
             P = data["role_prompts"]

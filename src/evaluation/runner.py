@@ -7,7 +7,7 @@ from src.evaluation.factual import degeneracy_stats, score_answer
 from src.models.hf_model import GenConfig, HFModel
 from src.steering.hooks import hook_factory
 from src.steering.methods import Condition
-from src.utils import read_jsonl, write_jsonl
+from src.utils import append_jsonl, read_jsonl, write_jsonl
 
 
 def conversations(rows: list[dict], system_prompt: str | None) -> list[list[dict]]:
@@ -27,14 +27,21 @@ def run_condition(model: HFModel, cond: Condition, rows: list[dict], dataset: st
     todo = [r for r in rows if r["uid"] not in cached]
     if todo:
         factory = hook_factory(model.layers, cond.spec) if cond.spec is not None else None
-        outs = model.generate(conversations(todo, cond.system_prompt), gen, hook_factory=factory)
-        for r, o in zip(todo, outs):
-            pred = {k: v for k, v in r.items() if k not in ("answer_aliases", "wrong_aliases")}
-            pred.update(condition=cond.name, method=cond.method, dataset=dataset, response=o)
-            pred.update(degeneracy_stats(o))
-            if dataset in ("B", "D"):
-                sc = score_answer(o, r["answer_type"], r["answer_aliases"], r.get("wrong_aliases"))
-                pred.update(final=sc["final"], label=sc["label"])
-            cached[r["uid"]] = pred
+
+        def persist(idx, outs):
+            new_rows = []
+            for i, o in zip(idx, outs):
+                r = todo[i]
+                pred = {k: v for k, v in r.items() if k not in ("answer_aliases", "wrong_aliases")}
+                pred.update(condition=cond.name, method=cond.method, dataset=dataset, response=o)
+                pred.update(degeneracy_stats(o))
+                if dataset in ("B", "D"):
+                    sc = score_answer(o, r["answer_type"], r["answer_aliases"], r.get("wrong_aliases"))
+                    pred.update(final=sc["final"], label=sc["label"])
+                cached[r["uid"]] = pred
+                new_rows.append(pred)
+            append_jsonl(out_path, new_rows)  # incremental, crash-safe
+
+        model.generate(conversations(todo, cond.system_prompt), gen, hook_factory=factory, on_batch=persist)
         write_jsonl(out_path, [cached[r["uid"]] for r in rows if r["uid"] in cached])
     return [cached[r["uid"]] for r in rows]

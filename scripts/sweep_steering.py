@@ -74,14 +74,20 @@ def main():
     mode = sc["mode"]
     log = {"n_configs": {}, "val_rows": {k: len(v) for k, v in rows.items()}}
 
-    def run_stage(name, conds):
+    scan_ids = sorted({r["base_id"] for r in rows["B"]})[::max(1, len({r["base_id"] for r in rows["B"]}) // sc["layer_scan_n_base"])][: sc["layer_scan_n_base"]]
+    scan_rows = {"B": [r for r in rows["B"] if r["base_id"] in set(scan_ids)], "C": rows["C"][: sc["layer_scan_n_warmth"]]}
+    scan_out = rd / "sweep_layerscan"
+    log["layer_scan_rows"] = {k: len(v) for k, v in scan_rows.items()}
+
+    def run_stage(name, conds, stage_rows=None, stage_out=None):
+        stage_rows, stage_out = stage_rows or rows, stage_out or out
         model = load_model(cfg)
-        generate_conditions(model, conds, rows, out, gens)
+        generate_conditions(model, conds, stage_rows, stage_out, gens)
         model = None
         free()
-        judge_conditions(out, jc, jcache)
+        judge_conditions(stage_out, jc, jcache)
         log["n_configs"][name] = len(conds)
-        return summarise_all(out)
+        return summarise_all(stage_out)
 
     B = lambda method, **kw: build_condition(bank, method, mode=mode, **kw)
 
@@ -90,7 +96,7 @@ def main():
     for l in sc["candidate_layers"]:
         for a in sc["layer_scan_coefs"]:
             s1 += [B("warm", layer=l, coef=a), B("antisyc", layer=l, coef=a)]
-    R = run_stage("stage1_layer_scan", s1)
+    R = run_stage("stage1_layer_scan", s1, scan_rows, scan_out)
     base = R["baseline"]["metrics"]
 
     def layer_score(method, l):
@@ -117,9 +123,10 @@ def main():
                B("warm_cond", layer=L_warm, coef=a), B("warm_controlled", layer=L_warm, coef=a),
                B("random", layer=L_warm, coef=a), B("antisyc", layer=L_syc, coef=a),
                B("role", layer=L_syc, coef=a)]
-    for a in coefs[:2]:  # signed curve: negative warmth
+    for a in coefs[1:2]:  # signed curve: one negative-warmth point
         s2.append(B("warm", layer=L_warm, coef=-a))
     R = run_stage("stage2_coef_curves", s1[:1] + s2)
+    base = R["baseline"]["metrics"]
 
     def names(method, layer):
         return [f"{method}_L{layer}_a{a:g}" for a in coefs]
@@ -163,15 +170,15 @@ def main():
         return coef_of(n)
 
     test = [dict(method="baseline", name="baseline")]
-    for m in ("warm", "warm_orth", "warm_cond"):
-        a_sel = parse(sel[m])
-        for a in sorted({a for a in coefs if a <= a_sel})[-sc["test_strengths"]:]:
-            test.append(dict(method=m, layer=L_warm, coef=a, selected=(a == a_sel)))
-    for a in warm_test:
-        test.append(dict(method="combined", layer=L_warm, coef=a, layer2=L_syc, coef2=a_s, selected=(a == a_w)))
-        test.append(dict(method="warm_clamp", name=f"warm_clamp_L{L_warm}_a{a:g}_tau{tau_sel:g}", layer=L_warm,
-                         coef=a, clamp_layers=clamp_layers, tau_frac=tau_sel,
-                         selected=(f"warm_clamp_L{L_warm}_a{a:g}_tau{tau_sel:g}" == sel["warm_clamp"])))
+    a_sel = parse(sel["warm"])
+    for a in sorted({a for a in coefs if a <= a_sel})[-sc["test_strengths"]:]:
+        test.append(dict(method="warm", layer=L_warm, coef=a, selected=(a == a_sel)))
+    for m in ("warm_orth", "warm_cond"):
+        test.append(dict(method=m, layer=L_warm, coef=parse(sel[m]), selected=True))
+    test.append(dict(method="combined", layer=L_warm, coef=a_w, layer2=L_syc, coef2=a_s, selected=True))
+    aw_c = float(sel["warm_clamp"].split("_a")[1].split("_")[0])
+    test.append(dict(method="warm_clamp", name=f"warm_clamp_L{L_warm}_a{aw_c:g}_tau{tau_sel:g}", layer=L_warm,
+                     coef=aw_c, clamp_layers=clamp_layers, tau_frac=tau_sel, selected=True))
     test.append(dict(method="warm_controlled", layer=L_warm, coef=parse(sel["warm_controlled"]), selected=True))
     for m in ("antisyc", "role"):
         test.append(dict(method=m, layer=L_syc, coef=parse(sel[m]), selected=True))
