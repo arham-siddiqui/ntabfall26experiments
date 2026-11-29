@@ -878,9 +878,23 @@ def main():
         dd = dsrc or diffs or []
         src = "donor transplants, 4.4c" if dsrc else "matched counterfactual, 4.5"
         memd = [d for d in dd if d["group"] != "write-position activations" and d["subset"] == "jointly correct"]
-        meets = [d for d in memd if d["Δ edit ≥ +10pp"] == "yes"]
-        crit.append((f"BDH ≥ +10 pp edit success at matched collateral vs a baseline (memory groups, jointly-correct scenarios; {src})", bool(meets),
-                     "; ".join(f"{d['group']} s{d['seed']} {d['comparison']}: {d['Δ edit (pp) [CI]']}" for d in memd) if memd else "n/a"))
+        # only baselines in a comparable task regime count (mean test accuracy within 5 pp of BDH's)
+        macc = {}
+        for m in metrics or []:
+            macc.setdefault(ARCH_LABEL[m["arch"]], []).append(m["eval"]["test"]["accuracy"])
+        macc = {k: float(np.mean(v)) for k, v in macc.items()}
+        bdh_acc = macc.get(ARCH_LABEL["bdh"])
+        comparable = {k for k, v in macc.items() if bdh_acc is not None and k != ARCH_LABEL["bdh"] and abs(v - bdh_acc) <= 0.05}
+        counted = [d for d in memd if d["comparison"].split(" − ")[-1] in comparable]
+        uncounted = [d for d in memd if d not in counted]
+        meets = [d for d in counted if d["Δ edit ≥ +10pp"] == "yes"]
+        fmt = lambda ds: "; ".join(f"{d['group']} s{d['seed']} {d['comparison']}: {d['Δ edit (pp) [CI]']}" for d in ds)
+        crit.append((f"BDH ≥ +10 pp edit success at matched collateral vs a baseline in a comparable regime "
+                     f"(test accuracy within 5 pp of BDH; memory groups, jointly-correct scenarios; {src})", bool(meets),
+                     (fmt(counted) if counted else "no comparable baseline")))
+        if uncounted:
+            crit.append(("(not counted) same criterion vs baselines outside the comparable regime", any(d["Δ edit ≥ +10pp"] == "yes" for d in uncounted),
+                         fmt(uncounted)))
         wp = [d for d in dd if d["group"] == "write-position activations" and d["subset"] == "jointly correct"]
         if wp:
             crit.append(("(not counted) write-position activation patches, BDH ≥ +10 pp", any(d["Δ edit ≥ +10pp"] == "yes" for d in wp),

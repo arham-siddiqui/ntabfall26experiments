@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T19:55:48",
+  "generated": "2026-11-29T07:00:40",
   "run_dir": "/Users/arhamsiddiqui/Desktop/ntabfall26experiments/bdh-mech-interp/results/pilot",
   "training": [
     {
@@ -1266,6 +1266,919 @@
       "slot 3": "100"
     }
   ],
+  "localization_all_layers": [
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "state_rows_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.5,
+      "k": 256,
+      "fraction": "0.0052",
+      "test edit % [CI]": "94.0 [91.3, 96.3]",
+      "rel. \u2016\u0394\u2016": 0.04024310247666666
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "state_rows_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.9,
+      "k": 256,
+      "fraction": "0.0052",
+      "test edit % [CI]": "94.0 [91.3, 96.3]",
+      "rel. \u2016\u0394\u2016": 0.04024310247666666
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "state_rows_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.5,
+      "k": 256,
+      "fraction": "0.0052",
+      "test edit % [CI]": "97.7 [95.7, 99.0]",
+      "rel. \u2016\u0394\u2016": 0.032745621913333335
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "state_rows_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.9,
+      "k": 256,
+      "fraction": "0.0052",
+      "test edit % [CI]": "97.7 [95.7, 99.0]",
+      "rel. \u2016\u0394\u2016": 0.032745621913333335
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "state_rows_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.5,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "state_rows_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.5,
+      "k": 1,
+      "fraction": "0.0111",
+      "test edit % [CI]": "99.3 [98.3, 100.0]",
+      "rel. \u2016\u0394\u2016": 0.049198395176666666
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.9,
+      "k": 1,
+      "fraction": "0.0111",
+      "test edit % [CI]": "99.3 [98.3, 100.0]",
+      "rel. \u2016\u0394\u2016": 0.049198395176666666
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.5,
+      "k": 4,
+      "fraction": "0.0444",
+      "test edit % [CI]": "100.0 [100.0, 100.0]",
+      "rel. \u2016\u0394\u2016": 0.15453179732
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.9,
+      "k": 4,
+      "fraction": "0.0444",
+      "test edit % [CI]": "100.0 [100.0, 100.0]",
+      "rel. \u2016\u0394\u2016": 0.15453179732
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.5,
+      "k": 64,
+      "fraction": "0.7111",
+      "test edit % [CI]": "68.7 [63.3, 73.7]",
+      "rel. \u2016\u0394\u2016": 0.16846998089999998
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.5,
+      "k": 64,
+      "fraction": "0.0833",
+      "test edit % [CI]": "88.3 [84.7, 92.0]",
+      "rel. \u2016\u0394\u2016": 0.20294926816666664
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.9,
+      "k": 256,
+      "fraction": "0.3333",
+      "test edit % [CI]": "99.0 [97.7, 100.0]",
+      "rel. \u2016\u0394\u2016": 0.20856574146666668
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.5,
+      "k": 256,
+      "fraction": "0.3333",
+      "test edit % [CI]": "100.0 [100.0, 100.0]",
+      "rel. \u2016\u0394\u2016": 0.22678049383333332
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.9,
+      "k": 256,
+      "fraction": "0.3333",
+      "test edit % [CI]": "100.0 [100.0, 100.0]",
+      "rel. \u2016\u0394\u2016": 0.22678049383333332
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.5,
+      "k": 256,
+      "fraction": "0.3333",
+      "test edit % [CI]": "86.0 [82.0, 89.7]",
+      "rel. \u2016\u0394\u2016": 0.2838939446
+    },
+    {
+      "arch": "BDH",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "kv_head_pos_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.5,
+      "k": 4,
+      "fraction": "0.0167",
+      "test edit % [CI]": "78.3 [73.3, 82.7]",
+      "rel. \u2016\u0394\u2016": 0.05643440744333334
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "kv_head_pos_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.9,
+      "k": 16,
+      "fraction": "0.0667",
+      "test edit % [CI]": "100.0 [100.0, 100.0]",
+      "rel. \u2016\u0394\u2016": 0.14485450065
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "kv_head_pos_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.5,
+      "k": 4,
+      "fraction": "0.0167",
+      "test edit % [CI]": "79.7 [75.0, 84.3]",
+      "rel. \u2016\u0394\u2016": 0.05171539993333333
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "kv_head_pos_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.9,
+      "k": 16,
+      "fraction": "0.0667",
+      "test edit % [CI]": "100.0 [100.0, 100.0]",
+      "rel. \u2016\u0394\u2016": 0.15616121230333332
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "kv_head_pos_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.5,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "kv_head_pos_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.5,
+      "k": 4,
+      "fraction": "0.0667",
+      "test edit % [CI]": "100.0 [100.0, 100.0]",
+      "rel. \u2016\u0394\u2016": 0.13597809392000001
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.9,
+      "k": 4,
+      "fraction": "0.0667",
+      "test edit % [CI]": "100.0 [100.0, 100.0]",
+      "rel. \u2016\u0394\u2016": 0.13597809392000001
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.5,
+      "k": 4,
+      "fraction": "0.0667",
+      "test edit % [CI]": "100.0 [100.0, 100.0]",
+      "rel. \u2016\u0394\u2016": 0.14372985082999998
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.9,
+      "k": 4,
+      "fraction": "0.0667",
+      "test edit % [CI]": "100.0 [100.0, 100.0]",
+      "rel. \u2016\u0394\u2016": 0.14372985082999998
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.5,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.5,
+      "k": 256,
+      "fraction": "0.2500",
+      "test edit % [CI]": "73.0 [68.0, 78.0]",
+      "rel. \u2016\u0394\u2016": 0.11466047732666666
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.5,
+      "k": 256,
+      "fraction": "0.2500",
+      "test edit % [CI]": "62.7 [57.0, 68.3]",
+      "rel. \u2016\u0394\u2016": 0.09359496294333333
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.5,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Transformer",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "state_rows_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.5,
+      "k": 16,
+      "fraction": "0.0156",
+      "test edit % [CI]": "62.0 [56.3, 67.3]",
+      "rel. \u2016\u0394\u2016": 0.11988376779333333
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "state_rows_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.9,
+      "k": 256,
+      "fraction": "0.2500",
+      "test edit % [CI]": "95.0 [92.3, 97.3]",
+      "rel. \u2016\u0394\u2016": 0.36224733626666666
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "state_rows_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.5,
+      "k": 16,
+      "fraction": "0.0156",
+      "test edit % [CI]": "54.7 [49.0, 60.3]",
+      "rel. \u2016\u0394\u2016": 0.08025245575666666
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "state_rows_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.9,
+      "k": 256,
+      "fraction": "0.2500",
+      "test edit % [CI]": "88.7 [84.7, 92.3]",
+      "rel. \u2016\u0394\u2016": 0.338199921
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "state_rows_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.5,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "state_rows_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.5,
+      "k": 1,
+      "fraction": "0.0167",
+      "test edit % [CI]": "61.7 [56.0, 67.0]",
+      "rel. \u2016\u0394\u2016": 0.046802404320000005
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.5,
+      "k": 1,
+      "fraction": "0.0167",
+      "test edit % [CI]": "61.7 [56.0, 67.0]",
+      "rel. \u2016\u0394\u2016": 0.042786720746666666
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.5,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "kv_pos_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.5,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "example",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.5,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "fit_group",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.5,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    },
+    {
+      "arch": "Linear attn",
+      "seed": 0,
+      "family": "write_resid_all_layers",
+      "method": "random",
+      "val edit \u2265": 0.9,
+      "k": "not reached",
+      "fraction": "\u2014",
+      "test edit % [CI]": "",
+      "rel. \u2016\u0394\u2016": NaN
+    }
+  ],
+  "donor_selectivity": {
+    "whole": [
+      {
+        "arch": "BDH",
+        "seed": 0,
+        "family": "state_rows_all_layers",
+        "whole donor edit %": "100.0 [100.0, 100.0]",
+        "whole donor collateral %": "99.8 [99.4, 100.0]"
+      },
+      {
+        "arch": "BDH",
+        "seed": 0,
+        "family": "kv_pos_all_layers",
+        "whole donor edit %": "100.0 [100.0, 100.0]",
+        "whole donor collateral %": "99.8 [99.4, 100.0]"
+      },
+      {
+        "arch": "BDH",
+        "seed": 0,
+        "family": "write_resid_all_layers",
+        "whole donor edit %": "100.0 [100.0, 100.0]",
+        "whole donor collateral %": "0.0 [0.0, 0.0]"
+      },
+      {
+        "arch": "Transformer",
+        "seed": 0,
+        "family": "kv_head_pos_all_layers",
+        "whole donor edit %": "100.0 [100.0, 100.0]",
+        "whole donor collateral %": "100.0 [100.0, 100.0]"
+      },
+      {
+        "arch": "Transformer",
+        "seed": 0,
+        "family": "kv_pos_all_layers",
+        "whole donor edit %": "100.0 [100.0, 100.0]",
+        "whole donor collateral %": "100.0 [100.0, 100.0]"
+      },
+      {
+        "arch": "Transformer",
+        "seed": 0,
+        "family": "write_resid_all_layers",
+        "whole donor edit %": "81.3 [76.7, 85.7]",
+        "whole donor collateral %": "0.0 [0.0, 0.0]"
+      },
+      {
+        "arch": "Linear attn",
+        "seed": 0,
+        "family": "state_rows_all_layers",
+        "whole donor edit %": "78.0 [73.0, 82.7]",
+        "whole donor collateral %": "76.6 [74.1, 79.2]"
+      },
+      {
+        "arch": "Linear attn",
+        "seed": 0,
+        "family": "kv_pos_all_layers",
+        "whole donor edit %": "78.0 [73.0, 82.7]",
+        "whole donor collateral %": "76.6 [74.1, 79.2]"
+      },
+      {
+        "arch": "Linear attn",
+        "seed": 0,
+        "family": "write_resid_all_layers",
+        "whole donor edit %": "2.0 [0.7, 3.7]",
+        "whole donor collateral %": "0.3 [-0.3, 1.1]"
+      }
+    ],
+    "settings": [
+      {
+        "group": "native memory",
+        "arch": "BDH",
+        "seed": 0,
+        "family": "state_rows_all_layers",
+        "layer": "all",
+        "method": "fit_group_donor",
+        "budget": "256/49152",
+        "test edit % [CI]": "97.7 [95.7, 99.0]",
+        "test collateral % [CI]": "0.0 [0.0, 0.0]",
+        "jointly-correct edit %": "97.5 [93.8, 100.0]",
+        "random same-k edit / collateral %": "0.0 / 0.0",
+        "rel. \u2016\u0394\u2016": 0.03576745672666667
+      },
+      {
+        "group": "native memory",
+        "arch": "Transformer",
+        "seed": 0,
+        "family": "kv_head_pos_all_layers",
+        "layer": "all",
+        "method": "example_donor",
+        "budget": "16/240",
+        "test edit % [CI]": "100.0 [100.0, 100.0]",
+        "test collateral % [CI]": "0.0 [0.0, 0.0]",
+        "jointly-correct edit %": "100.0 [100.0, 100.0]",
+        "random same-k edit / collateral %": "0.3 / 0.3",
+        "rel. \u2016\u0394\u2016": 0.16316531216000002
+      },
+      {
+        "group": "native memory",
+        "arch": "Linear attn",
+        "seed": 0,
+        "family": "state_rows_all_layers",
+        "layer": "all",
+        "method": "example_donor",
+        "budget": "16/1024",
+        "test edit % [CI]": "70.0 [64.7, 75.0]",
+        "test collateral % [CI]": "0.9 [-0.9, 2.7]",
+        "jointly-correct edit %": "81.2 [72.5, 90.0]",
+        "random same-k edit / collateral %": "2.3 / 0.4",
+        "rel. \u2016\u0394\u2016": 0.17322240268666667
+      },
+      {
+        "group": "token-aligned KV memory",
+        "arch": "BDH",
+        "seed": 0,
+        "family": "kv_pos_all_layers",
+        "layer": "all",
+        "method": "fit_group_donor",
+        "budget": "4/90",
+        "test edit % [CI]": "100.0 [100.0, 100.0]",
+        "test collateral % [CI]": "0.0 [0.0, 0.0]",
+        "jointly-correct edit %": "100.0 [100.0, 100.0]",
+        "random same-k edit / collateral %": "4.3 / 3.4",
+        "rel. \u2016\u0394\u2016": 0.1555663731
+      },
+      {
+        "group": "token-aligned KV memory",
+        "arch": "Transformer",
+        "seed": 0,
+        "family": "kv_pos_all_layers",
+        "layer": "all",
+        "method": "example_donor",
+        "budget": "4/60",
+        "test edit % [CI]": "100.0 [100.0, 100.0]",
+        "test collateral % [CI]": "0.0 [0.0, 0.0]",
+        "jointly-correct edit %": "100.0 [100.0, 100.0]",
+        "random same-k edit / collateral %": "4.0 / 3.1",
+        "rel. \u2016\u0394\u2016": 0.13820379714
+      },
+      {
+        "group": "token-aligned KV memory",
+        "arch": "Linear attn",
+        "seed": 0,
+        "family": "kv_pos_all_layers",
+        "layer": "all",
+        "method": "fit_group_donor",
+        "budget": "4/60",
+        "test edit % [CI]": "83.7 [79.3, 88.0]",
+        "test collateral % [CI]": "0.6 [-1.1, 2.1]",
+        "jointly-correct edit %": "100.0 [100.0, 100.0]",
+        "random same-k edit / collateral %": "7.3 / 5.8",
+        "rel. \u2016\u0394\u2016": 0.18663805098333333
+      },
+      {
+        "group": "write-position activations",
+        "arch": "BDH",
+        "seed": 0,
+        "family": "write_resid_all_layers",
+        "layer": "all",
+        "method": "fit_group_donor",
+        "budget": "256/768",
+        "test edit % [CI]": "100.0 [100.0, 100.0]",
+        "test collateral % [CI]": "0.0 [0.0, 0.0]",
+        "jointly-correct edit %": "100.0 [100.0, 100.0]",
+        "random same-k edit / collateral %": "87.7 / 0.0",
+        "rel. \u2016\u0394\u2016": 0.23188282793333334
+      },
+      {
+        "group": "write-position activations",
+        "arch": "Transformer",
+        "seed": 0,
+        "family": "write_resid_all_layers",
+        "layer": "all",
+        "method": "example_donor",
+        "budget": "256/1024",
+        "test edit % [CI]": "73.0 [68.0, 78.0]",
+        "test collateral % [CI]": "0.0 [0.0, 0.0]",
+        "jointly-correct edit %": "73.8 [63.7, 82.5]",
+        "random same-k edit / collateral %": "28.3 / 0.0",
+        "rel. \u2016\u0394\u2016": 0.12871295578666667
+      },
+      {
+        "group": "write-position activations",
+        "arch": "Linear attn",
+        "seed": 0,
+        "family": "write_resid_all_layers",
+        "layer": "all",
+        "method": "example_donor",
+        "budget": "1/1024",
+        "test edit % [CI]": "2.3 [0.7, 4.0]",
+        "test collateral % [CI]": "0.0 [0.0, 0.0]",
+        "jointly-correct edit %": "0.0 [0.0, 0.0]",
+        "random same-k edit / collateral %": "2.3 / 0.0",
+        "rel. \u2016\u0394\u2016": 0.030437425647
+      }
+    ],
+    "differences": [
+      {
+        "group": "native memory",
+        "seed": 0,
+        "subset": "all",
+        "comparison": "BDH \u2212 Transformer",
+        "n": 300,
+        "\u0394 edit (pp) [CI]": "-2.3 [-4.3, -1.0]",
+        "\u0394 collateral (pp) [CI]": "0.0 [0.0, 0.0]",
+        "\u0394 edit \u2265 +10pp": "no"
+      },
+      {
+        "group": "native memory",
+        "seed": 0,
+        "subset": "jointly correct",
+        "comparison": "BDH \u2212 Transformer",
+        "n": 80,
+        "\u0394 edit (pp) [CI]": "-2.5 [-6.2, 0.0]",
+        "\u0394 collateral (pp) [CI]": "0.0 [0.0, 0.0]",
+        "\u0394 edit \u2265 +10pp": "no"
+      },
+      {
+        "group": "native memory",
+        "seed": 0,
+        "subset": "all",
+        "comparison": "BDH \u2212 Linear attn",
+        "n": 300,
+        "\u0394 edit (pp) [CI]": "27.7 [22.3, 33.3]",
+        "\u0394 collateral (pp) [CI]": "-0.9 [-2.7, 0.9]",
+        "\u0394 edit \u2265 +10pp": "yes"
+      },
+      {
+        "group": "native memory",
+        "seed": 0,
+        "subset": "jointly correct",
+        "comparison": "BDH \u2212 Linear attn",
+        "n": 80,
+        "\u0394 edit (pp) [CI]": "16.2 [7.5, 26.2]",
+        "\u0394 collateral (pp) [CI]": "-0.8 [-2.1, 0.0]",
+        "\u0394 edit \u2265 +10pp": "yes"
+      },
+      {
+        "group": "token-aligned KV memory",
+        "seed": 0,
+        "subset": "all",
+        "comparison": "BDH \u2212 Transformer",
+        "n": 300,
+        "\u0394 edit (pp) [CI]": "0.0 [0.0, 0.0]",
+        "\u0394 collateral (pp) [CI]": "0.0 [0.0, 0.0]",
+        "\u0394 edit \u2265 +10pp": "no"
+      },
+      {
+        "group": "token-aligned KV memory",
+        "seed": 0,
+        "subset": "jointly correct",
+        "comparison": "BDH \u2212 Transformer",
+        "n": 80,
+        "\u0394 edit (pp) [CI]": "0.0 [0.0, 0.0]",
+        "\u0394 collateral (pp) [CI]": "0.0 [0.0, 0.0]",
+        "\u0394 edit \u2265 +10pp": "no"
+      },
+      {
+        "group": "token-aligned KV memory",
+        "seed": 0,
+        "subset": "all",
+        "comparison": "BDH \u2212 Linear attn",
+        "n": 300,
+        "\u0394 edit (pp) [CI]": "16.3 [12.0, 20.7]",
+        "\u0394 collateral (pp) [CI]": "-0.6 [-2.1, 1.1]",
+        "\u0394 edit \u2265 +10pp": "yes"
+      },
+      {
+        "group": "token-aligned KV memory",
+        "seed": 0,
+        "subset": "jointly correct",
+        "comparison": "BDH \u2212 Linear attn",
+        "n": 80,
+        "\u0394 edit (pp) [CI]": "0.0 [0.0, 0.0]",
+        "\u0394 collateral (pp) [CI]": "-0.4 [-1.2, 0.0]",
+        "\u0394 edit \u2265 +10pp": "no"
+      },
+      {
+        "group": "write-position activations",
+        "seed": 0,
+        "subset": "all",
+        "comparison": "BDH \u2212 Transformer",
+        "n": 300,
+        "\u0394 edit (pp) [CI]": "27.0 [22.0, 32.0]",
+        "\u0394 collateral (pp) [CI]": "0.0 [0.0, 0.0]",
+        "\u0394 edit \u2265 +10pp": "yes"
+      },
+      {
+        "group": "write-position activations",
+        "seed": 0,
+        "subset": "jointly correct",
+        "comparison": "BDH \u2212 Transformer",
+        "n": 80,
+        "\u0394 edit (pp) [CI]": "26.2 [17.5, 36.2]",
+        "\u0394 collateral (pp) [CI]": "0.0 [0.0, 0.0]",
+        "\u0394 edit \u2265 +10pp": "yes"
+      },
+      {
+        "group": "write-position activations",
+        "seed": 0,
+        "subset": "all",
+        "comparison": "BDH \u2212 Linear attn",
+        "n": 300,
+        "\u0394 edit (pp) [CI]": "97.7 [96.0, 99.3]",
+        "\u0394 collateral (pp) [CI]": "0.0 [0.0, 0.0]",
+        "\u0394 edit \u2265 +10pp": "yes"
+      },
+      {
+        "group": "write-position activations",
+        "seed": 0,
+        "subset": "jointly correct",
+        "comparison": "BDH \u2212 Linear attn",
+        "n": 80,
+        "\u0394 edit (pp) [CI]": "100.0 [100.0, 100.0]",
+        "\u0394 collateral (pp) [CI]": "0.0 [0.0, 0.0]",
+        "\u0394 edit \u2265 +10pp": "yes"
+      }
+    ]
+  },
   "architecture_comparison": {
     "settings": [
       {
@@ -1540,14 +2453,19 @@
       "evidence": "7/7 memory-family comparisons; 11/13 incl. write-position families"
     },
     {
-      "criterion": "BDH \u2265 +10 pp edit success at matched collateral vs a baseline (memory groups, jointly-correct scenarios; matched counterfactual, 4.5)",
+      "criterion": "BDH \u2265 +10 pp edit success at matched collateral vs a baseline in a comparable regime (test accuracy within 5 pp of BDH; memory groups, jointly-correct scenarios; donor transplants, 4.4c)",
       "met": false,
-      "evidence": "native memory s0 BDH \u2212 Transformer: -31.2 [-45.0, -16.2]; native memory s0 BDH \u2212 Linear attn: -70.0 [-80.0, -58.8]; token-aligned KV memory s0 BDH \u2212 Transformer: -31.2 [-45.0, -16.2]; token-aligned KV memory s0 BDH \u2212 Linear attn: -65.0 [-76.2, -53.8]"
+      "evidence": "native memory s0 BDH \u2212 Transformer: -2.5 [-6.2, 0.0]; token-aligned KV memory s0 BDH \u2212 Transformer: 0.0 [0.0, 0.0]"
+    },
+    {
+      "criterion": "(not counted) same criterion vs baselines outside the comparable regime",
+      "met": true,
+      "evidence": "native memory s0 BDH \u2212 Linear attn: 16.2 [7.5, 26.2]; token-aligned KV memory s0 BDH \u2212 Linear attn: 0.0 [0.0, 0.0]"
     },
     {
       "criterion": "(not counted) write-position activation patches, BDH \u2265 +10 pp",
       "met": true,
-      "evidence": "s0 BDH \u2212 Transformer: 20.0 [12.5, 28.7]; s0 BDH \u2212 Linear attn: 100.0 [100.0, 100.0]"
+      "evidence": "s0 BDH \u2212 Transformer: 26.2 [17.5, 36.2]; s0 BDH \u2212 Linear attn: 100.0 [100.0, 100.0]"
     }
   ]
 }

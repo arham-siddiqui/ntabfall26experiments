@@ -145,7 +145,21 @@
       "n_fit": 500,
       "n_cf_val": 300,
       "n_cf_test": 300,
-      "families": null
+      "families": [
+        "state_rows",
+        "kv_head_pos",
+        "kv_pos",
+        "write_resid"
+      ],
+      "tag": "_extra",
+      "parts_single": [
+        "donor"
+      ],
+      "parts_multi": [
+        "budgets",
+        "donor"
+      ],
+      "budget_mode": "coarse"
     }
   }
 }
