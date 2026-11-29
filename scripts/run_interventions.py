@@ -38,15 +38,19 @@ def main():
             if not (rd / "best.pt").exists():
                 print(f"[interv] skip {rd} (no checkpoint)")
                 continue
+            if (out / f"{arch}_seed{seed}{icfg.get('tag', '')}.csv.gz").exists() and not icfg.get("overwrite", False):
+                print(f"[interv] {arch} seed{seed}{icfg.get('tag', '')}: results exist, skipping")
+                continue
             model, mcfg, _ = load_model_from_run(rd, device)
             for p in model.parameters():
                 p.requires_grad_(False)
-            if seed == cfg["seeds"][0]:
+            if seed == cfg["seeds"][0] and not icfg.get("tag"):
                 examples += example_predictions(model, arch, cf, bcfg.gen, device)
             df = run_interventions(model, arch, seed, cf, bcfg.gen, device, icfg)
-            df.to_csv(out / f"{arch}_seed{seed}.csv.gz", index=False)
+            df.to_csv(out / f"{arch}_seed{seed}{icfg.get('tag', '')}.csv.gz", index=False)
             print(f"[interv] wrote {len(df)} rows for {arch} seed{seed}")
-        write_json(out / "examples.json", examples)
+        if examples:
+            write_json(out / "examples.json", examples)
     write_json(out / "interventions_meta.json", dict(config=cfg))
 
 

@@ -131,3 +131,22 @@ def test_collate_right_pads():
     assert b["idx"].shape == (2, len(exs[1]["tokens"]))
     assert b["idx"][0, b["qpos"][0]] == exs[0]["tokens"][-1]
     assert (b["idx"][0, b["qpos"][0] + 1 :] == 0).all()
+
+
+def test_donor_prefix():
+    from src.data.generator import make_donor_prefix
+
+    cfg = GenConfig()
+    V = cfg.vocab()
+    rng = np.random.default_rng(5)
+    for _ in range(50):
+        sc = make_counterfactual_scenario(rng, cfg, n_pairs=4)
+        d = make_donor_prefix(sc, cfg, rng)
+        assert len(d) == len(sc["prefix_orig"])
+        for i, p in enumerate(sc["value_pos"]):
+            if i == sc["changed"]:
+                assert d[p] == V.value(sc["values_cf"][i])  # target gets the counterfactual value
+            else:
+                assert d[p] != sc["prefix_orig"][p]  # every unrelated memory differs
+        others = [j for j in range(len(d)) if j not in sc["value_pos"]]
+        assert all(d[j] == sc["prefix_orig"][j] for j in others)

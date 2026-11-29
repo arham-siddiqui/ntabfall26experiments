@@ -1,0 +1,9 @@
+# Confirmatory seeds 1-2: same analysis, lighter intervention grid (main families, coarse budgets).
+defaults: [pilot.yaml]
+seeds: [1, 2]
+interventions:
+  families: [state_rows, kv_head_pos, kv_pos, write_resid]
+  parts_single: [controls, budgets, donor]
+  parts_multi: [controls, budgets, donor]
+  budget_mode: coarse
+  n_cf_val: 150

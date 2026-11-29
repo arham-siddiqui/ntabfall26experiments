@@ -31,7 +31,7 @@ from __future__ import annotations
 
 import torch
 
-SOURCES = ("cf", "orig", "zero")
+SOURCES = ("cf", "orig", "zero", "donor")
 
 
 class Family:
@@ -55,14 +55,16 @@ class Family:
         raise NotImplementedError
 
     # -- shared
-    def setup(self, orig_batch, cf_batch):
+    def setup(self, orig_batch, cf_batch, donor_batch=None):
         """Capture source activations from the counterfactual and original runs.
 
         Batches contain one sequence per scenario (all sources are prefix activations, which do
         not depend on the queried key); patches expand them to query rows via info["sc_idx"]."""
         m = self.model
         self.src = {}
-        for key, b in (("cf", cf_batch), ("orig", orig_batch)):
+        for key, b in (("cf", cf_batch), ("orig", orig_batch), ("donor", donor_batch)):
+            if b is None:
+                continue
             with torch.no_grad(), m.capture(self.capture_names()) as c:
                 m(b["idx"], qpos=b["qpos"])
             self.src[key] = c
@@ -315,8 +317,8 @@ class MultiLayer(Family):
     def capture_names(self):
         return [n for f in self.fams for n in f.capture_names()]
 
-    def setup(self, ob, cb):
-        super().setup(ob, cb)
+    def setup(self, ob, cb, db=None):
+        super().setup(ob, cb, db)
         for f in self.fams:
             f.src = {k: {n: v[n] for n in f.capture_names()} for k, v in self.src.items()}
 

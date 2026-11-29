@@ -167,18 +167,23 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     sets = eval_sets(bcfg, acfg)
     baselines(sets, bcfg, device).to_csv(out / "probe_baselines.csv", index=False)
-    all_p, all_d = [], []
+    per = out / "per_run"
+    per.mkdir(exist_ok=True)
     for arch in cfg["archs"]:
         for seed in cfg["seeds"]:
             rd = run_dir / arch / f"seed{seed}"
             if not (rd / "best.pt").exists():
                 print(f"[analyze] skip {rd} (no checkpoint)")
                 continue
+            if (per / f"probes_{arch}_seed{seed}.csv").exists() and not acfg.get("overwrite", False):
+                print(f"[analyze] {arch} seed{seed}: results exist, skipping")
+                continue
             p, d = analyze_run(rd, arch, seed, sets, bcfg, acfg, device)
-            all_p.append(p)
-            all_d.append(d)
-            pd.concat(all_p).to_csv(out / "probes.csv", index=False)
-            pd.concat(all_d).to_csv(out / "activation_stats.csv", index=False)
+            p.to_csv(per / f"probes_{arch}_seed{seed}.csv", index=False)
+            d.to_csv(per / f"stats_{arch}_seed{seed}.csv", index=False)
+    # combined tables over every analysed run
+    pd.concat([pd.read_csv(f) for f in sorted(per.glob("probes_*.csv"))]).to_csv(out / "probes.csv", index=False)
+    pd.concat([pd.read_csv(f) for f in sorted(per.glob("stats_*.csv"))]).to_csv(out / "activation_stats.csv", index=False)
     write_json(out / "analysis_meta.json", dict(config=cfg, n_sets={k: len(v) for k, v in sets.items()}))
     print(f"[analyze] wrote {out}")
 

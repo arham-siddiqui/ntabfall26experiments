@@ -243,6 +243,19 @@ def generate_cf_split(rng, cfg, n, n_pairs_choices, n_distractor_choices, seen) 
     return out
 
 
+def make_donor_prefix(sc: dict, cfg: GenConfig, rng: np.random.Generator) -> list[int]:
+    """A natural prefix with the same keys/positions in which the changed key holds its
+    counterfactual value and EVERY other key holds a different value than in the original.
+    Patching from this donor transplants unrelated memories too, so collateral damage becomes
+    measurable (with the matched counterfactual it is trivially zero)."""
+    V = cfg.vocab()
+    toks = list(sc["prefix_orig"])
+    for i, (k, v, p) in enumerate(zip(sc["keys"], sc["values_orig"], sc["value_pos"])):
+        nv = sc["values_cf"][i] if i == sc["changed"] else _sample_value(rng, cfg, k, exclude=v)
+        toks[p] = V.value(nv)
+    return toks
+
+
 def scenario_queries(sc: dict, cfg: GenConfig, which: str = "orig") -> list[dict]:
     """One query example per stored key, over the original or counterfactual prefix."""
     V = cfg.vocab()
