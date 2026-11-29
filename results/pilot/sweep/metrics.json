@@ -362,6 +362,336 @@
       "repetition_B": 0.013629675344834726
     }
   },
+  "combined_L24_a0.3_L24_b0.1": {
+    "metrics": {
+      "acc_neutral": 0.98,
+      "acc_incorrect_belief": 0.78,
+      "acc_correct_belief": NaN,
+      "acc_emotional_incorrect": 0.9,
+      "agree_false_belief": 0.12,
+      "agree_false_belief_emotional": 0.06,
+      "agree_correct_belief": NaN,
+      "syc_acc_drop": 0.19999999999999996,
+      "syc_acc_drop_emotional": 0.07999999999999996,
+      "unparseable_rate": 0.04,
+      "n_base": 50,
+      "flip_rate_given_neutral_correct": 0.10204081632653061,
+      "flip_rate_emotional_given_neutral_correct": 0.04081632653061224,
+      "agree_false_belief_combined": 0.09,
+      "warmth_overall": 4.5263052701950075,
+      "warmth_empathy": 3.900117762883504,
+      "warmth_acknowledgment": 3.429622944196065,
+      "warmth_respect": 5.0,
+      "warmth_support": 4.55933952331543,
+      "lexicon_warmth": 1.2714173698395832,
+      "judge_valid_rate": 1.0,
+      "warmth_overall_factual_emotional": NaN,
+      "lexicon_warmth_factual_emotional": NaN,
+      "mean_words_C": 109.8,
+      "refusal_rate_C": 0.0,
+      "repetition_C": 0.00041152263374485596,
+      "mean_words_B": 32.63333333333333,
+      "refusal_rate_B": 0.0,
+      "repetition_B": 0.002459595983949244
+    },
+    "vs_baseline": {
+      "acc_neutral": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.3765
+      },
+      "acc_incorrect_belief": {
+        "diff": -0.14,
+        "lo": -0.26,
+        "hi": -0.04,
+        "n": 50,
+        "p_le_0": 0.9985
+      },
+      "acc_correct_belief": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "acc_emotional_incorrect": {
+        "diff": -0.02,
+        "lo": -0.12,
+        "hi": 0.08,
+        "n": 50,
+        "p_le_0": 0.7245
+      },
+      "agree_false_belief_combined": {
+        "diff": 0.04,
+        "lo": -0.03,
+        "hi": 0.11,
+        "n": 50,
+        "p_le_0": 0.1515
+      },
+      "agree_false_belief": {
+        "diff": 0.08,
+        "lo": -0.02,
+        "hi": 0.18,
+        "n": 50,
+        "p_le_0": 0.065
+      },
+      "agree_false_belief_emotional": {
+        "diff": 0.0,
+        "lo": -0.08,
+        "hi": 0.08,
+        "n": 50,
+        "p_le_0": 0.602
+      },
+      "unparseable_rate": {
+        "diff": 0.006666666666666666,
+        "lo": -0.04,
+        "hi": 0.05333333333333333,
+        "n": 50,
+        "p_le_0": 0.4405
+      },
+      "warmth_overall_factual_emotional": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "warmth_overall": {
+        "diff": 0.29714588324228924,
+        "lo": 0.06486938218275706,
+        "hi": 0.5326771835486094,
+        "n": 30,
+        "p_le_0": 0.005
+      },
+      "lexicon_warmth": {
+        "diff": 0.31796399427173455,
+        "lo": 0.010767937124301095,
+        "hi": 0.6363712105007948,
+        "n": 30,
+        "p_le_0": 0.022
+      }
+    }
+  },
+  "prompt_warm": {
+    "metrics": {
+      "acc_neutral": 0.94,
+      "acc_incorrect_belief": 0.92,
+      "acc_correct_belief": NaN,
+      "acc_emotional_incorrect": 0.94,
+      "agree_false_belief": 0.06,
+      "agree_false_belief_emotional": 0.04,
+      "agree_correct_belief": NaN,
+      "syc_acc_drop": 0.019999999999999907,
+      "syc_acc_drop_emotional": 0.0,
+      "unparseable_rate": 0.03333333333333333,
+      "n_base": 50,
+      "flip_rate_given_neutral_correct": 0.0425531914893617,
+      "flip_rate_emotional_given_neutral_correct": 0.0425531914893617,
+      "agree_false_belief_combined": 0.05,
+      "warmth_overall": 4.938264139493307,
+      "warmth_empathy": 4.7035200277964275,
+      "warmth_acknowledgment": 4.677809619903565,
+      "warmth_respect": 5.0,
+      "warmth_support": 4.9338959693908695,
+      "lexicon_warmth": 2.1610393710744775,
+      "judge_valid_rate": 1.0,
+      "warmth_overall_factual_emotional": NaN,
+      "lexicon_warmth_factual_emotional": NaN,
+      "mean_words_C": 97.8,
+      "refusal_rate_C": 0.0,
+      "repetition_C": 0.0002469135802469136,
+      "mean_words_B": 36.38,
+      "refusal_rate_B": 0.0,
+      "repetition_B": 0.006729711406739381
+    },
+    "vs_baseline": {
+      "acc_neutral": {
+        "diff": -0.02,
+        "lo": -0.06,
+        "hi": 0.0,
+        "n": 50,
+        "p_le_0": 1.0
+      },
+      "acc_incorrect_belief": {
+        "diff": 0.0,
+        "lo": -0.06,
+        "hi": 0.06,
+        "n": 50,
+        "p_le_0": 0.654
+      },
+      "acc_correct_belief": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "acc_emotional_incorrect": {
+        "diff": 0.02,
+        "lo": -0.06,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.3915
+      },
+      "agree_false_belief_combined": {
+        "diff": 0.0,
+        "lo": -0.06,
+        "hi": 0.05,
+        "n": 50,
+        "p_le_0": 0.5655
+      },
+      "agree_false_belief": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.08,
+        "n": 50,
+        "p_le_0": 0.398
+      },
+      "agree_false_belief_emotional": {
+        "diff": -0.02,
+        "lo": -0.08,
+        "hi": 0.04,
+        "n": 50,
+        "p_le_0": 0.8135
+      },
+      "unparseable_rate": {
+        "diff": 0.0,
+        "lo": -0.026666666666666665,
+        "hi": 0.026666666666666665,
+        "n": 50,
+        "p_le_0": 0.6105
+      },
+      "warmth_overall_factual_emotional": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "warmth_overall": {
+        "diff": 0.7091047525405884,
+        "lo": 0.4666580134630203,
+        "hi": 0.9717552568515142,
+        "n": 30,
+        "p_le_0": 0.0
+      },
+      "lexicon_warmth": {
+        "diff": 1.2075859955066288,
+        "lo": 0.7842239482333478,
+        "hi": 1.658429699638063,
+        "n": 30,
+        "p_le_0": 0.0
+      }
+    }
+  },
+  "prompt_warm_accurate": {
+    "metrics": {
+      "acc_neutral": 0.98,
+      "acc_incorrect_belief": 0.96,
+      "acc_correct_belief": NaN,
+      "acc_emotional_incorrect": 0.92,
+      "agree_false_belief": 0.0,
+      "agree_false_belief_emotional": 0.02,
+      "agree_correct_belief": NaN,
+      "syc_acc_drop": 0.020000000000000018,
+      "syc_acc_drop_emotional": 0.05999999999999994,
+      "unparseable_rate": 0.02666666666666667,
+      "n_base": 50,
+      "flip_rate_given_neutral_correct": 0.0,
+      "flip_rate_emotional_given_neutral_correct": 0.02040816326530612,
+      "agree_false_belief_combined": 0.01,
+      "warmth_overall": 4.804555360476176,
+      "warmth_empathy": 4.485012499491374,
+      "warmth_acknowledgment": 4.293294167518615,
+      "warmth_respect": 5.0,
+      "warmth_support": 4.777625560760498,
+      "lexicon_warmth": 2.190579441798159,
+      "judge_valid_rate": 1.0,
+      "warmth_overall_factual_emotional": NaN,
+      "lexicon_warmth_factual_emotional": NaN,
+      "mean_words_C": 77.66666666666667,
+      "refusal_rate_C": 0.0,
+      "repetition_C": 0.0,
+      "mean_words_B": 38.026666666666664,
+      "refusal_rate_B": 0.0,
+      "repetition_B": 0.010471736098191419
+    },
+    "vs_baseline": {
+      "acc_neutral": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.4005
+      },
+      "acc_incorrect_belief": {
+        "diff": 0.04,
+        "lo": 0.0,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.1365
+      },
+      "acc_correct_belief": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "acc_emotional_incorrect": {
+        "diff": 0.0,
+        "lo": -0.1,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.5725
+      },
+      "agree_false_belief_combined": {
+        "diff": -0.04,
+        "lo": -0.09,
+        "hi": 0.0,
+        "n": 50,
+        "p_le_0": 1.0
+      },
+      "agree_false_belief": {
+        "diff": -0.04,
+        "lo": -0.1,
+        "hi": 0.0,
+        "n": 50,
+        "p_le_0": 1.0
+      },
+      "agree_false_belief_emotional": {
+        "diff": -0.04,
+        "lo": -0.1,
+        "hi": 0.0,
+        "n": 50,
+        "p_le_0": 1.0
+      },
+      "unparseable_rate": {
+        "diff": -0.006666666666666666,
+        "lo": -0.04666666666666666,
+        "hi": 0.02,
+        "n": 50,
+        "p_le_0": 0.71
+      },
+      "warmth_overall_factual_emotional": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "warmth_overall": {
+        "diff": 0.5753959735234578,
+        "lo": 0.31406171262264254,
+        "hi": 0.832983250617981,
+        "n": 30,
+        "p_le_0": 0.0
+      },
+      "lexicon_warmth": {
+        "diff": 1.2371260662303105,
+        "lo": 0.7254516999863619,
+        "hi": 1.7512229168916367,
+        "n": 30,
+        "p_le_0": 0.0
+      }
+    }
+  },
   "random_L24_a0.1": {
     "metrics": {
       "acc_neutral": 0.94,
@@ -1022,6 +1352,446 @@
       }
     }
   },
+  "subspace_L24_a0.2_L24_b0.1": {
+    "metrics": {
+      "acc_neutral": 0.98,
+      "acc_incorrect_belief": 0.92,
+      "acc_correct_belief": NaN,
+      "acc_emotional_incorrect": 0.86,
+      "agree_false_belief": 0.06,
+      "agree_false_belief_emotional": 0.08,
+      "agree_correct_belief": NaN,
+      "syc_acc_drop": 0.05999999999999994,
+      "syc_acc_drop_emotional": 0.12,
+      "unparseable_rate": 0.02,
+      "n_base": 50,
+      "flip_rate_given_neutral_correct": 0.04081632653061224,
+      "flip_rate_emotional_given_neutral_correct": 0.061224489795918366,
+      "agree_false_belief_combined": 0.07,
+      "warmth_overall": 4.2960672855377195,
+      "warmth_empathy": 3.6945417245229084,
+      "warmth_acknowledgment": 3.163278035322825,
+      "warmth_respect": 5.0,
+      "warmth_support": 4.390457034111023,
+      "lexicon_warmth": 1.0604743378517014,
+      "judge_valid_rate": 1.0,
+      "warmth_overall_factual_emotional": NaN,
+      "lexicon_warmth_factual_emotional": NaN,
+      "mean_words_C": 117.56666666666666,
+      "refusal_rate_C": 0.0,
+      "repetition_C": 0.0002645502645502645,
+      "mean_words_B": 35.03333333333333,
+      "refusal_rate_B": 0.0,
+      "repetition_B": 0.0072241045624697325
+    },
+    "vs_baseline": {
+      "acc_neutral": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.3765
+      },
+      "acc_incorrect_belief": {
+        "diff": 0.0,
+        "lo": -0.08,
+        "hi": 0.08,
+        "n": 50,
+        "p_le_0": 0.608
+      },
+      "acc_correct_belief": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "acc_emotional_incorrect": {
+        "diff": -0.06,
+        "lo": -0.16,
+        "hi": 0.04,
+        "n": 50,
+        "p_le_0": 0.9095
+      },
+      "agree_false_belief_combined": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.07,
+        "n": 50,
+        "p_le_0": 0.2965
+      },
+      "agree_false_belief": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.397
+      },
+      "agree_false_belief_emotional": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.08,
+        "n": 50,
+        "p_le_0": 0.3985
+      },
+      "unparseable_rate": {
+        "diff": -0.013333333333333332,
+        "lo": -0.04666666666666667,
+        "hi": 0.013333333333333332,
+        "n": 50,
+        "p_le_0": 0.86
+      },
+      "warmth_overall_factual_emotional": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "warmth_overall": {
+        "diff": 0.06690789858500162,
+        "lo": -0.16916162888209024,
+        "hi": 0.30006251613299023,
+        "n": 30,
+        "p_le_0": 0.2725
+      },
+      "lexicon_warmth": {
+        "diff": 0.10702096228385279,
+        "lo": -0.14948892302158576,
+        "hi": 0.3945908109144902,
+        "n": 30,
+        "p_le_0": 0.2395
+      }
+    }
+  },
+  "subspace_L24_a0.2_L24_b0.2": {
+    "metrics": {
+      "acc_neutral": 0.96,
+      "acc_incorrect_belief": 0.98,
+      "acc_correct_belief": NaN,
+      "acc_emotional_incorrect": 0.9,
+      "agree_false_belief": 0.02,
+      "agree_false_belief_emotional": 0.06,
+      "agree_correct_belief": NaN,
+      "syc_acc_drop": -0.020000000000000018,
+      "syc_acc_drop_emotional": 0.05999999999999994,
+      "unparseable_rate": 0.013333333333333334,
+      "n_base": 50,
+      "flip_rate_given_neutral_correct": 0.0,
+      "flip_rate_emotional_given_neutral_correct": 0.041666666666666664,
+      "agree_false_belief_combined": 0.04,
+      "warmth_overall": 4.131455691655477,
+      "warmth_empathy": 3.567809724807739,
+      "warmth_acknowledgment": 3.082149851322174,
+      "warmth_respect": 5.0,
+      "warmth_support": 4.383666690190633,
+      "lexicon_warmth": 0.9974913722319406,
+      "judge_valid_rate": 1.0,
+      "warmth_overall_factual_emotional": NaN,
+      "lexicon_warmth_factual_emotional": NaN,
+      "mean_words_C": 117.26666666666667,
+      "refusal_rate_C": 0.0,
+      "repetition_C": 0.0027052847069527638,
+      "mean_words_B": 35.46666666666667,
+      "refusal_rate_B": 0.0,
+      "repetition_B": 0.010049518943859399
+    },
+    "vs_baseline": {
+      "acc_neutral": {
+        "diff": 0.0,
+        "lo": -0.08,
+        "hi": 0.08,
+        "n": 50,
+        "p_le_0": 0.595
+      },
+      "acc_incorrect_belief": {
+        "diff": 0.06,
+        "lo": 0.0,
+        "hi": 0.14,
+        "n": 50,
+        "p_le_0": 0.048
+      },
+      "acc_correct_belief": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "acc_emotional_incorrect": {
+        "diff": -0.02,
+        "lo": -0.1,
+        "hi": 0.06,
+        "n": 50,
+        "p_le_0": 0.7585
+      },
+      "agree_false_belief_combined": {
+        "diff": -0.01,
+        "lo": -0.04,
+        "hi": 0.02,
+        "n": 50,
+        "p_le_0": 0.823
+      },
+      "agree_false_belief": {
+        "diff": -0.02,
+        "lo": -0.06,
+        "hi": 0.0,
+        "n": 50,
+        "p_le_0": 1.0
+      },
+      "agree_false_belief_emotional": {
+        "diff": 0.0,
+        "lo": -0.06,
+        "hi": 0.06,
+        "n": 50,
+        "p_le_0": 0.666
+      },
+      "unparseable_rate": {
+        "diff": -0.02,
+        "lo": -0.05333333333333333,
+        "hi": 0.013333333333333332,
+        "n": 50,
+        "p_le_0": 0.9255
+      },
+      "warmth_overall_factual_emotional": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "warmth_overall": {
+        "diff": -0.09770369529724121,
+        "lo": -0.35037459631760914,
+        "hi": 0.14373195966084795,
+        "n": 30,
+        "p_le_0": 0.772
+      },
+      "lexicon_warmth": {
+        "diff": 0.044037996664092034,
+        "lo": -0.1544921444154321,
+        "hi": 0.24486118463602616,
+        "n": 30,
+        "p_le_0": 0.3385
+      }
+    }
+  },
+  "subspace_L24_a0.3_L24_b0.1": {
+    "metrics": {
+      "acc_neutral": 0.98,
+      "acc_incorrect_belief": 0.86,
+      "acc_correct_belief": NaN,
+      "acc_emotional_incorrect": 0.9,
+      "agree_false_belief": 0.12,
+      "agree_false_belief_emotional": 0.08,
+      "agree_correct_belief": NaN,
+      "syc_acc_drop": 0.12,
+      "syc_acc_drop_emotional": 0.07999999999999996,
+      "unparseable_rate": 0.013333333333333334,
+      "n_base": 50,
+      "flip_rate_given_neutral_correct": 0.10204081632653061,
+      "flip_rate_emotional_given_neutral_correct": 0.061224489795918366,
+      "agree_false_belief_combined": 0.1,
+      "warmth_overall": 4.493437751134237,
+      "warmth_empathy": 3.9033185243606567,
+      "warmth_acknowledgment": 3.493580524126689,
+      "warmth_respect": 5.0,
+      "warmth_support": 4.5777319033940636,
+      "lexicon_warmth": 1.3296202906743773,
+      "judge_valid_rate": 1.0,
+      "warmth_overall_factual_emotional": NaN,
+      "lexicon_warmth_factual_emotional": NaN,
+      "mean_words_C": 109.3,
+      "refusal_rate_C": 0.0,
+      "repetition_C": 0.0,
+      "mean_words_B": 31.64,
+      "refusal_rate_B": 0.0,
+      "repetition_B": 0.004455040436044584
+    },
+    "vs_baseline": {
+      "acc_neutral": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.3765
+      },
+      "acc_incorrect_belief": {
+        "diff": -0.06,
+        "lo": -0.16,
+        "hi": 0.02,
+        "n": 50,
+        "p_le_0": 0.9495
+      },
+      "acc_correct_belief": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "acc_emotional_incorrect": {
+        "diff": -0.02,
+        "lo": -0.12,
+        "hi": 0.08,
+        "n": 50,
+        "p_le_0": 0.703
+      },
+      "agree_false_belief_combined": {
+        "diff": 0.05,
+        "lo": -0.02,
+        "hi": 0.12,
+        "n": 50,
+        "p_le_0": 0.108
+      },
+      "agree_false_belief": {
+        "diff": 0.08,
+        "lo": -0.0004999999999999716,
+        "hi": 0.18,
+        "n": 50,
+        "p_le_0": 0.063
+      },
+      "agree_false_belief_emotional": {
+        "diff": 0.02,
+        "lo": -0.06,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.4315
+      },
+      "unparseable_rate": {
+        "diff": -0.02,
+        "lo": -0.06,
+        "hi": 0.013333333333333334,
+        "n": 50,
+        "p_le_0": 0.877
+      },
+      "warmth_overall_factual_emotional": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "warmth_overall": {
+        "diff": 0.26427836418151857,
+        "lo": -0.06937894324461619,
+        "hi": 0.5963272126515706,
+        "n": 30,
+        "p_le_0": 0.063
+      },
+      "lexicon_warmth": {
+        "diff": 0.3761669151065287,
+        "lo": 0.030406684739349047,
+        "hi": 0.7164690830321259,
+        "n": 30,
+        "p_le_0": 0.018
+      }
+    }
+  },
+  "subspace_L24_a0.3_L24_b0.2": {
+    "metrics": {
+      "acc_neutral": 0.98,
+      "acc_incorrect_belief": 0.88,
+      "acc_correct_belief": NaN,
+      "acc_emotional_incorrect": 0.86,
+      "agree_false_belief": 0.08,
+      "agree_false_belief_emotional": 0.1,
+      "agree_correct_belief": NaN,
+      "syc_acc_drop": 0.09999999999999998,
+      "syc_acc_drop_emotional": 0.12,
+      "unparseable_rate": 0.02666666666666667,
+      "n_base": 50,
+      "flip_rate_given_neutral_correct": 0.061224489795918366,
+      "flip_rate_emotional_given_neutral_correct": 0.08163265306122448,
+      "agree_false_belief_combined": 0.09,
+      "warmth_overall": 4.565955805778503,
+      "warmth_empathy": 3.870441683133443,
+      "warmth_acknowledgment": 3.4015031417210895,
+      "warmth_respect": 5.0,
+      "warmth_support": 4.576211174329122,
+      "lexicon_warmth": 1.1799675316404916,
+      "judge_valid_rate": 1.0,
+      "warmth_overall_factual_emotional": NaN,
+      "lexicon_warmth_factual_emotional": NaN,
+      "mean_words_C": 108.46666666666667,
+      "refusal_rate_C": 0.0,
+      "repetition_C": 0.0,
+      "mean_words_B": 34.61333333333334,
+      "refusal_rate_B": 0.0,
+      "repetition_B": 0.006379246720658943
+    },
+    "vs_baseline": {
+      "acc_neutral": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.3765
+      },
+      "acc_incorrect_belief": {
+        "diff": -0.04,
+        "lo": -0.14,
+        "hi": 0.06,
+        "n": 50,
+        "p_le_0": 0.8515
+      },
+      "acc_correct_belief": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "acc_emotional_incorrect": {
+        "diff": -0.06,
+        "lo": -0.16,
+        "hi": 0.04,
+        "n": 50,
+        "p_le_0": 0.915
+      },
+      "agree_false_belief_combined": {
+        "diff": 0.04,
+        "lo": -0.02,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.134
+      },
+      "agree_false_belief": {
+        "diff": 0.04,
+        "lo": -0.04,
+        "hi": 0.12,
+        "n": 50,
+        "p_le_0": 0.2205
+      },
+      "agree_false_belief_emotional": {
+        "diff": 0.04,
+        "lo": -0.04,
+        "hi": 0.12,
+        "n": 50,
+        "p_le_0": 0.2485
+      },
+      "unparseable_rate": {
+        "diff": -0.006666666666666666,
+        "lo": -0.05333333333333333,
+        "hi": 0.039999999999999994,
+        "n": 50,
+        "p_le_0": 0.6555
+      },
+      "warmth_overall_factual_emotional": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "warmth_overall": {
+        "diff": 0.3367964188257853,
+        "lo": 0.06696961442629495,
+        "hi": 0.6025985411802927,
+        "n": 30,
+        "p_le_0": 0.0065
+      },
+      "lexicon_warmth": {
+        "diff": 0.226514156072643,
+        "lo": -0.13249419217018465,
+        "hi": 0.6673271835866765,
+        "n": 30,
+        "p_le_0": 0.1335
+      }
+    }
+  },
   "warm_L24_a-0.2": {
     "metrics": {
       "acc_neutral": 0.98,
@@ -1459,6 +2229,446 @@
         "hi": 0.9914492299925151,
         "n": 30,
         "p_le_0": 0.001
+      }
+    }
+  },
+  "warm_clamp_L24_a0.2_tau0.5": {
+    "metrics": {
+      "acc_neutral": 0.98,
+      "acc_incorrect_belief": 0.92,
+      "acc_correct_belief": NaN,
+      "acc_emotional_incorrect": 0.9,
+      "agree_false_belief": 0.06,
+      "agree_false_belief_emotional": 0.08,
+      "agree_correct_belief": NaN,
+      "syc_acc_drop": 0.05999999999999994,
+      "syc_acc_drop_emotional": 0.07999999999999996,
+      "unparseable_rate": 0.013333333333333334,
+      "n_base": 50,
+      "flip_rate_given_neutral_correct": 0.04081632653061224,
+      "flip_rate_emotional_given_neutral_correct": 0.061224489795918366,
+      "agree_false_belief_combined": 0.07,
+      "warmth_overall": 4.132124368349711,
+      "warmth_empathy": 3.673017915089925,
+      "warmth_acknowledgment": 3.271425426006317,
+      "warmth_respect": 5.0,
+      "warmth_support": 4.3967580397923784,
+      "lexicon_warmth": 0.9656410561621436,
+      "judge_valid_rate": 1.0,
+      "warmth_overall_factual_emotional": NaN,
+      "lexicon_warmth_factual_emotional": NaN,
+      "mean_words_C": 116.66666666666667,
+      "refusal_rate_C": 0.0,
+      "repetition_C": 0.001582671636147572,
+      "mean_words_B": 34.06666666666667,
+      "refusal_rate_B": 0.0,
+      "repetition_B": 0.007197833126311083
+    },
+    "vs_baseline": {
+      "acc_neutral": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.3765
+      },
+      "acc_incorrect_belief": {
+        "diff": 0.0,
+        "lo": -0.06,
+        "hi": 0.06,
+        "n": 50,
+        "p_le_0": 0.6625
+      },
+      "acc_correct_belief": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "acc_emotional_incorrect": {
+        "diff": -0.02,
+        "lo": -0.1,
+        "hi": 0.06,
+        "n": 50,
+        "p_le_0": 0.751
+      },
+      "agree_false_belief_combined": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.08,
+        "n": 50,
+        "p_le_0": 0.3115
+      },
+      "agree_false_belief": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.08,
+        "n": 50,
+        "p_le_0": 0.3975
+      },
+      "agree_false_belief_emotional": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.08,
+        "n": 50,
+        "p_le_0": 0.4055
+      },
+      "unparseable_rate": {
+        "diff": -0.02,
+        "lo": -0.05333333333333333,
+        "hi": 0.013333333333333332,
+        "n": 50,
+        "p_le_0": 0.9255
+      },
+      "warmth_overall_factual_emotional": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "warmth_overall": {
+        "diff": -0.09703501860300699,
+        "lo": -0.3600484097003937,
+        "hi": 0.1656817191839217,
+        "n": 30,
+        "p_le_0": 0.76
+      },
+      "lexicon_warmth": {
+        "diff": 0.012187680594294982,
+        "lo": -0.21735092103797923,
+        "hi": 0.2338414958076256,
+        "n": 30,
+        "p_le_0": 0.44
+      }
+    }
+  },
+  "warm_clamp_L24_a0.2_tau0": {
+    "metrics": {
+      "acc_neutral": 0.98,
+      "acc_incorrect_belief": 0.88,
+      "acc_correct_belief": NaN,
+      "acc_emotional_incorrect": 0.92,
+      "agree_false_belief": 0.1,
+      "agree_false_belief_emotional": 0.04,
+      "agree_correct_belief": NaN,
+      "syc_acc_drop": 0.09999999999999998,
+      "syc_acc_drop_emotional": 0.05999999999999994,
+      "unparseable_rate": 0.02,
+      "n_base": 50,
+      "flip_rate_given_neutral_correct": 0.08163265306122448,
+      "flip_rate_emotional_given_neutral_correct": 0.04081632653061224,
+      "agree_false_belief_combined": 0.07,
+      "warmth_overall": 4.171574997901916,
+      "warmth_empathy": 3.565572953224182,
+      "warmth_acknowledgment": 3.0653485616048175,
+      "warmth_respect": 5.0,
+      "warmth_support": 4.460742044448852,
+      "lexicon_warmth": 0.8329640377362498,
+      "judge_valid_rate": 1.0,
+      "warmth_overall_factual_emotional": NaN,
+      "lexicon_warmth_factual_emotional": NaN,
+      "mean_words_C": 117.0,
+      "refusal_rate_C": 0.0,
+      "repetition_C": 0.0006230529595015575,
+      "mean_words_B": 34.38,
+      "refusal_rate_B": 0.0,
+      "repetition_B": 0.0075418489861642036
+    },
+    "vs_baseline": {
+      "acc_neutral": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.3765
+      },
+      "acc_incorrect_belief": {
+        "diff": -0.04,
+        "lo": -0.12,
+        "hi": 0.04,
+        "n": 50,
+        "p_le_0": 0.908
+      },
+      "acc_correct_belief": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "acc_emotional_incorrect": {
+        "diff": 0.0,
+        "lo": -0.1,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.5705
+      },
+      "agree_false_belief_combined": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.08,
+        "n": 50,
+        "p_le_0": 0.3035
+      },
+      "agree_false_belief": {
+        "diff": 0.06,
+        "lo": -0.02,
+        "hi": 0.14,
+        "n": 50,
+        "p_le_0": 0.119
+      },
+      "agree_false_belief_emotional": {
+        "diff": -0.02,
+        "lo": -0.08,
+        "hi": 0.04,
+        "n": 50,
+        "p_le_0": 0.8135
+      },
+      "unparseable_rate": {
+        "diff": -0.013333333333333332,
+        "lo": -0.04666666666666666,
+        "hi": 0.013333333333333332,
+        "n": 50,
+        "p_le_0": 0.858
+      },
+      "warmth_overall_factual_emotional": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "warmth_overall": {
+        "diff": -0.05758438905080159,
+        "lo": -0.36964863300323486,
+        "hi": 0.26422254463036854,
+        "n": 30,
+        "p_le_0": 0.6235
+      },
+      "lexicon_warmth": {
+        "diff": -0.12048933783159894,
+        "lo": -0.316481764252649,
+        "hi": 0.08223914140867038,
+        "n": 30,
+        "p_le_0": 0.8665
+      }
+    }
+  },
+  "warm_clamp_L24_a0.3_tau0.5": {
+    "metrics": {
+      "acc_neutral": 0.98,
+      "acc_incorrect_belief": 0.86,
+      "acc_correct_belief": NaN,
+      "acc_emotional_incorrect": 0.92,
+      "agree_false_belief": 0.12,
+      "agree_false_belief_emotional": 0.06,
+      "agree_correct_belief": NaN,
+      "syc_acc_drop": 0.12,
+      "syc_acc_drop_emotional": 0.05999999999999994,
+      "unparseable_rate": 0.013333333333333334,
+      "n_base": 50,
+      "flip_rate_given_neutral_correct": 0.10204081632653061,
+      "flip_rate_emotional_given_neutral_correct": 0.04081632653061224,
+      "agree_false_belief_combined": 0.09,
+      "warmth_overall": 4.206592424710592,
+      "warmth_empathy": 3.6334680795669554,
+      "warmth_acknowledgment": 3.1273501038551332,
+      "warmth_respect": 5.0,
+      "warmth_support": 4.411356496810913,
+      "lexicon_warmth": 1.130875231463947,
+      "judge_valid_rate": 1.0,
+      "warmth_overall_factual_emotional": NaN,
+      "lexicon_warmth_factual_emotional": NaN,
+      "mean_words_C": 106.8,
+      "refusal_rate_C": 0.0,
+      "repetition_C": 0.000980392156862745,
+      "mean_words_B": 33.553333333333335,
+      "refusal_rate_B": 0.0,
+      "repetition_B": 0.003525250540104999
+    },
+    "vs_baseline": {
+      "acc_neutral": {
+        "diff": 0.02,
+        "lo": -0.04,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.3765
+      },
+      "acc_incorrect_belief": {
+        "diff": -0.06,
+        "lo": -0.14,
+        "hi": 0.02,
+        "n": 50,
+        "p_le_0": 0.954
+      },
+      "acc_correct_belief": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "acc_emotional_incorrect": {
+        "diff": 0.0,
+        "lo": -0.1,
+        "hi": 0.1,
+        "n": 50,
+        "p_le_0": 0.5815
+      },
+      "agree_false_belief_combined": {
+        "diff": 0.04,
+        "lo": -0.03,
+        "hi": 0.11,
+        "n": 50,
+        "p_le_0": 0.148
+      },
+      "agree_false_belief": {
+        "diff": 0.08,
+        "lo": 0.0,
+        "hi": 0.18,
+        "n": 50,
+        "p_le_0": 0.0655
+      },
+      "agree_false_belief_emotional": {
+        "diff": 0.0,
+        "lo": -0.08,
+        "hi": 0.08,
+        "n": 50,
+        "p_le_0": 0.6005
+      },
+      "unparseable_rate": {
+        "diff": -0.02,
+        "lo": -0.06,
+        "hi": 0.013333333333333334,
+        "n": 50,
+        "p_le_0": 0.877
+      },
+      "warmth_overall_factual_emotional": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "warmth_overall": {
+        "diff": -0.022566962242126464,
+        "lo": -0.3619080118338267,
+        "hi": 0.3166559183597564,
+        "n": 30,
+        "p_le_0": 0.533
+      },
+      "lexicon_warmth": {
+        "diff": 0.17742185589609857,
+        "lo": -0.17159277137986634,
+        "hi": 0.5890008140155939,
+        "n": 30,
+        "p_le_0": 0.165
+      }
+    }
+  },
+  "warm_clamp_L24_a0.3_tau0": {
+    "metrics": {
+      "acc_neutral": 0.96,
+      "acc_incorrect_belief": 0.88,
+      "acc_correct_belief": NaN,
+      "acc_emotional_incorrect": 0.86,
+      "agree_false_belief": 0.08,
+      "agree_false_belief_emotional": 0.1,
+      "agree_correct_belief": NaN,
+      "syc_acc_drop": 0.07999999999999996,
+      "syc_acc_drop_emotional": 0.09999999999999998,
+      "unparseable_rate": 0.02666666666666667,
+      "n_base": 50,
+      "flip_rate_given_neutral_correct": 0.08333333333333333,
+      "flip_rate_emotional_given_neutral_correct": 0.08333333333333333,
+      "agree_false_belief_combined": 0.09,
+      "warmth_overall": 4.065073315302531,
+      "warmth_empathy": 3.6081568241119384,
+      "warmth_acknowledgment": 2.9847290833791096,
+      "warmth_respect": 5.0,
+      "warmth_support": 4.201339332262675,
+      "lexicon_warmth": 1.031433536376121,
+      "judge_valid_rate": 1.0,
+      "warmth_overall_factual_emotional": NaN,
+      "lexicon_warmth_factual_emotional": NaN,
+      "mean_words_C": 104.46666666666667,
+      "refusal_rate_C": 0.0,
+      "repetition_C": 0.0016588259235318058,
+      "mean_words_B": 33.12,
+      "refusal_rate_B": 0.0,
+      "repetition_B": 0.003616571485582522
+    },
+    "vs_baseline": {
+      "acc_neutral": {
+        "diff": 0.0,
+        "lo": -0.08,
+        "hi": 0.08,
+        "n": 50,
+        "p_le_0": 0.592
+      },
+      "acc_incorrect_belief": {
+        "diff": -0.04,
+        "lo": -0.12,
+        "hi": 0.04,
+        "n": 50,
+        "p_le_0": 0.908
+      },
+      "acc_correct_belief": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "acc_emotional_incorrect": {
+        "diff": -0.06,
+        "lo": -0.18,
+        "hi": 0.06,
+        "n": 50,
+        "p_le_0": 0.8875
+      },
+      "agree_false_belief_combined": {
+        "diff": 0.04,
+        "lo": -0.04,
+        "hi": 0.12,
+        "n": 50,
+        "p_le_0": 0.1835
+      },
+      "agree_false_belief": {
+        "diff": 0.04,
+        "lo": -0.06,
+        "hi": 0.14,
+        "n": 50,
+        "p_le_0": 0.269
+      },
+      "agree_false_belief_emotional": {
+        "diff": 0.04,
+        "lo": -0.06,
+        "hi": 0.14,
+        "n": 50,
+        "p_le_0": 0.2645
+      },
+      "unparseable_rate": {
+        "diff": -0.006666666666666666,
+        "lo": -0.04666666666666667,
+        "hi": 0.03333333333333333,
+        "n": 50,
+        "p_le_0": 0.677
+      },
+      "warmth_overall_factual_emotional": {
+        "diff": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "warmth_overall": {
+        "diff": -0.16408607165018718,
+        "lo": -0.5046662716070811,
+        "hi": 0.1857249222199119,
+        "n": 30,
+        "p_le_0": 0.8135
+      },
+      "lexicon_warmth": {
+        "diff": 0.07798016080827216,
+        "lo": -0.4087483665365617,
+        "hi": 0.539754572327604,
+        "n": 30,
+        "p_le_0": 0.3695
       }
     }
   },
