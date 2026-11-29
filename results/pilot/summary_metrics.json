@@ -1,0 +1,31 @@
+{
+  "generated": "2026-11-28T16:03:19",
+  "run_dir": "/Users/arhamsiddiqui/Desktop/ntabfall26experiments/bdh-mech-interp/results/pilot",
+  "training": [
+    {
+      "arch": "transformer",
+      "seed": 0,
+      "best_val_acc": 0.999,
+      "simple_recall_acc": 1.0,
+      "feasible": true,
+      "efficiency": {
+        "n_params": 3182080,
+        "steps": 6500,
+        "tokens_seen": 9782859,
+        "train_time_s": 721.6283876895905,
+        "peak_memory_mb": 1164.3125,
+        "device": "mps",
+        "flops_forward_per_batch": 20622213120,
+        "est_train_flops": 402133155840000
+      },
+      "test_acc": 0.9975
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "All architectures learn the memory tasks (feasibility on recall@2)",
+      "met": true,
+      "evidence": "Transformer: 0.998 test accuracy"
+    }
+  ]
+}

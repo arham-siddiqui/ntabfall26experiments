@@ -25,3 +25,10 @@ Consider using tensor.detach() first. (Triggered internally at /Users/runner/wor
 [step 5000] train_loss=0.0063 val_loss=0.0485 val_acc=0.9840 by_task={'interference': 0.996, 'overwrite': 0.962, 'recall': 0.99} t=574s
 [step 5250] train_loss=0.0070 val_loss=0.0619 val_acc=0.9880 by_task={'interference': 1.0, 'overwrite': 0.97, 'recall': 0.992} t=593s
 [step 5500] train_loss=0.0022 val_loss=0.0149 val_acc=0.9930 by_task={'interference': 1.0, 'overwrite': 0.973, 'recall': 1.0} t=609s
+[step 5750] train_loss=0.0013 val_loss=0.0245 val_acc=0.9960 by_task={'interference': 1.0, 'overwrite': 0.992, 'recall': 0.996} t=628s
+[step 6000] train_loss=0.0149 val_loss=0.0094 val_acc=0.9970 by_task={'interference': 1.0, 'overwrite': 0.996, 'recall': 0.996} t=667s
+[step 6250] train_loss=0.0036 val_loss=0.0129 val_acc=0.9970 by_task={'interference': 1.0, 'overwrite': 0.996, 'recall': 0.996} t=704s
+[step 6500] train_loss=0.0001 val_loss=0.0015 val_acc=0.9990 by_task={'interference': 1.0, 'overwrite': 1.0, 'recall': 0.998} t=722s
+[early stop] val_acc >= 0.995 for 4 evals
+Python(67086) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+[done] test acc=0.9975 simple_recall=1.0000 -> /Users/arhamsiddiqui/Desktop/ntabfall26experiments/bdh-mech-interp/results/pilot/transformer/seed0

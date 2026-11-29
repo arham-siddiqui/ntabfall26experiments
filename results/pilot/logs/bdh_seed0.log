@@ -8,3 +8,17 @@ Consider using tensor.detach() first. (Triggered internally at /Users/runner/wor
 [step 750] train_loss=0.7994 val_loss=0.7651 val_acc=0.7100 by_task={'interference': 0.87, 'overwrite': 0.659, 'recall': 0.66} t=285s
 [step 1000] train_loss=0.4398 val_loss=0.6957 val_acc=0.7290 by_task={'interference': 0.9, 'overwrite': 0.659, 'recall': 0.684} t=463s
 [step 1250] train_loss=0.4402 val_loss=0.5752 val_acc=0.7710 by_task={'interference': 0.916, 'overwrite': 0.754, 'recall': 0.71} t=657s
+[step 1500] train_loss=0.2577 val_loss=0.2456 val_acc=0.9050 by_task={'interference': 0.975, 'overwrite': 0.852, 'recall': 0.899} t=1681s
+[step 1750] train_loss=0.0762 val_loss=0.1542 val_acc=0.9450 by_task={'interference': 0.979, 'overwrite': 0.928, 'recall': 0.938} t=2034s
+[step 2000] train_loss=0.1004 val_loss=0.1456 val_acc=0.9530 by_task={'interference': 0.987, 'overwrite': 0.947, 'recall': 0.94} t=2104s
+[step 2250] train_loss=0.1644 val_loss=0.0821 val_acc=0.9760 by_task={'interference': 0.987, 'overwrite': 0.97, 'recall': 0.974} t=2174s
+[step 2500] train_loss=0.0565 val_loss=0.0552 val_acc=0.9880 by_task={'interference': 0.992, 'overwrite': 0.977, 'recall': 0.992} t=2237s
+[step 2750] train_loss=0.0514 val_loss=0.0302 val_acc=0.9920 by_task={'interference': 1.0, 'overwrite': 0.985, 'recall': 0.992} t=2300s
+[step 3000] train_loss=0.0142 val_loss=0.0390 val_acc=0.9870 by_task={'interference': 1.0, 'overwrite': 0.966, 'recall': 0.992} t=2377s
+[step 3250] train_loss=0.0021 val_loss=0.0101 val_acc=0.9960 by_task={'interference': 1.0, 'overwrite': 0.989, 'recall': 0.998} t=2519s
+[step 3500] train_loss=0.0295 val_loss=0.0112 val_acc=0.9980 by_task={'interference': 1.0, 'overwrite': 0.996, 'recall': 0.998} t=2982s
+[step 3750] train_loss=0.0004 val_loss=0.0046 val_acc=0.9980 by_task={'interference': 1.0, 'overwrite': 0.992, 'recall': 1.0} t=3390s
+[step 4000] train_loss=0.0136 val_loss=0.0034 val_acc=0.9980 by_task={'interference': 1.0, 'overwrite': 0.996, 'recall': 0.998} t=3559s
+[early stop] val_acc >= 0.995 for 4 evals
+Python(70159) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+[done] test acc=0.9950 simple_recall=1.0000 -> /Users/arhamsiddiqui/Desktop/ntabfall26experiments/bdh-mech-interp/results/pilot/bdh/seed0
