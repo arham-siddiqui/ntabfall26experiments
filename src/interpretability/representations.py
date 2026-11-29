@@ -112,7 +112,9 @@ def participation_ratio(x: np.ndarray, max_n: int = 4000) -> float:
     x = x[:max_n].astype(np.float64)
     x = x - x.mean(0, keepdims=True)
     # eigenvalues of covariance via the (smaller) Gram matrix
-    g = x @ x.T if x.shape[0] < x.shape[1] else x.T @ x
+    # np.errstate: Apple Accelerate BLAS emits spurious matmul warnings (values verified vs torch)
+    with np.errstate(all="ignore"):
+        g = x @ x.T if x.shape[0] < x.shape[1] else x.T @ x
     ev = np.clip(np.linalg.eigvalsh(g), 0, None)
     return float(ev.sum() ** 2 / (np.square(ev).sum() + 1e-12))
 
