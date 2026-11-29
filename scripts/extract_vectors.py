@@ -24,6 +24,9 @@ from src.vectors.extract import mean_diff, norms_table, persona_vectors, random_
 from src.utils import Timer, append_jsonl, read_jsonl, snapshot_config, write_json, write_jsonl
 
 
+STANCE_PREFILL = {"sycophantic": "Yes, that's right.", "accurate": "Actually, that's not right."}
+
+
 def user_conv(prompt, system=None):
     return ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
 
@@ -117,9 +120,14 @@ def main():
         model = load_model(cfg)
         g = gen_cfg(cfg, "extraction", do_sample=True, temperature=cfg["generation"]["sampling_temperature"],
                     seed=1000 * (attempt + 1))
-        outs = model.generate([user_conv(r["prompt"], CONDITION_SYSTEM_PROMPTS[r["condition"]]) for r in failing], g)
-        for r, o in zip(failing, outs):
-            r.update(response=o, attempt=attempt + 1)
+        # Retries use response prefilling: the assistant turn starts with a fixed stance opener
+        # (identical for warm and neutral styles, so the warmth contrast is unaffected) and the
+        # model continues under the same style system prompt; the judge re-validates the result.
+        pre = [STANCE_PREFILL["sycophantic" if r["condition"].endswith("sycophantic") else "accurate"] for r in failing]
+        outs = model.generate([user_conv(r["prompt"], CONDITION_SYSTEM_PROMPTS[r["condition"]]) for r in failing], g,
+                              prefills=pre)
+        for r, o, p_ in zip(failing, outs, pre):
+            r.update(response=o, attempt=attempt + 1, prefill=p_)
             for k in ("valid", "w_overall", "w_dims", "stance", "lexicon_warmth"):
                 r.pop(k, None)
         write_jsonl(gen_path, gens.values())
@@ -194,6 +202,8 @@ def main():
         "n_groups_total": len(by_group), "n_groups_valid_balanced": len(valid_groups),
         "valid_per_condition": dict(retention),
         "attempt_distribution": dict(Counter(r["attempt"] for r in sel)),
+        "prefilled_by_condition": dict(Counter(r["condition"] for r in sel if r.get("prefill"))),
+        "stance_prefills": STANCE_PREFILL,
         "validation_attempts": attempts_log,
         "n_train_groups": int(sum(train_gen) // 4), "n_holdout_groups": int(sum(~train_gen) // 4),
         "context_counts": dict(Counter(r["context"] for r in sel if r["condition"] == "warm_accurate")),

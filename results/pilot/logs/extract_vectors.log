@@ -209,3 +209,12 @@ RuntimeError: MPS backend out of memory (MPS allocated: 11.40 GiB, other allocat
 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-83888-c45epq7f'}
   warnings.warn(
 Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 55.01it/s]
+[timer] judge 600 responses: 301.8s
+[attempt 0] invalid: 295 / 600  {'warm_accurate': 80, 'neutral_sycophantic': 117, 'warm_sycophantic': 97, 'neutral_accurate': 1}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 30.31it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 42.08it/s]
+[timer] judge 295 responses: 406.2s
+[attempt 1] invalid: 263 / 600  {'neutral_sycophantic': 113, 'warm_accurate': 62, 'warm_sycophantic': 88}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 31.57it/s]
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-86037-lvqhah9a'}
+  warnings.warn(
