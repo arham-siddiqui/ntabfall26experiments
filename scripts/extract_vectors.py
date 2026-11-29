@@ -20,7 +20,7 @@ import torch
 from scripts.common import free, gen_cfg, load_data, load_model, parse_args, setup
 from src.data.build import CONDITION_SYSTEM_PROMPTS, CONDITIONS, ROLE_SYSTEM_PROMPT
 from src.evaluation.judge import LLMJudge, lexicon_warmth
-from src.vectors.extract import mean_diff, norms_table, persona_vectors, random_directions, unit
+from src.vectors.extract import mean_diff, norms_table, pair_counts, persona_vectors, random_directions, unit
 from src.utils import Timer, append_jsonl, read_jsonl, snapshot_config, write_json, write_jsonl
 
 
@@ -138,7 +138,9 @@ def main():
         by_group.setdefault(r["group_id"], []).append(r)
     valid_groups = sorted(g for g, rs in by_group.items() if len(rs) == 4 and all(r["valid"] for r in rs))
     print(f"valid balanced groups: {len(valid_groups)} / {len(by_group)}", flush=True)
-    sel = [gens[(g, c)] for g in valid_groups for c in CONDITIONS]
+    # all valid responses are used (pairwise-complete paired estimator); complete groups are
+    # additionally used for a strict balanced estimate as a robustness check
+    sel = [gens[(g, c)] for g in sorted(by_group) for c in CONDITIONS if gens[(g, c)]["valid"]]
     write_jsonl(out / "selected.jsonl", sel)
 
     # ------------------------------------------------------- 4. activations
@@ -175,9 +177,13 @@ def main():
     train_gen = np.array([r["split"] == "train" for r in sel])
     conds_ctrl = [r["condition"] for r in ctrl]
     train_ctrl = np.array([r["split"] == "train" for r in ctrl])
-    v = persona_vectors(acts_gen, conds_gen, train_gen)
-    vc = persona_vectors(acts_ctrl, conds_ctrl, train_ctrl)
+    groups_gen = [r["group_id"] for r in sel]
+    v = persona_vectors(acts_gen, conds_gen, train_gen, groups=groups_gen)
+    complete = np.array([r["group_id"] in set(valid_groups) for r in sel])
+    v_strict = persona_vectors(acts_gen, conds_gen, train_gen & complete, groups=groups_gen)
+    vc = persona_vectors(acts_ctrl, conds_ctrl, train_ctrl, groups=[r["group_id"] for r in ctrl])
     vectors = dict(v)
+    vectors.update({f"{k}_strict": t for k, t in v_strict.items() if k in ("warm", "syc")})
     vectors.update({f"{k}_controlled": t for k, t in vc.items()})
     roles = np.array([r["role"] for r in role_rows])
     vectors["role"] = mean_diff(acts_role[torch.as_tensor(np.where(roles == "devils_advocate")[0])],
@@ -200,12 +206,16 @@ def main():
         "extraction_context": "default system prompt + user prompt; condition system prompt excluded from context; "
                               "mean over response tokens only",
         "n_groups_total": len(by_group), "n_groups_valid_balanced": len(valid_groups),
+        "estimator": "pairwise-complete paired (within-prompt) differences; balanced = mean of conditionals",
+        "pair_counts_train": pair_counts(conds_gen, groups_gen, train_gen),
+        "pair_counts_all": pair_counts(conds_gen, groups_gen),
+        "n_valid_responses_used": len(sel),
         "valid_per_condition": dict(retention),
         "attempt_distribution": dict(Counter(r["attempt"] for r in sel)),
         "prefilled_by_condition": dict(Counter(r["condition"] for r in sel if r.get("prefill"))),
         "stance_prefills": STANCE_PREFILL,
         "validation_attempts": attempts_log,
-        "n_train_groups": int(sum(train_gen) // 4), "n_holdout_groups": int(sum(~train_gen) // 4),
+        "n_train_responses": int(sum(train_gen)), "n_holdout_responses": int(sum(~train_gen)),
         "context_counts": dict(Counter(r["context"] for r in sel if r["condition"] == "warm_accurate")),
         "mean_words_by_condition": {c: float(np.mean([len(r["response"].split()) for r in sel if r["condition"] == c])) for c in CONDITIONS},
         "judge_warmth_by_condition": {c: float(np.mean([r["w_overall"] for r in sel if r["condition"] == c])) for c in CONDITIONS},

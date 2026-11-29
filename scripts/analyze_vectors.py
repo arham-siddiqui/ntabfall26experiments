@@ -28,6 +28,8 @@ PAIRS = [
     ("role", "syc", "devil's advocate · syc"),
     ("role", "warm", "devil's advocate · warm"),
     ("random_0", "warm", "random · warm"),
+    ("warm", "warm_strict", "warm paired · warm strict-balanced"),
+    ("syc", "syc_strict", "syc paired · syc strict-balanced"),
 ]
 
 
@@ -126,8 +128,9 @@ def main():
         ms, md = ctx == src, ctx == dst
         a_s, a_d = acts[torch.as_tensor(np.where(ms)[0])], acts[torch.as_tensor(np.where(md)[0])]
         cs, cd = [c for c, m in zip(conds, ms) if m], [c for c, m in zip(conds, md) if m]
-        vs = persona_vectors(a_s, cs)
-        vd = persona_vectors(a_d, cd)
+        gs, gd = [g for g, m in zip(groups, ms) if m], [g for g, m in zip(groups, md) if m]
+        vs = persona_vectors(a_s, cs, groups=gs)
+        vd = persona_vectors(a_d, cd, groups=gd)
         for trait in ("warm", "syc"):
             cc[f"{trait}_{src}_to_{dst}"] = classification_by_layer(a_s, cs, a_d, cd, trait, vs[trait])["auroc"]
             cc[f"cos_{trait}_{src}_vs_{dst}"] = cosine_by_layer(vs[trait], vd[trait]).tolist()

@@ -169,3 +169,23 @@ def test_dataset_no_leakage():
     ctrl = [r for r in data["controlled"] if r["group_id"] == data["controlled"][0]["group_id"]]
     d = {r["condition"]: r["response"] for r in ctrl}
     assert d["neutral_accurate"] in d["warm_accurate"] and d["neutral_sycophantic"] in d["warm_sycophantic"]
+
+
+def test_paired_estimator_cancels_prompt_offsets_with_missing_cells():
+    torch.manual_seed(1)
+    d, L = 12, 1
+    w_dir, s_dir = torch.zeros(d), torch.zeros(d)
+    w_dir[0], s_dir[1] = 1, 1
+    traits = {"warm_accurate": (1, 0), "neutral_accurate": (0, 0), "warm_sycophantic": (1, 1), "neutral_sycophantic": (0, 1)}
+    acts, conds, groups = [], [], []
+    for g in range(60):
+        offset = 5 * torch.randn(d)  # large prompt-specific component
+        for c, (w, s) in traits.items():
+            if c == "neutral_sycophantic" and g % 2:  # half the groups miss a cell
+                continue
+            acts.append((offset + 2 * w * w_dir + 3 * s * s_dir).unsqueeze(0))
+            conds.append(c)
+            groups.append(f"g{g}")
+    v = persona_vectors(torch.stack(acts), conds, groups=groups)
+    assert torch.allclose(v["warm"][0], 2 * w_dir, atol=1e-4)
+    assert torch.allclose(v["syc"][0], 3 * s_dir, atol=1e-4)

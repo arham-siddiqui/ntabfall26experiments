@@ -18,11 +18,14 @@ def parse_args(desc: str, need_config: bool = True) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=desc)
     ap.add_argument("--config", default="configs/pilot.yaml", required=False)
     ap.add_argument("--force", action="store_true", help="ignore caches")
+    ap.add_argument("--max-retries", type=int, default=None, help="override extraction.max_retries")
     return ap.parse_args()
 
 
 def setup(args) -> tuple[dict, Path]:
     cfg = load_config(args.config)
+    if getattr(args, "max_retries", None) is not None:
+        cfg["extraction"]["max_retries"] = args.max_retries
     set_seed(cfg["seed"])
     return cfg, run_dir(cfg)
 

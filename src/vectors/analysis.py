@@ -42,7 +42,7 @@ def bootstrap_stability(acts, conds, groups, n_boot: int = 100, seed: int = 0) -
     Returns per-layer mean/5th pct cosine to the full-sample vector, and the bootstrap
     distribution of cos(warm, syc) and cos(warm|acc, warm|syc)."""
     rng = np.random.default_rng(seed)
-    full = persona_vectors(acts, conds)
+    full = persona_vectors(acts, conds, groups=list(groups))
     groups = np.array(groups)
     ug = np.unique(groups)
     gidx = {g: np.where(groups == g)[0] for g in ug}
@@ -51,10 +51,11 @@ def bootstrap_stability(acts, conds, groups, n_boot: int = 100, seed: int = 0) -
     for _ in range(n_boot):
         samp = rng.choice(ug, size=len(ug), replace=True)
         idx = np.concatenate([gidx[g] for g in samp])
+        tags = np.concatenate([[f"{g}#{j}"] * len(gidx[g]) for j, g in enumerate(samp)])
         sub_acts = acts[torch.as_tensor(idx)]
         sub_conds = [conds[i] for i in idx]
         try:
-            v = persona_vectors(sub_acts, sub_conds)
+            v = persona_vectors(sub_acts, sub_conds, groups=list(tags))
         except ValueError:
             continue
         for k in stab:
@@ -86,8 +87,8 @@ def split_half_noise_ceiling(acts, conds, groups, key: str, n_rep: int = 50, see
         perm = rng.permutation(ug)
         h1 = np.isin(groups, perm[: len(ug) // 2])
         try:
-            v1 = persona_vectors(acts, conds, h1)[key]
-            v2 = persona_vectors(acts, conds, ~h1)[key]
+            v1 = persona_vectors(acts, conds, h1, groups=list(groups))[key]
+            v2 = persona_vectors(acts, conds, ~h1, groups=list(groups))[key]
         except ValueError:
             continue
         res.append(cosine_by_layer(v1, v2))
