@@ -7,5 +7,5 @@ must be set before torch initialises MPS.
 """
 import os
 
-os.environ.setdefault("PYTORCH_MPS_HIGH_WATERMARK_RATIO", "0.6")
-os.environ.setdefault("PYTORCH_MPS_LOW_WATERMARK_RATIO", "0.5")
+os.environ.setdefault("PYTORCH_MPS_HIGH_WATERMARK_RATIO", "0.75")
+os.environ.setdefault("PYTORCH_MPS_LOW_WATERMARK_RATIO", "0.6")

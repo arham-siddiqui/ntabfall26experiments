@@ -12,11 +12,11 @@ judges:
   primary:                # independent warmth / stance judge (different model generation than the steered model)
     id: Qwen/Qwen3-4B-Instruct-2507
     dtype: bf16
-    batch_size: 16
+    batch_size: 8
   secondary:              # different model family, used for judge-robustness on test predictions
     id: microsoft/Phi-3.5-mini-instruct
     dtype: bf16
-    batch_size: 16
+    batch_size: 8
 
 data:
   seed: 1234

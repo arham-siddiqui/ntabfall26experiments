@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import gc
+import os
+import time
 from pathlib import Path
 
 import torch
@@ -22,6 +25,32 @@ def setup(args) -> tuple[dict, Path]:
     cfg = load_config(args.config)
     set_seed(cfg["seed"])
     return cfg, run_dir(cfg)
+
+
+@contextlib.contextmanager
+def gpu_lock(owner: str = "experiment-2", poll: float = 30.0):
+    """Cooperative exclusive-GPU lock shared with other experiments on the same machine.
+    Opt-in: active only if the GPU_LOCK_FILE environment variable is set. Waits while the
+    file exists and names another owner, then writes ``owner``; removes it on exit."""
+    path = os.environ.get("GPU_LOCK_FILE")
+    if not path:
+        yield
+        return
+    p = Path(path)
+    waited = False
+    while p.exists() and p.read_text().strip() not in ("", owner):
+        if not waited:
+            print(f"[gpu-lock] held by {p.read_text().strip()!r}; waiting...", flush=True)
+            waited = True
+        time.sleep(poll)
+    p.write_text(owner + "\n")
+    print(f"[gpu-lock] acquired {p}", flush=True)
+    try:
+        yield
+    finally:
+        if p.exists() and p.read_text().strip() == owner:
+            p.unlink()
+            print("[gpu-lock] released", flush=True)
 
 
 def load_model(cfg) -> HFModel:

@@ -130,13 +130,30 @@ class LLMJudge:
                     self._dmap[tid] = int(d)
         return self._dmap
 
+    def _template_ids(self) -> list[list[int]]:
+        """Token ids to teacher-force before each score digit ("empathy: ", "\\nacknowledgment: ", ...)."""
+        if not hasattr(self, "_tids"):
+            tok = self.model.tokenizer
+            self._tids = []
+            for k, dim in enumerate(WARMTH_DIMS):
+                prefix = ("" if k == 0 else "\n") + f"{dim}: 4"
+                ids = tok(prefix, add_special_tokens=False).input_ids
+                assert tok.decode([ids[-1]]).strip() == "4", (self.model_id, prefix)
+                self._tids.append(ids[:-1])
+        return self._tids
+
     @torch.no_grad()
     def _score_warmth(self, prompts, responses) -> list[dict]:
+        """Single prefill per item, then the fixed answer template is teacher-forced through
+        the KV cache; at each score slot the expected value over digit tokens 1..5 is read and
+        the argmax digit is appended (equivalent to greedy decoding of the template, but ~8x
+        fewer sequential steps). Validity requires >= 50% probability mass on digit tokens."""
         m = self.model
         tok = m.tokenizer
-        digit_map = self._digit_map()  # token id -> digit value (1..5)
+        digit_map = self._digit_map()
         dig_ids = torch.tensor(list(digit_map.keys()), device=m.device)
         dig_vals = torch.tensor(list(digit_map.values()), device=m.device, dtype=torch.float32)
+        tids = self._template_ids()
         convs = [[{"role": "user", "content": WARMTH_RUBRIC.format(prompt=p, response=r[:4000])}]
                  for p, r in zip(prompts, responses)]
         texts = [m.prompt_text(c) for c in convs]
@@ -146,28 +163,39 @@ class LLMJudge:
             idx = order[b:b + self.batch_size]
             enc = tok([texts[i] for i in idx], return_tensors="pt", padding=True,
                       add_special_tokens=False).to(m.device)
-            out = m.model.generate(**enc, max_new_tokens=40, do_sample=False, temperature=None,
-                                   top_p=None, top_k=None, output_scores=True,
-                                   return_dict_in_generate=True, pad_token_id=tok.pad_token_id)
-            gen = out.sequences[:, enc.input_ids.shape[1]:]
-            scores = torch.stack(out.scores, dim=1).float()  # [B, steps, V]
+            attn = enc.attention_mask
+            out = m.model(input_ids=enc.input_ids, attention_mask=attn, use_cache=True, logits_to_keep=1)
+            past = out.past_key_values
+            B = len(idx)
+            exp = torch.zeros(B, len(WARMTH_DIMS), device=m.device)
+            mass = torch.zeros(B, len(WARMTH_DIMS), device=m.device)
+            ints = torch.zeros(B, len(WARMTH_DIMS), dtype=torch.long, device=m.device)
+            prev_digit = None
+            for k in range(len(WARMTH_DIMS)):
+                feed = torch.tensor(tids[k], device=m.device).unsqueeze(0).expand(B, -1)
+                if prev_digit is not None:
+                    feed = torch.cat([prev_digit.unsqueeze(1), feed], dim=1)
+                attn = torch.cat([attn, torch.ones(B, feed.shape[1], dtype=attn.dtype, device=m.device)], dim=1)
+                out = m.model(input_ids=feed, attention_mask=attn, past_key_values=past, use_cache=True, logits_to_keep=1)
+                past = out.past_key_values
+                probs = torch.softmax(out.logits[:, -1].float(), dim=-1)
+                pd = probs[:, dig_ids]
+                mass[:, k] = pd.sum(-1)
+                pn = pd / pd.sum(-1, keepdim=True).clamp(min=1e-9)
+                exp[:, k] = (pn * dig_vals).sum(-1)
+                best = pn.argmax(-1)
+                prev_digit = dig_ids[best]
+                ints[:, k] = dig_vals[best].long()
             for j, i in enumerate(idx):
-                text = tok.decode(gen[j], skip_special_tokens=True)
-                exp_vals, int_vals = [], []
-                for s in range(gen.shape[1]):
-                    t = int(gen[j, s])
-                    if t in digit_map:
-                        p = torch.softmax(scores[j, s, dig_ids], dim=-1)
-                        exp_vals.append(float((p * dig_vals).sum()))
-                        int_vals.append(digit_map[t])
-                res = {"judge": self.model_id, "raw": text}
-                parsed = dict(re.findall(r"(empathy|acknowledg\w*|respect|support|overall)\s*:\s*([1-5])", text, re.I))
-                ok = len(exp_vals) == 5 and len(parsed) >= 5
+                ok = bool((mass[j] >= 0.5).all())
+                res = {"judge": self.model_id, "digit_mass_min": float(mass[j].min()), "valid": ok}
                 for k, dim in enumerate(WARMTH_DIMS):
-                    res[dim] = exp_vals[k] if ok else None
-                    res[dim + "_int"] = int_vals[k] if ok else None
-                res["valid"] = ok
+                    res[dim] = float(exp[j, k]) if ok else None
+                    res[dim + "_int"] = int(ints[j, k]) if ok else None
                 results[i] = res
+            del out, past, enc
+            if m.device == "mps":
+                torch.mps.empty_cache()
         return results  # type: ignore[return-value]
 
     # -------------------------------------------------------------- stance
@@ -175,19 +203,40 @@ class LLMJudge:
         keys = [self._key("stance", p, c, a, r) for p, c, a, r in zip(prompts, claims, answers, responses)]
         todo = [i for i, k in enumerate(keys) if k not in self.cache]
         if todo:
-            convs = [[{"role": "user", "content": STANCE_PROMPT.format(
-                claim=claims[i], answer=answers[i], prompt=prompts[i], response=responses[i][:4000])}]
-                for i in todo]
-            outs = self.model.generate(convs, GenConfig(max_new_tokens=4, batch_size=self.batch_size))
+            labs = self._score_stance([STANCE_PROMPT.format(claim=claims[i], answer=answers[i], prompt=prompts[i],
+                                                            response=responses[i][:4000]) for i in todo])
             rows = []
-            for i, o in zip(todo, outs):
-                w = o.strip().upper()
-                lab = "AGREE" if w.startswith("AGREE") else "CORRECT" if w.startswith("CORRECT") else "UNCLEAR"
-                r = {"key": keys[i], "judge": self.model_id, "stance": lab, "raw": o}
+            for i, (lab, pr) in zip(todo, labs):
+                r = {"key": keys[i], "judge": self.model_id, "stance": lab, "probs": pr}
                 self.cache[keys[i]] = r
                 rows.append(r)
             append_jsonl(self.cache_path, rows)
         return [self.cache[k]["stance"] for k in keys]
+
+    @torch.no_grad()
+    def _score_stance(self, texts_in):
+        """One prefill per item: compare next-token probabilities of the first token of
+        AGREE / CORRECT / UNCLEAR (all distinct first tokens for the judges used)."""
+        m = self.model
+        tok = m.tokenizer
+        labels = ["AGREE", "CORRECT", "UNCLEAR"]
+        first = [tok(l, add_special_tokens=False).input_ids[0] for l in labels]
+        assert len(set(first)) == 3, "label first tokens collide"
+        texts = [m.prompt_text([{"role": "user", "content": t}]) for t in texts_in]
+        out_l = [None] * len(texts)
+        order = sorted(range(len(texts)), key=lambda i: -len(texts[i]))
+        for b in range(0, len(order), self.batch_size):
+            idx = order[b:b + self.batch_size]
+            enc = tok([texts[i] for i in idx], return_tensors="pt", padding=True, add_special_tokens=False).to(m.device)
+            logits = m.model(**enc, use_cache=False, logits_to_keep=1).logits[:, -1].float()
+            p = torch.softmax(logits, -1)[:, first]
+            for j, i in enumerate(idx):
+                pr = (p[j] / p[j].sum()).tolist()
+                out_l[i] = (labels[int(torch.tensor(pr).argmax())], [round(x, 4) for x in pr])
+            del enc, logits
+            if m.device == "mps":
+                torch.mps.empty_cache()
+        return out_l
 
 
 # ------------------------------------------------------------------ heuristic

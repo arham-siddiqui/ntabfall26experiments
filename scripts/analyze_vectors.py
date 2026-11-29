@@ -177,4 +177,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from scripts.common import gpu_lock
+
+    with gpu_lock():
+        main()
