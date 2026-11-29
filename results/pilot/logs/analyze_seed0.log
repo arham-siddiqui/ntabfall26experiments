@@ -1,0 +1,17 @@
+[analyze] bdh seed0: extracted features in 52.2s
+/Users/arhamsiddiqui/Desktop/ntabfall26experiments/bdh-mech-interp/src/interpretability/representations.py:115: RuntimeWarning: divide by zero encountered in matmul
+  g = x @ x.T if x.shape[0] < x.shape[1] else x.T @ x
+/Users/arhamsiddiqui/Desktop/ntabfall26experiments/bdh-mech-interp/src/interpretability/representations.py:115: RuntimeWarning: overflow encountered in matmul
+  g = x @ x.T if x.shape[0] < x.shape[1] else x.T @ x
+/Users/arhamsiddiqui/Desktop/ntabfall26experiments/bdh-mech-interp/src/interpretability/representations.py:115: RuntimeWarning: invalid value encountered in matmul
+  g = x @ x.T if x.shape[0] < x.shape[1] else x.T @ x
+[analyze] bdh seed0: resid done (278s)
+[analyze] bdh seed0: neuron done (504s)
+[analyze] bdh seed0: neuron_x done (912s)
+[analyze] transformer seed0: extracted features in 279.7s
+[analyze] transformer seed0: resid done (1265s)
+[analyze] transformer seed0: neuron done (1339s)
+[analyze] linear_attention seed0: extracted features in 4.3s
+[analyze] linear_attention seed0: resid done (83s)
+[analyze] linear_attention seed0: neuron done (408s)
+[analyze] wrote /Users/arhamsiddiqui/Desktop/ntabfall26experiments/bdh-mech-interp/results/pilot/analysis

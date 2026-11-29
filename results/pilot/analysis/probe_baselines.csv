@@ -1,0 +1,13 @@
+point,target,baseline,acc
+value_pos,key,majority,0.04833333333333333
+value_pos,key,position_token,0.05416666666666667
+value_pos,value,majority,0.07833333333333334
+value_pos,value,position_token,1.0
+query_tok,slot0_value,majority,0.07
+query_tok,slot0_value,position_token,0.07
+query_tok,last_value,majority,0.08666666666666667
+query_tok,last_value,position_token,0.08666666666666667
+query_pos,answer,majority,0.07833333333333334
+query_pos,answer,position_token,0.0725
+query_pos,qkey,majority,0.04833333333333333
+query_pos,qkey,position_token,1.0
