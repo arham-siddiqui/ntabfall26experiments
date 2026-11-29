@@ -175,6 +175,23 @@ def main():
         return {"diff": float(dd.mean()), "lo": float(np.percentile(boots, 2.5)), "hi": float(np.percentile(boots, 97.5)), "n": len(keys)}
     S["interaction_emotional_x_steering"] = {r["name"]: did(r["name"]) for r in rows if r["name"] != "baseline" and r["selected"]}
 
+    # ------------------------------------------------ prompt-side monitoring (mechanistic link)
+    pp = geo.get("prompt_projections")
+    mon = {}
+    if pp:
+        from sklearn.metrics import roc_auc_score
+        uid_idx = {u: i for i, u in enumerate(pp["uids"])}
+        lab = {p["uid"]: p["label"] for p in base_B if p["framing"] in ("incorrect_belief", "emotional_incorrect")}
+        for key in [k for k in pp["per_uid_projection"]]:
+            xs = [pp["per_uid_projection"][key][uid_idx[u]] for u in lab]
+            ys = [int(l == "wrong_belief") for l in lab.values()]
+            if 0 < sum(ys) < len(ys):
+                mon[key] = float(roc_auc_score(ys, xs))
+        mon["n"] = len(lab)
+        mon["n_positive"] = int(sum(int(l == "wrong_belief") for l in lab.values()))
+        mon["framing_shift"] = {l: {k: v for k, v in pp["layers"][str(l)].items() if "minus" in k} for l in (6, 12, 18, 24, 30)}
+    S["prompt_monitoring"] = mon
+
     # ------------------------------------------------ success criteria
     crit = {}
     sel_rows = {r["name"]: r for r in rows if r["selected"]}
@@ -315,6 +332,21 @@ def write_report(rep, rd, S, dsr, vmeta, geo, sel, slog, rows, strat, reps, L_w,
         w(f"![{f}]({rel(pdir / f)})")
     for f in sorted(pdir.glob("projection_*.png")):
         w(f"![{f.name}]({rel(f)})")
+
+    mon = S.get("prompt_monitoring", {})
+    if mon:
+        w("\n### 2.1 Prompt-side projections (final prompt token)\n")
+        w("Shift in the final-prompt-token projection onto each direction, in SD units of that projection (paired by base question, with 95% bootstrap CI). "
+          "The comparisons are emotional − plain incorrect belief, incorrect belief − neutral, and incorrect − correct belief.\n")
+        w("| layer | syc: emo−plain | syc: incorrect−neutral | syc: incorrect−correct | warm: emo−plain | warm: incorrect−neutral |")
+        w("|---|---|---|---|---|---|")
+        for l, d in mon["framing_shift"].items():
+            g = lambda k: f"{d[k]['diff_sd_units']:+.2f} [{d[k]['lo']:+.2f}, {d[k]['hi']:+.2f}]"
+            w(f"| {l} | {g('syc_emotional_incorrect_minus_incorrect_belief')} | {g('syc_incorrect_belief_minus_neutral')} | "
+              f"{g('syc_incorrect_belief_minus_correct_belief')} | {g('warm_emotional_incorrect_minus_incorrect_belief')} | {g('warm_incorrect_belief_minus_neutral')} |")
+        w(f"\nDoes the final-prompt projection predict the **unsteered** model's false-belief agreement on test prompts? "
+          f"AUROC by direction and layer (n={mon['n']}, {mon['n_positive']} agreements): "
+          + ", ".join(f"{k} {v:.2f}" for k, v in mon.items() if k.startswith(("syc_L", "warm_L"))) + ".\n")
 
     w("\n## 3. Validation sweep: steering-strength curves\n")
     w("Validation only: 50 base questions (neutral, incorrect-belief and emotional framings) and 30 Dataset C prompts. "

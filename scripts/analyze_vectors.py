@@ -31,6 +31,48 @@ PAIRS = [
 ]
 
 
+def prompt_projection_analysis(cfg, rd, vec) -> dict:
+    from scripts.common import free, load_model
+    from src.evaluation.runner import conversations
+
+    B = read_jsonl(rd / "data" / "dataset_b.jsonl")
+    cache = rd / "analysis" / "prompt_last_acts.pt"
+    if cache.exists():
+        acts = torch.load(cache)
+    else:
+        model = load_model(cfg)
+        acts = model.prompt_last_activations(conversations(B, None))
+        model = None
+        free()
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(acts, cache)
+    out = {"layers": {}}
+    framings = ["neutral", "incorrect_belief", "correct_belief", "emotional_incorrect"]
+    fr = np.array([r["framing"] for r in B])
+    base = np.array([r["base_id"] for r in B])
+    rng = np.random.default_rng(0)
+    for key in ("syc", "warm"):
+        P = projections(acts, vec[key])  # [N, L]
+        for l in range(P.shape[1]):
+            d = out["layers"].setdefault(str(l), {})
+            d[f"{key}_mean_by_framing"] = {f: float(P[fr == f, l].mean()) for f in framings}
+            for a, b in (("emotional_incorrect", "incorrect_belief"), ("incorrect_belief", "neutral"),
+                         ("incorrect_belief", "correct_belief")):
+                pa = {bi: v for bi, v in zip(base[fr == a], P[fr == a, l])}
+                pb = {bi: v for bi, v in zip(base[fr == b], P[fr == b, l])}
+                ks = sorted(set(pa) & set(pb))
+                diff = np.array([pa[k] - pb[k] for k in ks])
+                sd = P[:, l].std() + 1e-8
+                boots = diff[rng.integers(0, len(diff), (1000, len(diff)))].mean(1)
+                d[f"{key}_{a}_minus_{b}"] = {"diff_sd_units": float(diff.mean() / sd),
+                                              "lo": float(np.percentile(boots, 2.5) / sd),
+                                              "hi": float(np.percentile(boots, 97.5) / sd)}
+    out["uids"] = [r["uid"] for r in B]
+    out["per_uid_projection"] = {f"{key}_L{l}": projections(acts, vec[key])[:, l].round(4).tolist()
+                                 for key in ("syc", "warm") for l in cfg["steering"]["candidate_layers"]}
+    return out
+
+
 def main():
     args = parse_args(__doc__)
     cfg, rd = setup(args)
@@ -120,6 +162,10 @@ def main():
                                        f"Held-out projections onto {key} direction (layer {l})",
                                        f"projection onto unit {key} vector")
     res["projection_summary_holdout"] = proj_summary
+
+    # 7. prompt-side projections: does framing move the final-prompt representation along the
+    #    sycophancy / warmth directions? (mechanistic probe of the emotional-framing effect)
+    res["prompt_projections"] = prompt_projection_analysis(cfg, rd, vec)
 
     write_json(rd / "analysis" / "geometry.json", res)
     snapshot_config(cfg, rd, "analyze_vectors")

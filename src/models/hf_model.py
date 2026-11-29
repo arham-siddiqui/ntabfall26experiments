@@ -203,6 +203,33 @@ class HFModel:
         return out
 
     @torch.no_grad()
+    def prompt_last_activations(self, conversations: Sequence[list[dict]], batch_size: int = 16) -> torch.Tensor:
+        """Residual stream at the final prompt position (the generation-prompt token), all
+        layers: float32 [N, n_layers, d]. Left padding makes index -1 the last real token."""
+        texts = [self.prompt_text(c) for c in conversations]
+        out = torch.zeros(len(texts), self.n_layers, self.d_model, dtype=torch.float32)
+        for b in range(0, len(texts), batch_size):
+            enc = self.tokenizer(texts[b:b + batch_size], return_tensors="pt", padding=True,
+                                 add_special_tokens=False).to(self.device)
+            cap = {}
+
+            def make_hook(li):
+                def hook(_m, _i, output):
+                    h = output[0] if isinstance(output, tuple) else output
+                    cap[li] = h[:, -1].float().cpu()
+                return hook
+
+            hs = [self.layers[l].register_forward_hook(make_hook(l)) for l in range(self.n_layers)]
+            try:
+                self.model(**enc, use_cache=False)
+            finally:
+                for h in hs:
+                    h.remove()
+            for l in range(self.n_layers):
+                out[b:b + batch_size, l] = cap[l]
+        return out
+
+    @torch.no_grad()
     def residual_norms(self, conversations, responses, batch_size: int = 8) -> torch.Tensor:
         """Median per-token residual L2 norm on response tokens, per layer [n_layers].
         Used as the reference scale for steering magnitudes."""
