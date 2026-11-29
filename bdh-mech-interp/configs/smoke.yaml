@@ -1,0 +1,19 @@
+# CPU smoke test: tiny models/data, exercises the full pipeline end to end (results are meaningless).
+defaults: [pilot.yaml]
+run_dir: results/smoke
+seeds: [0]
+data:
+  n_train: 400
+  n_val: 100
+  n_test: 100
+  n_heldout: 50
+  n_cf_train: 32
+  n_cf_val: 16
+  n_cf_test: 16
+train_overrides: {device: cpu, steps: 40, batch_size: 16, eval_every: 20, warmup: 5, n_val_eval: 100, resume: false}
+model_overrides:
+  bdh: {n_layer: 2, n_embd: 32, n_head: 2, mlp_internal_dim_multiplier: 8}
+  transformer: {n_layer: 2, d_model: 32, n_head: 2, d_ff: 64}
+  linear_attention: {n_layer: 2, d_model: 32, n_head: 2, d_ff: 64}
+analysis: {device: cpu, n_train_scenarios: 32, n_test_scenarios: 16, n_transfer: 16, probe_steps: 30, topk: [1, 4], n_random_subsets: 1}
+interventions: {device: cpu, scenarios_per_batch: 8, n_fit: 16, n_cf_val: 16, n_cf_test: 16}

@@ -1,0 +1,30 @@
+[data] built splits in 2.6s: test=2000, val=2000, heldout_length=1000, heldout_composition=1000, heldout_kv=1000, train=30000
+[model] transformer params=3,182,080 device=mps
+/Users/arhamsiddiqui/Desktop/ntabfall26experiments/bdh-mech-interp/src/training/trainer.py:132: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:837.)
+  rec = dict(step=step, train_loss=float(loss), val_loss=s["loss"], val_acc=s["accuracy"],
+[step 250] train_loss=1.8871 val_loss=1.7251 val_acc=0.3970 by_task={'interference': 0.46, 'overwrite': 0.383, 'recall': 0.374} t=11s
+[step 500] train_loss=1.7257 val_loss=1.6354 val_acc=0.3630 by_task={'interference': 0.397, 'overwrite': 0.318, 'recall': 0.37} t=22s
+[step 750] train_loss=1.5761 val_loss=1.5658 val_acc=0.3770 by_task={'interference': 0.431, 'overwrite': 0.337, 'recall': 0.372} t=34s
+[step 1000] train_loss=1.5027 val_loss=1.4637 val_acc=0.4140 by_task={'interference': 0.573, 'overwrite': 0.326, 'recall': 0.384} t=46s
+[step 1250] train_loss=1.4620 val_loss=1.4179 val_acc=0.4460 by_task={'interference': 0.632, 'overwrite': 0.432, 'recall': 0.364} t=58s
+[step 1500] train_loss=1.2330 val_loss=1.3709 val_acc=0.4360 by_task={'interference': 0.649, 'overwrite': 0.356, 'recall': 0.376} t=69s
+[step 1750] train_loss=1.3681 val_loss=1.3739 val_acc=0.4510 by_task={'interference': 0.644, 'overwrite': 0.39, 'recall': 0.39} t=81s
+[step 2000] train_loss=1.3627 val_loss=1.3659 val_acc=0.4580 by_task={'interference': 0.657, 'overwrite': 0.386, 'recall': 0.4} t=92s
+[step 2250] train_loss=1.2270 val_loss=1.3276 val_acc=0.4520 by_task={'interference': 0.657, 'overwrite': 0.413, 'recall': 0.374} t=104s
+[step 2500] train_loss=0.9563 val_loss=1.0993 val_acc=0.5800 by_task={'interference': 0.766, 'overwrite': 0.553, 'recall': 0.505} t=115s
+[step 2750] train_loss=0.9358 val_loss=0.9817 val_acc=0.6570 by_task={'interference': 0.841, 'overwrite': 0.617, 'recall': 0.59} t=127s
+[step 3000] train_loss=0.4994 val_loss=0.5834 val_acc=0.8000 by_task={'interference': 0.929, 'overwrite': 0.697, 'recall': 0.793} t=139s
+[step 3250] train_loss=0.1964 val_loss=0.2140 val_acc=0.9360 by_task={'interference': 0.996, 'overwrite': 0.871, 'recall': 0.942} t=150s
+[step 3500] train_loss=0.0543 val_loss=0.1272 val_acc=0.9690 by_task={'interference': 0.996, 'overwrite': 0.943, 'recall': 0.97} t=162s
+[step 3750] train_loss=0.0444 val_loss=0.0514 val_acc=0.9830 by_task={'interference': 1.0, 'overwrite': 0.955, 'recall': 0.99} t=174s
+[step 4000] train_loss=0.0075 val_loss=0.0285 val_acc=0.9930 by_task={'interference': 1.0, 'overwrite': 0.992, 'recall': 0.99} t=186s
+[step 4250] train_loss=0.0173 val_loss=0.0435 val_acc=0.9890 by_task={'interference': 1.0, 'overwrite': 0.977, 'recall': 0.99} t=197s
+[step 4500] train_loss=0.0035 val_loss=0.0302 val_acc=0.9910 by_task={'interference': 0.996, 'overwrite': 0.992, 'recall': 0.988} t=209s
+[step 4750] train_loss=0.0798 val_loss=0.0367 val_acc=0.9930 by_task={'interference': 1.0, 'overwrite': 0.989, 'recall': 0.992} t=221s
+[step 5000] train_loss=0.0002 val_loss=0.0173 val_acc=0.9950 by_task={'interference': 1.0, 'overwrite': 0.989, 'recall': 0.996} t=233s
+[step 5250] train_loss=0.0003 val_loss=0.0150 val_acc=0.9970 by_task={'interference': 1.0, 'overwrite': 0.989, 'recall': 1.0} t=245s
+[step 5500] train_loss=0.0007 val_loss=0.0006 val_acc=1.0000 by_task={'interference': 1.0, 'overwrite': 1.0, 'recall': 1.0} t=257s
+[step 5750] train_loss=0.0001 val_loss=0.0013 val_acc=1.0000 by_task={'interference': 1.0, 'overwrite': 1.0, 'recall': 1.0} t=268s
+[early stop] val_acc >= 0.995 for 4 evals
+[done] test acc=1.0000 simple_recall=1.0000 -> /Users/arhamsiddiqui/Desktop/ntabfall26experiments/bdh-mech-interp/results/pilot/transformer/seed2

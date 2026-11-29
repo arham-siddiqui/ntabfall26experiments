@@ -1,0 +1,15 @@
+train:
+  device: auto        # cuda > mps > cpu
+  seed: 0
+  steps: 8000         # compute budget (optimizer steps)
+  batch_size: 64
+  lr: 1.0e-3
+  weight_decay: 0.1
+  warmup: 300
+  grad_clip: 1.0
+  eval_every: 250
+  n_val_eval: 1000
+  early_stop_acc: 0.995
+  early_stop_patience: 4
+  feasibility_acc: 0.9
+  resume: true

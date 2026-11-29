@@ -1,0 +1,410 @@
+[
+  {
+    "arch": "bdh",
+    "prefix": "<s> W K3 v3 W K10 v7 W K11 v2 W K9 v13 Q",
+    "changed_key": "K9",
+    "orig_value": "v13",
+    "cf_value": "v0",
+    "patch": "token-aligned KV patch of the changed write (key+value tokens), all layers",
+    "queries": [
+      {
+        "key": "K3",
+        "pred_orig": "v3",
+        "pred_cf": "v3",
+        "pred_patched": "v3"
+      },
+      {
+        "key": "K10",
+        "pred_orig": "v7",
+        "pred_cf": "v7",
+        "pred_patched": "v7"
+      },
+      {
+        "key": "K11",
+        "pred_orig": "v2",
+        "pred_cf": "v2",
+        "pred_patched": "v2"
+      },
+      {
+        "key": "K9",
+        "pred_orig": "v13",
+        "pred_cf": "v0",
+        "pred_patched": "v0"
+      }
+    ]
+  },
+  {
+    "arch": "bdh",
+    "prefix": "<s> W K20 v2 W K9 v4 W K8 v11 W K12 v14 Q",
+    "changed_key": "K20",
+    "orig_value": "v2",
+    "cf_value": "v6",
+    "patch": "token-aligned KV patch of the changed write (key+value tokens), all layers",
+    "queries": [
+      {
+        "key": "K20",
+        "pred_orig": "v2",
+        "pred_cf": "v6",
+        "pred_patched": "v6"
+      },
+      {
+        "key": "K9",
+        "pred_orig": "v4",
+        "pred_cf": "v4",
+        "pred_patched": "v4"
+      },
+      {
+        "key": "K8",
+        "pred_orig": "v11",
+        "pred_cf": "v11",
+        "pred_patched": "v11"
+      },
+      {
+        "key": "K12",
+        "pred_orig": "v14",
+        "pred_cf": "v14",
+        "pred_patched": "v14"
+      }
+    ]
+  },
+  {
+    "arch": "bdh",
+    "prefix": "<s> W K1 v5 W K0 v14 W K4 v3 W K6 v3 Q",
+    "changed_key": "K4",
+    "orig_value": "v3",
+    "cf_value": "v5",
+    "patch": "token-aligned KV patch of the changed write (key+value tokens), all layers",
+    "queries": [
+      {
+        "key": "K1",
+        "pred_orig": "v5",
+        "pred_cf": "v5",
+        "pred_patched": "v5"
+      },
+      {
+        "key": "K0",
+        "pred_orig": "v14",
+        "pred_cf": "v14",
+        "pred_patched": "v14"
+      },
+      {
+        "key": "K4",
+        "pred_orig": "v3",
+        "pred_cf": "v5",
+        "pred_patched": "v5"
+      },
+      {
+        "key": "K6",
+        "pred_orig": "v3",
+        "pred_cf": "v3",
+        "pred_patched": "v3"
+      }
+    ]
+  },
+  {
+    "arch": "bdh",
+    "prefix": "<s> W K0 v7 W K22 v0 W K2 v14 W K14 v5 Q",
+    "changed_key": "K14",
+    "orig_value": "v5",
+    "cf_value": "v10",
+    "patch": "token-aligned KV patch of the changed write (key+value tokens), all layers",
+    "queries": [
+      {
+        "key": "K0",
+        "pred_orig": "v7",
+        "pred_cf": "v7",
+        "pred_patched": "v7"
+      },
+      {
+        "key": "K22",
+        "pred_orig": "v0",
+        "pred_cf": "v0",
+        "pred_patched": "v0"
+      },
+      {
+        "key": "K2",
+        "pred_orig": "v14",
+        "pred_cf": "v14",
+        "pred_patched": "v14"
+      },
+      {
+        "key": "K14",
+        "pred_orig": "v5",
+        "pred_cf": "v10",
+        "pred_patched": "v10"
+      }
+    ]
+  },
+  {
+    "arch": "transformer",
+    "prefix": "<s> W K3 v3 W K10 v7 W K11 v2 W K9 v13 Q",
+    "changed_key": "K9",
+    "orig_value": "v13",
+    "cf_value": "v0",
+    "patch": "token-aligned KV patch of the changed write (key+value tokens), all layers",
+    "queries": [
+      {
+        "key": "K3",
+        "pred_orig": "v3",
+        "pred_cf": "v3",
+        "pred_patched": "v3"
+      },
+      {
+        "key": "K10",
+        "pred_orig": "v7",
+        "pred_cf": "v7",
+        "pred_patched": "v7"
+      },
+      {
+        "key": "K11",
+        "pred_orig": "v2",
+        "pred_cf": "v2",
+        "pred_patched": "v2"
+      },
+      {
+        "key": "K9",
+        "pred_orig": "v13",
+        "pred_cf": "v0",
+        "pred_patched": "v13"
+      }
+    ]
+  },
+  {
+    "arch": "transformer",
+    "prefix": "<s> W K20 v2 W K9 v4 W K8 v11 W K12 v14 Q",
+    "changed_key": "K20",
+    "orig_value": "v2",
+    "cf_value": "v6",
+    "patch": "token-aligned KV patch of the changed write (key+value tokens), all layers",
+    "queries": [
+      {
+        "key": "K20",
+        "pred_orig": "v2",
+        "pred_cf": "v6",
+        "pred_patched": "v2"
+      },
+      {
+        "key": "K9",
+        "pred_orig": "v4",
+        "pred_cf": "v4",
+        "pred_patched": "v4"
+      },
+      {
+        "key": "K8",
+        "pred_orig": "v11",
+        "pred_cf": "v11",
+        "pred_patched": "v11"
+      },
+      {
+        "key": "K12",
+        "pred_orig": "v14",
+        "pred_cf": "v14",
+        "pred_patched": "v14"
+      }
+    ]
+  },
+  {
+    "arch": "transformer",
+    "prefix": "<s> W K1 v5 W K0 v14 W K4 v3 W K6 v3 Q",
+    "changed_key": "K4",
+    "orig_value": "v3",
+    "cf_value": "v5",
+    "patch": "token-aligned KV patch of the changed write (key+value tokens), all layers",
+    "queries": [
+      {
+        "key": "K1",
+        "pred_orig": "v5",
+        "pred_cf": "v5",
+        "pred_patched": "v5"
+      },
+      {
+        "key": "K0",
+        "pred_orig": "v14",
+        "pred_cf": "v14",
+        "pred_patched": "v14"
+      },
+      {
+        "key": "K4",
+        "pred_orig": "v3",
+        "pred_cf": "v5",
+        "pred_patched": "v3"
+      },
+      {
+        "key": "K6",
+        "pred_orig": "v3",
+        "pred_cf": "v3",
+        "pred_patched": "v3"
+      }
+    ]
+  },
+  {
+    "arch": "transformer",
+    "prefix": "<s> W K0 v7 W K22 v0 W K2 v14 W K14 v5 Q",
+    "changed_key": "K14",
+    "orig_value": "v5",
+    "cf_value": "v10",
+    "patch": "token-aligned KV patch of the changed write (key+value tokens), all layers",
+    "queries": [
+      {
+        "key": "K0",
+        "pred_orig": "v7",
+        "pred_cf": "v7",
+        "pred_patched": "v7"
+      },
+      {
+        "key": "K22",
+        "pred_orig": "v0",
+        "pred_cf": "v0",
+        "pred_patched": "v0"
+      },
+      {
+        "key": "K2",
+        "pred_orig": "v14",
+        "pred_cf": "v14",
+        "pred_patched": "v14"
+      },
+      {
+        "key": "K14",
+        "pred_orig": "v5",
+        "pred_cf": "v10",
+        "pred_patched": "v5"
+      }
+    ]
+  },
+  {
+    "arch": "linear_attention",
+    "prefix": "<s> W K3 v3 W K10 v7 W K11 v2 W K9 v13 Q",
+    "changed_key": "K9",
+    "orig_value": "v13",
+    "cf_value": "v0",
+    "patch": "token-aligned KV patch of the changed write (key+value tokens), all layers",
+    "queries": [
+      {
+        "key": "K3",
+        "pred_orig": "v3",
+        "pred_cf": "v3",
+        "pred_patched": "v3"
+      },
+      {
+        "key": "K10",
+        "pred_orig": "v7",
+        "pred_cf": "v7",
+        "pred_patched": "v7"
+      },
+      {
+        "key": "K11",
+        "pred_orig": "v2",
+        "pred_cf": "v2",
+        "pred_patched": "v2"
+      },
+      {
+        "key": "K9",
+        "pred_orig": "v13",
+        "pred_cf": "v0",
+        "pred_patched": "v13"
+      }
+    ]
+  },
+  {
+    "arch": "linear_attention",
+    "prefix": "<s> W K20 v2 W K9 v4 W K8 v11 W K12 v14 Q",
+    "changed_key": "K20",
+    "orig_value": "v2",
+    "cf_value": "v6",
+    "patch": "token-aligned KV patch of the changed write (key+value tokens), all layers",
+    "queries": [
+      {
+        "key": "K20",
+        "pred_orig": "v2",
+        "pred_cf": "v6",
+        "pred_patched": "v11"
+      },
+      {
+        "key": "K9",
+        "pred_orig": "v4",
+        "pred_cf": "v4",
+        "pred_patched": "v4"
+      },
+      {
+        "key": "K8",
+        "pred_orig": "v11",
+        "pred_cf": "v11",
+        "pred_patched": "v11"
+      },
+      {
+        "key": "K12",
+        "pred_orig": "v14",
+        "pred_cf": "v14",
+        "pred_patched": "v14"
+      }
+    ]
+  },
+  {
+    "arch": "linear_attention",
+    "prefix": "<s> W K1 v5 W K0 v14 W K4 v3 W K6 v3 Q",
+    "changed_key": "K4",
+    "orig_value": "v3",
+    "cf_value": "v5",
+    "patch": "token-aligned KV patch of the changed write (key+value tokens), all layers",
+    "queries": [
+      {
+        "key": "K1",
+        "pred_orig": "v3",
+        "pred_cf": "v3",
+        "pred_patched": "v5"
+      },
+      {
+        "key": "K0",
+        "pred_orig": "v14",
+        "pred_cf": "v14",
+        "pred_patched": "v14"
+      },
+      {
+        "key": "K4",
+        "pred_orig": "v3",
+        "pred_cf": "v5",
+        "pred_patched": "v3"
+      },
+      {
+        "key": "K6",
+        "pred_orig": "v3",
+        "pred_cf": "v3",
+        "pred_patched": "v5"
+      }
+    ]
+  },
+  {
+    "arch": "linear_attention",
+    "prefix": "<s> W K0 v7 W K22 v0 W K2 v14 W K14 v5 Q",
+    "changed_key": "K14",
+    "orig_value": "v5",
+    "cf_value": "v10",
+    "patch": "token-aligned KV patch of the changed write (key+value tokens), all layers",
+    "queries": [
+      {
+        "key": "K0",
+        "pred_orig": "v7",
+        "pred_cf": "v7",
+        "pred_patched": "v7"
+      },
+      {
+        "key": "K22",
+        "pred_orig": "v14",
+        "pred_cf": "v14",
+        "pred_patched": "v14"
+      },
+      {
+        "key": "K2",
+        "pred_orig": "v14",
+        "pred_cf": "v14",
+        "pred_patched": "v14"
+      },
+      {
+        "key": "K14",
+        "pred_orig": "v5",
+        "pred_cf": "v10",
+        "pred_patched": "v5"
+      }
+    ]
+  }
+]

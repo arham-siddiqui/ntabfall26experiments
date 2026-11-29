@@ -1,0 +1,191 @@
+{
+  "name": "transformer",
+  "arch": "transformer",
+  "seed": 1,
+  "best_val_acc": 1.0,
+  "simple_recall_acc": 1.0,
+  "feasible": true,
+  "feasibility_target": 0.9,
+  "efficiency": {
+    "n_params": 3182080,
+    "steps": 6750,
+    "tokens_seen": 10160331,
+    "train_time_s": 350.0827407836914,
+    "peak_memory_mb": 1168.3125,
+    "device": "mps",
+    "flops_forward_per_batch": 20622213120,
+    "est_train_flops": 417599815680000
+  },
+  "eval": {
+    "val": {
+      "n": 2000,
+      "accuracy": 1.0,
+      "loss": 0.00025092833426839436,
+      "by_task": {
+        "interference": 1.0,
+        "overwrite": 1.0,
+        "recall": 1.0
+      },
+      "by_load": {
+        "2": 1.0,
+        "4": 1.0,
+        "8": 1.0,
+        "16": 1.0
+      },
+      "by_task_load": {
+        "interference|2": 1.0,
+        "interference|4": 1.0,
+        "interference|8": 1.0,
+        "overwrite|2": 1.0,
+        "overwrite|4": 1.0,
+        "overwrite|8": 1.0,
+        "recall|2": 1.0,
+        "recall|4": 1.0,
+        "recall|8": 1.0,
+        "recall|16": 1.0
+      },
+      "by_distance": {
+        "0-3": 1.0,
+        "16-31": 1.0,
+        "32-63": 1.0,
+        "4-7": 1.0,
+        "8-15": 1.0
+      },
+      "by_distractors": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 1.0
+      },
+      "overwrite_accuracy": 1.0
+    },
+    "test": {
+      "n": 2000,
+      "accuracy": 0.9995,
+      "loss": 0.005135184909202337,
+      "by_task": {
+        "interference": 0.998015873015873,
+        "overwrite": 1.0,
+        "recall": 1.0
+      },
+      "by_load": {
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.9982238010657194,
+        "16": 1.0
+      },
+      "by_task_load": {
+        "interference|2": 1.0,
+        "interference|4": 1.0,
+        "interference|8": 0.9939393939393939,
+        "overwrite|2": 1.0,
+        "overwrite|4": 1.0,
+        "overwrite|8": 1.0,
+        "recall|2": 1.0,
+        "recall|4": 1.0,
+        "recall|8": 1.0,
+        "recall|16": 1.0
+      },
+      "by_distance": {
+        "0-3": 1.0,
+        "16-31": 0.9969230769230769,
+        "32-63": 1.0,
+        "4-7": 1.0,
+        "8-15": 1.0
+      },
+      "by_distractors": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 0.9937106918238994,
+        "8": 1.0
+      },
+      "overwrite_accuracy": 1.0,
+      "obsolete_value_rate": 0.0
+    },
+    "heldout_length": {
+      "n": 1000,
+      "accuracy": 0.995,
+      "loss": 0.027328926689301283,
+      "by_task": {
+        "interference": 0.995
+      },
+      "by_load": {
+        "4": 1.0,
+        "8": 0.9901960784313726
+      },
+      "by_task_load": {
+        "interference|4": 1.0,
+        "interference|8": 0.9901960784313726
+      },
+      "by_distance": {
+        "16-31": 0.9950248756218906,
+        "32-63": 0.9949622166246851
+      },
+      "by_distractors": {
+        "16": 1.0,
+        "24": 0.9896049896049897
+      },
+      "overwrite_accuracy": null
+    },
+    "heldout_composition": {
+      "n": 1000,
+      "accuracy": 0.932,
+      "loss": 0.46332818170950996,
+      "by_task": {
+        "overwrite_interference": 0.932
+      },
+      "by_load": {
+        "4": 0.9473684210526315,
+        "8": 0.9191176470588235
+      },
+      "by_task_load": {
+        "overwrite_interference|4": 0.9473684210526315,
+        "overwrite_interference|8": 0.9191176470588235
+      },
+      "by_distance": {
+        "16-31": 0.9486404833836858,
+        "32-63": 0.9333333333333333,
+        "4-7": 0.9109311740890689,
+        "8-15": 0.9312039312039312
+      },
+      "by_distractors": {
+        "2": 0.9622641509433962,
+        "4": 0.9375,
+        "8": 0.8988439306358381
+      },
+      "overwrite_accuracy": 0.8917609046849758
+    },
+    "heldout_kv": {
+      "n": 1000,
+      "accuracy": 1.0,
+      "loss": 0.001371009828896149,
+      "by_task": {
+        "recall": 1.0
+      },
+      "by_load": {
+        "2": 1.0,
+        "4": 1.0,
+        "8": 1.0,
+        "16": 1.0
+      },
+      "by_task_load": {
+        "recall|2": 1.0,
+        "recall|4": 1.0,
+        "recall|8": 1.0,
+        "recall|16": 1.0
+      },
+      "by_distance": {
+        "0-3": 1.0,
+        "16-31": 1.0,
+        "32-63": 1.0,
+        "4-7": 1.0,
+        "8-15": 1.0
+      },
+      "by_distractors": {
+        "0": 1.0
+      },
+      "overwrite_accuracy": null
+    }
+  },
+  "git_commit": "b33288a474a35104fc45faf4f32bd99cfe6e113a"
+}

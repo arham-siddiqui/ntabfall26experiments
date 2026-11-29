@@ -1,0 +1,11 @@
+# Supplementary seed-0 interventions (added after inspecting the first seed-0 results):
+#  * top-k budgets for all-layer memory families (single layers cap BDH edits at ~32%)
+#  * donor-source patches, which make collateral damage measurable
+defaults: [pilot.yaml]
+seeds: [0]
+interventions:
+  tag: _extra
+  families: [state_rows, kv_head_pos, kv_pos, write_resid]
+  parts_single: [donor]
+  parts_multi: [budgets, donor]
+  budget_mode: coarse

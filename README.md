@@ -1,19 +1,25 @@
 # ntabfall26experiments
 
-Research experiments, one per branch. The `main` branch only holds this index.
+Research experiments. Each experiment is developed on its own branch. Finished or checkpointed work is merged into a folder of the same name on `main`.
 
-| Branch | Folder (local worktree) | Description |
-|---|---|---|
-| [`bdh-mech-interp`](../../tree/bdh-mech-interp) | `bdh-mech-interp/` | Mechanistic interpretability pilot: Dragon Hatchling (BDH) vs Transformer vs linear attention on synthetic memory tasks |
-| [`experiment-2`](../../tree/experiment-2) | `experiment-2/` | Second experiment (separate agent) |
+| Project | Branch | Folder on `main` | Description |
+|---|---|---|---|
+| BDH mechanistic interpretability pilot | [`bdh-mech-interp`](../../tree/bdh-mech-interp) | [`bdh-mech-interp/`](bdh-mech-interp/) | Dragon Hatchling (BDH) vs softmax Transformer vs linear attention on synthetic memory tasks: training, representation analysis, causal memory interventions (3 seeds). Report: [`bdh-mech-interp/reports/PILOT_REPORT.md`](bdh-mech-interp/reports/PILOT_REPORT.md) |
+| Experiment 2 | [`experiment-2`](../../tree/experiment-2) | (not merged yet) | Second experiment (separate agent) |
 
 ## Layout
 
-Each experiment lives on its own orphan branch. Locally, each branch is checked out as a
-git worktree in a subfolder of this directory (these subfolders are ignored on `main`):
+The `main` folders are subtree merges of the branches, so each folder keeps its branch's commit history (`git log -- bdh-mech-interp/`). To update a folder from its branch later:
+
+```bash
+git merge -s subtree -Xsubtree=bdh-mech-interp bdh-mech-interp
+```
+
+For active development, check each branch out as a worktree outside the `main` checkout, or exclude its folder from `main` with sparse checkout (as in the original setup):
 
 ```bash
 git clone https://github.com/<user>/ntabfall26experiments.git && cd ntabfall26experiments
+git sparse-checkout set --no-cone '/*' '!/bdh-mech-interp/' '!/experiment-2/'
 git worktree add bdh-mech-interp bdh-mech-interp
 git worktree add experiment-2 experiment-2
 ```
