@@ -33,6 +33,8 @@ NATIVE = {"bdh": "state_rows", "linear_attention": "state_rows", "transformer": 
 TARGETED = ["example", "fit_group", "fit_global"]
 DONOR_METHODS = ["example_donor", "fit_group_donor"]
 COLLATERAL_MAX = 0.05
+SELECT_TOL = 0.01
+MEMORY_FAMILIES = {"state_rows", "kv_head_pos", "kv_pos", "state_rows_all_layers", "kv_head_pos_all_layers", "kv_pos_all_layers"}
 plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
                      "grid.color": "#e6e6e6", "grid.linewidth": 0.6, "lines.linewidth": 2, "font.size": 9,
                      "axes.titlesize": 10, "legend.frameon": False, "figure.dpi": 130})
@@ -256,7 +258,9 @@ def select_on_val(ct, arch, seed, family=None, layer=None, kind=None, methods=TA
     if v.empty:
         return None
     score = v.edit - v.collateral if objective == "edit_minus_collateral" else v.edit
-    return v.loc[score.idxmax()]
+    # smallest budget whose validation score is within SELECT_TOL of the best (parsimonious choice)
+    ok = v[score >= score.max() - SELECT_TOL]
+    return ok.sort_values(["budget", "layer"]).iloc[0]
 
 
 def test_rows(df, sel, method=None, budget=None):
@@ -428,10 +432,61 @@ def plot_donor_tradeoff(ct, out):
     return "tradeoff_donor.png"
 
 
-def k_to_reach(ct, a, seed, family, layer, method, level):
+GROUPS = {
+    "native memory": lambda a: {NATIVE[a], NATIVE[a] + "_all_layers"},
+    "token-aligned KV memory": lambda a: {"kv_pos", "kv_pos_all_layers"},
+    "write-position activations": lambda a: {"write_neuron", "write_resid", "write_resid_all_layers"},
+}
+
+
+def matched_comparison(df, ct, seeds, jc, methods, source, include_multi):
+    """Per group: best validation setting with collateral <= COLLATERAL_MAX (max edit, parsimonious),
+    evaluated on test (all scenarios and jointly-correct scenarios); paired BDH-vs-baseline differences."""
+    settings, diffs, chosen = [], [], {}
+    for group, famf in GROUPS.items():
+        for arch in archs_in(df.arch):
+            for seed in seeds:
+                v = ct[ct.family.isin(famf(arch))]
+                sl = select_on_val(v, arch, seed, methods=methods, collateral_max=COLLATERAL_MAX, objective="edit",
+                                   include_multi=include_multi, source=source)
+                if sl is None:
+                    continue
+                tr = test_rows(df, sl)
+                rnd = test_rows(df, sl, method="random_donor" if source == "donor" else "random")
+                ids = jc.get(seed, set())
+                chosen[(group, arch, seed)] = tr
+                settings.append({"group": group, "arch": ARCH_LABEL[arch], "seed": seed, "family": sl.family,
+                                 "layer": "all" if sl.layer < 0 else int(sl.layer), "method": sl.method,
+                                 "budget": f"{int(sl.budget)}/{int(sl.C)}",
+                                 "test edit % [CI]": fmt_ci(bootstrap_ci(tr.edit)),
+                                 "test collateral % [CI]": fmt_ci(bootstrap_ci(tr.collateral)),
+                                 "jointly-correct edit %": fmt_ci(bootstrap_ci(tr[tr.scenario_id.isin(ids)].edit)),
+                                 "random same-k edit / collateral %": f"{rnd.edit.mean() * 100:.1f} / {rnd.collateral.mean() * 100:.1f}" if len(rnd) else "n/a",
+                                 "rel. ‖Δ‖": float(tr.rel_norm.mean())})
+        for seed in seeds:
+            for other in ("transformer", "linear_attention"):
+                if (group, "bdh", seed) in chosen and (group, other, seed) in chosen:
+                    mm = chosen[(group, "bdh", seed)].merge(chosen[(group, other, seed)], on="scenario_id", suffixes=("_a", "_b"))
+                    for subset in ("all", "jointly correct"):
+                        m2 = mm[mm.scenario_id.isin(jc.get(seed, set()))] if subset == "jointly correct" else mm
+                        de = paired_bootstrap_diff(m2.edit_a.values, m2.edit_b.values)
+                        dc = paired_bootstrap_diff(m2.collateral_a.values, m2.collateral_b.values)
+                        diffs.append({"group": group, "seed": seed, "subset": subset, "comparison": f"BDH − {ARCH_LABEL[other]}",
+                                      "n": de["n"], "Δ edit (pp) [CI]": fmt_ci(de), "Δ collateral (pp) [CI]": fmt_ci(dc),
+                                      "Δ edit ≥ +10pp": "yes" if de["n"] and de["mean"] >= 0.10 else "no"})
+    return settings, diffs
+
+
+def k_to_reach(ct, a, seed, family, layer, method, level, relative=False):
     t = ct[(ct.arch == a) & (ct.seed == seed) & (ct.split == "cf_val") & (ct.family == family) & (ct.layer == layer) &
            (ct.method == method)].sort_values("budget")
-    hit = t[t.edit >= level]
+    if relative:
+        w = ct[(ct.arch == a) & (ct.seed == seed) & (ct.split == "cf_val") & (ct.family == family) & (ct.layer == layer) & (ct.method == "whole")]
+        if w.empty or w.edit.iloc[0] <= 0:
+            return (None, None)
+        level = level * float(w.edit.iloc[0])
+        t = pd.concat([t, w])
+    hit = t[t.edit >= level - 1e-9]
     return (int(hit.budget.iloc[0]), float(hit.frac.iloc[0])) if len(hit) else (None, None)
 
 
@@ -663,27 +718,56 @@ def main():
         w("")
 
         # localization
-        w("### 4.4 Localization: components needed for an edit\n")
-        w("Smallest budget (validation) at which per-example AtP-ranked patches reach a given edit success, for the native memory family at each architecture's selected layer. Fractions are of that layer's components.\n")
+        w("### 4.4 Within-layer localization: components needed relative to the whole-layer effect\n")
+        w("For each family, at the layer whose whole-layer counterfactual patch has the highest validation edit rate: the smallest number of components (ranked per example by AtP, by the training-fitted per-key/slot ranking, or randomly) whose patch reaches 50% / 90% of that whole-layer edit rate on validation scenarios. Fractions are of that layer's components. Budget grid: powers of two up to 64, then ×4 (64, 256, 1024, 4096), so k is an upper bound at that resolution.\n")
         lz = []
         for arch in archs_in(df.arch):
             for seed in seeds:
-                s = select_on_val(ct, arch, seed, family=NATIVE[arch])
-                if s is None:
-                    continue
-                for fam in (NATIVE[arch], "kv_pos", "write_neuron"):
-                    for lvl in (0.5, 0.8):
-                        for meth in ("example", "fit_group"):
-                            sl = select_on_val(ct, arch, seed, family=fam, methods=[meth], objective="edit")
-                            if sl is None:
-                                continue
-                            k, fr = k_to_reach(ct, arch, seed, fam, sl.layer, meth, lvl)
-                            lz.append({"arch": ARCH_LABEL[arch], "seed": seed, "family": fam, "layer": int(sl.layer), "method": meth,
-                                       "target edit": lvl, "k": k if k is not None else "not reached",
-                                       "fraction": f"{fr:.4f}" if fr is not None else "—", "C": int(sl.C)})
+                for fam in (NATIVE[arch], "kv_pos", "write_neuron", "write_resid"):
+                    wl = ct[(ct.arch == arch) & (ct.seed == seed) & (ct.split == "cf_val") & (ct.family == fam) & (ct.method == "whole") & (ct.layer >= 0)]
+                    if wl.empty:
+                        continue
+                    best = wl.loc[wl.edit.idxmax()]
+                    if best.edit < 0.10:  # no meaningful whole-layer effect to localise
+                        lz.append({"arch": ARCH_LABEL[arch], "seed": seed, "family": fam, "layer": int(best.layer),
+                                   "whole-layer val edit": float(best.edit), "method": "—", "C": int(best.C),
+                                   "k for 50%": "whole-layer effect < 10%", "frac for 50%": "—", "k for 90%": "—", "frac for 90%": "—"})
+                        continue
+                    for meth in ("example", "fit_group", "random"):
+                        row = {"arch": ARCH_LABEL[arch], "seed": seed, "family": fam, "layer": int(best.layer),
+                               "whole-layer val edit": float(best.edit), "method": meth, "C": int(best.C)}
+                        for lvl in (0.5, 0.9):
+                            k, fr = k_to_reach(ct, arch, seed, fam, best.layer, meth, lvl, relative=True)
+                            row[f"k for {int(lvl * 100)}%"] = k if k is not None else "not reached"
+                            row[f"frac for {int(lvl * 100)}%"] = f"{fr:.4f}" if fr is not None else "—"
+                        lz.append(row)
         w(md_table(pd.DataFrame(lz)))
         w("")
         summary["localization"] = lz
+
+        # token locality of a stored fact
+        w("### 4.4a Token locality: is a stored fact confined to its own write tokens?\n")
+        w("Token-aligned patch of the memory entries (keys and values, all heads) at **only the changed write's value token** (`aligned_value`) or its key+value tokens (`aligned_key_value`), at every layer simultaneously, from the matched counterfactual. If an architecture copied the fact to later positions, patching the write tokens alone would not be enough. Broken down by which write was changed (slot 3 = most recent write, immediately before the QUERY token).\n")
+        try:
+            from src.data.generator import BenchmarkConfig, build_cf_benchmark
+            meta = json.loads((run_dir / "interventions" / "interventions_meta.json").read_text())
+            cfb = build_cf_benchmark(BenchmarkConfig.from_dict(meta["config"]["data"]))
+            slot = {sc["scenario_id"]: sc["changed"] for sc in cfb["cf_test"]}
+        except Exception:
+            slot = {}
+        tl = df[(df.split == "cf_test") & (df.family == "kv_pos_all_layers") & df.method.isin(["aligned_value", "aligned_key_value", "whole"])].copy()
+        if len(tl):
+            tl["slot"] = tl.scenario_id.map(slot)
+            rows = []
+            for (arch, seed, meth), g in tl.groupby(["arch", "seed", "method"]):
+                r = {"arch": ARCH_LABEL[arch], "seed": seed, "patch (all layers)": meth, "edit % [CI]": fmt_ci(bootstrap_ci(g.edit)),
+                     "jointly-correct edit %": fmt_ci(bootstrap_ci(g[g.scenario_id.isin(jc.get(seed, set()))].edit))}
+                for sl_, gg in g.groupby("slot"):
+                    r[f"slot {int(sl_)}"] = f"{gg.edit.mean() * 100:.0f}"
+                rows.append(r)
+            w(md_table(pd.DataFrame(rows)))
+            w("")
+            summary["token_locality"] = rows
 
         # all-layer localization (H1)
         if (ct.layer == -1).any() and ct[(ct.layer == -1)].method.isin(["example"]).any():
@@ -721,76 +805,38 @@ def main():
         if (df.source == "donor").any():
             figs["donor"] = plot_donor_tradeoff(ct, plots)
             w("### 4.4c Selectivity under donor transplants (H2)\n")
-            w("With the matched counterfactual, the source memory agrees with the original on every unrelated key, so collateral damage is ~0 by construction. The donor prefix keeps the same keys and positions and gives the target key its counterfactual value, but changes the value of **every other key**. Patching too much of the memory therefore transplants wrong unrelated memories, and collateral becomes measurable. For each architecture, the best donor intervention (any family, single layer or all layers, per-example or training-fitted ranking, any budget) with validation collateral ≤ "
-              f"{COLLATERAL_MAX * 100:.0f} pp is selected and evaluated on test scenarios.\n")
-            rows, dsel = [], {}
+            w("With the matched counterfactual, the source memory agrees with the original on every unrelated key, so collateral damage is ~0 by construction. The donor prefix keeps the same keys and positions and gives the target key its counterfactual value, but changes the value of **every other key**. Patching too much memory therefore transplants wrong unrelated memories, and collateral becomes measurable. Per architecture and intervention group, the donor setting (single layer or all layers, per-example AtP or training-fitted ranking, any budget) with the highest validation edit rate subject to validation collateral ≤ "
+              f"{COLLATERAL_MAX * 100:.0f} pp is evaluated on test scenarios. Whole-memory donor transplants are shown for reference.\n")
+            wrows = []
             for arch in archs_in(df.arch):
                 for seed in seeds:
-                    wd = df[(df.arch == arch) & (df.seed == seed) & (df.split == "cf_test") & (df.family == NATIVE[arch] + "_all_layers") & (df.method == "whole_donor")]
-                    for kind in ("native", "common"):
-                        sl = select_on_val(ct, arch, seed, kind=kind, methods=DONOR_METHODS, collateral_max=COLLATERAL_MAX,
-                                           objective="edit", include_multi=True, source="donor")
-                        if sl is None:
-                            continue
-                        tr = test_rows(df, sl)
-                        rnd = test_rows(df, sl, method="random_donor")
-                        dsel[(kind, arch, seed)] = tr
-                        rows.append({"kind": kind, "arch": ARCH_LABEL[arch], "seed": seed, "family": sl.family,
-                                     "layer": "all" if sl.layer < 0 else int(sl.layer), "method": sl.method, "budget": f"{int(sl.budget)}/{int(sl.C)}",
-                                     "test edit % [CI]": fmt_ci(bootstrap_ci(tr.edit)), "test collateral % [CI]": fmt_ci(bootstrap_ci(tr.collateral)),
-                                     "random same-k edit %": fmt_ci(bootstrap_ci(rnd.edit)), "random same-k collateral %": fmt_ci(bootstrap_ci(rnd.collateral)),
-                                     "whole native memory (donor): edit / collateral %": f"{wd.edit.mean() * 100:.1f} / {wd.collateral.mean() * 100:.1f}" if len(wd) else "n/a"})
-            if rows:
-                w(md_table(pd.DataFrame(rows)))
+                    for fam in (NATIVE[arch] + "_all_layers", "kv_pos_all_layers", "write_resid_all_layers"):
+                        wd = df[(df.arch == arch) & (df.seed == seed) & (df.split == "cf_test") & (df.family == fam) & (df.method == "whole_donor")]
+                        if len(wd):
+                            wrows.append({"arch": ARCH_LABEL[arch], "seed": seed, "family": fam, "whole donor edit %": fmt_ci(bootstrap_ci(wd.edit)),
+                                          "whole donor collateral %": fmt_ci(bootstrap_ci(wd.collateral))})
+            if wrows:
+                w(md_table(pd.DataFrame(wrows)))
                 w("")
-            ddiffs = []
-            for kind in ("native", "common"):
-                for seed in seeds:
-                    for other in ("transformer", "linear_attention"):
-                        if (kind, "bdh", seed) in dsel and (kind, other, seed) in dsel:
-                            mm = dsel[(kind, "bdh", seed)].merge(dsel[(kind, other, seed)], on="scenario_id", suffixes=("_a", "_b"))
-                            de = paired_bootstrap_diff(mm.edit_a.values, mm.edit_b.values)
-                            dc = paired_bootstrap_diff(mm.collateral_a.values, mm.collateral_b.values)
-                            ddiffs.append({"kind": kind, "seed": seed, "comparison": f"BDH − {ARCH_LABEL[other]}", "Δ edit (pp) [CI]": fmt_ci(de),
-                                           "Δ collateral (pp) [CI]": fmt_ci(dc), "meets +10pp criterion": "yes" if de["mean"] >= 0.10 else "no"})
+            dset, ddiffs = matched_comparison(df, ct, seeds, jc, DONOR_METHODS, "donor", include_multi=True)
+            if dset:
+                w(md_table(pd.DataFrame(dset)))
+                w("")
             if ddiffs:
-                w("Paired differences at matched (≤ " f"{COLLATERAL_MAX * 100:.0f} pp validation) collateral, donor transplants:\n")
+                w("Paired BDH-vs-baseline differences at matched validation collateral (donor transplants); `jointly correct` restricts to scenarios every architecture answers correctly for all original and counterfactual queries:\n")
                 w(md_table(pd.DataFrame(ddiffs)))
                 w("")
-            summary["donor_selectivity"] = dict(settings=rows, differences=ddiffs)
+            summary["donor_selectivity"] = dict(whole=wrows, settings=dset, differences=ddiffs)
             if figs.get("donor"):
                 w(f"![donor]({rel(figs['donor'])})\n")
 
-        # collateral-matched architecture comparison
-        w("### 4.5 Architecture comparison at matched collateral damage\n")
-        w(f"For each architecture, the best (family, layer, method, budget) with validation collateral ≤ {COLLATERAL_MAX * 100:.0f} pp is chosen separately for *native* families and for *common* families, then evaluated on the same test scenarios. Differences use a paired scenario-level bootstrap.\n")
-        comp, cm = [], {}
-        for kind in ("native", "common"):
-            for arch in archs_in(df.arch):
-                for seed in seeds:
-                    s = select_on_val(ct, arch, seed, kind=kind, collateral_max=COLLATERAL_MAX, objective="edit")
-                    if s is None:
-                        continue
-                    tr = test_rows(df, s)
-                    cm[(kind, arch, seed)] = tr
-                    comp.append({"kind": kind, "arch": ARCH_LABEL[arch], "seed": seed, "family": s.family, "layer": int(s.layer),
-                                 "method": s.method, "budget": f"{int(s.budget)}/{int(s.C)}",
-                                 "test edit % [CI]": fmt_ci(bootstrap_ci(tr.edit)), "test collateral % [CI]": fmt_ci(bootstrap_ci(tr.collateral)),
-                                 "val edit": s.edit, "val collateral": s.collateral})
-        w(md_table(pd.DataFrame(comp)))
-        w("")
-        diffs = []
-        for kind in ("native", "common"):
-            for seed in seeds:
-                for other in ("transformer", "linear_attention"):
-                    if (kind, "bdh", seed) in cm and (kind, other, seed) in cm:
-                        a_, b_ = cm[(kind, "bdh", seed)], cm[(kind, other, seed)]
-                        mm = a_.merge(b_, on="scenario_id", suffixes=("_a", "_b"))
-                        de = paired_bootstrap_diff(mm.edit_a.values, mm.edit_b.values)
-                        dc = paired_bootstrap_diff(mm.collateral_a.values, mm.collateral_b.values)
-                        diffs.append({"kind": kind, "seed": seed, "comparison": f"BDH − {ARCH_LABEL[other]}",
-                                      "Δ edit (pp) [CI]": fmt_ci(de), "Δ collateral (pp) [CI]": fmt_ci(dc),
-                                      "meets +10pp criterion": "yes" if de["mean"] >= 0.10 else "no"})
+        # collateral-matched architecture comparison (matched counterfactual source)
+        w("### 4.5 Architecture comparison with matched-counterfactual patches\n")
+        w(f"Same selection rule as 4.4c (max validation edit with validation collateral ≤ {COLLATERAL_MAX * 100:.0f} pp, smallest such budget), using the matched counterfactual as the source, per intervention group. Note that collateral is ~0 for nearly every counterfactual patch, so this effectively compares maximum achievable edit rates. **Write-position activation patches at layer 0 are close to substituting the input token** and are not memory interventions; they are reported for completeness but excluded from the success criterion.\n")
+        comp, diffs = matched_comparison(df, ct, seeds, jc, TARGETED + ["whole"], "cf", include_multi=False)
+        if comp:
+            w(md_table(pd.DataFrame(comp)))
+            w("")
         if diffs:
             w(md_table(pd.DataFrame(diffs)))
             w("")
@@ -815,17 +861,30 @@ def main():
         accs = {ARCH_LABEL[m["arch"]]: m["eval"]["test"]["accuracy"] for m in metrics}
         crit.append(("All architectures learn the memory tasks (feasibility on recall@2)", all(m["feasible"] for m in metrics),
                      ", ".join(f"{k}: {v:.3f}" for k, v in accs.items()) + " test accuracy"))
+        lo, hi = min(accs.values()), max(accs.values())
+        crit.append(("All architectures in a comparable task-performance regime (test accuracies within 5 pp)", hi - lo <= 0.05,
+                     f"range {lo:.3f}–{hi:.3f}; comparisons are therefore also reported on jointly-correct scenarios"))
     if df is not None:
         shams_ok = bool((df[df.method == "sham"].edit == df[df.method == "sham"].base_edit).all())
         crit.append(("Internal memory can be accessed and manipulated reproducibly (sham = baseline, all-layer patch = counterfactual)", shams_ok, "see 4.1"))
-        tvd = pd.DataFrame(tv) if 'tv' in dir() else pd.DataFrame()
-        ok = bool(len(tvd)) and (tvd["targeted > random?"] == "yes").all()
-        crit.append(("Targeted interventions outperform sham and random", ok, f"{(tvd['targeted > random?'] == 'yes').sum() if len(tvd) else 0}/{len(tvd)} family-level comparisons"))
-        dd = summary.get("donor_selectivity", {}).get("differences") or diffs or []
-        src = "donor transplants (4.4c)" if summary.get("donor_selectivity", {}).get("differences") else "matched counterfactual (4.5)"
-        meets = [d for d in dd if d["meets +10pp criterion"] == "yes"]
-        crit.append((f"BDH ≥ +10 pp edit success at matched collateral vs a baseline [{src}]", bool(meets),
-                     "; ".join(f"{d['kind']} s{d['seed']} {d['comparison']}: {d['Δ edit (pp) [CI]']}" for d in dd) if dd else "n/a"))
+        tvd = pd.DataFrame(tv) if "tv" in dir() else pd.DataFrame()
+        if len(tvd):
+            mem = tvd[tvd.family.isin(MEMORY_FAMILIES)]
+            ok = bool(len(mem)) and (mem["targeted > random?"] == "yes").all()
+            crit.append(("Targeted interventions outperform sham and random (memory families: native + token-aligned KV)", ok,
+                         f"{(mem['targeted > random?'] == 'yes').sum()}/{len(mem)} memory-family comparisons; "
+                         f"{(tvd['targeted > random?'] == 'yes').sum()}/{len(tvd)} incl. write-position families"))
+        dsrc = summary.get("donor_selectivity", {}).get("differences")
+        dd = dsrc or diffs or []
+        src = "donor transplants, 4.4c" if dsrc else "matched counterfactual, 4.5"
+        memd = [d for d in dd if d["group"] != "write-position activations" and d["subset"] == "jointly correct"]
+        meets = [d for d in memd if d["Δ edit ≥ +10pp"] == "yes"]
+        crit.append((f"BDH ≥ +10 pp edit success at matched collateral vs a baseline (memory groups, jointly-correct scenarios; {src})", bool(meets),
+                     "; ".join(f"{d['group']} s{d['seed']} {d['comparison']}: {d['Δ edit (pp) [CI]']}" for d in memd) if memd else "n/a"))
+        wp = [d for d in dd if d["group"] == "write-position activations" and d["subset"] == "jointly correct"]
+        if wp:
+            crit.append(("(not counted) write-position activation patches, BDH ≥ +10 pp", any(d["Δ edit ≥ +10pp"] == "yes" for d in wp),
+                         "; ".join(f"s{d['seed']} {d['comparison']}: {d['Δ edit (pp) [CI]']}" for d in wp)))
     w(md_table(pd.DataFrame([{"criterion": c, "met": "yes" if ok else "no", "evidence": e} for c, ok, e in crit])))
     w("")
     summary["criteria"] = [dict(criterion=c, met=bool(ok), evidence=e) for c, ok, e in crit]
