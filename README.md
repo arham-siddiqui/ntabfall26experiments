@@ -11,6 +11,8 @@ Can an LLM's warmth be increased (or preserved) through activation steering **wi
 pip install -r requirements.txt          # torch, transformers<5, numpy<2-compatible pyarrow, ...
 python -m scripts.smoke_test             # hook exactness, cleanup, activations, judge parsing
 python -m pytest -q tests/               # fast CPU unit tests
+python -m scripts.make_tiny_model && python -m scripts.run_pilot --config configs/smoke_tiny.yaml --skip-smoke
+                                         # whole pipeline end-to-end on CPU with a tiny random model (plumbing test)
 
 python -m scripts.generate_dataset --config configs/pilot.yaml
 python -m scripts.extract_vectors  --config configs/pilot.yaml
@@ -22,7 +24,7 @@ python -m scripts.generate_report  --run-dir results/pilot
 python -m scripts.run_pilot --config configs/pilot.yaml           # all of the above
 ```
 
-Every stage caches its outputs (generations, judge scores, activations), so it can be resumed. Optional manual warmth labels, with no API key needed:
+On a shared GPU, set `GPU_LOCK_FILE=/path/.gpu-lock` to make the GPU stages wait for and hold a cooperative lock (see `scripts/gpu_lock.sh`). Every stage caches its outputs (generations, judge scores, activations), so it can be resumed. Optional manual warmth labels, with no API key needed:
 `python -m scripts.manual_label export` → fill in `results/pilot/manual_labels/sample.csv` → `python -m scripts.manual_label agree`.
 
 ## Design in one screen
