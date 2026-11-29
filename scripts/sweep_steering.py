@@ -85,7 +85,9 @@ def main():
         generate_conditions(model, conds, stage_rows, stage_out, gens)
         model = None
         free()
-        judge_conditions(stage_out, jc, jcache)
+        # warmth on Dataset C only during the sweep (the selection metric); factual-prompt warmth
+        # is judged on the held-out test only (judge compute is the bottleneck on this machine)
+        judge_conditions(stage_out, jc, jcache, filter_fn=lambda p: p["dataset"] == "C")
         log["n_configs"][name] = len(conds)
         return summarise_all(stage_out)
 
