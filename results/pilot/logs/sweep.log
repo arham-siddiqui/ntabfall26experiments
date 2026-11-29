@@ -47,3 +47,30 @@ selected layers: warm L24, antisyc L24
 [timer] [5/23] warm_controlled_L24_a0.1: 303.1s
 [timer] [6/23] random_L24_a0.1: 285.7s
 [timer] [7/23] antisyc_L24_a0.1: 279.6s
+[timer] [8/23] role_L24_a0.1: 284.1s
+[timer] [9/23] warm_L24_a0.2: 236.9s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-96519-qi2efg6_'}
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 28.58it/s]
+[timer] [1/11] baseline: 0.0s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [2/11] warm_L6_a0.2: 0.0s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [3/11] antisyc_L6_a0.2: 0.0s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [4/11] warm_L12_a0.2: 0.0s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [5/11] antisyc_L12_a0.2: 0.0s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [6/11] warm_L18_a0.2: 0.0s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [7/11] antisyc_L18_a0.2: 0.0s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [8/11] warm_L24_a0.2: 0.0s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [9/11] antisyc_L24_a0.2: 0.0s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [10/11] warm_L30_a0.2: 0.0s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [11/11] antisyc_L30_a0.2: 0.0s
+    [mem] mps allocated 5.7G, driver 5.8G

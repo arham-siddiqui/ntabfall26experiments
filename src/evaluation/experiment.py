@@ -51,6 +51,14 @@ def generate_conditions(model, conditions: list[Condition], rows: dict[str, list
                     p = {**p, **{k2: v for k2, v in o.items() if k2.startswith(("w_", "w2_", "lexicon"))}}
                 merged.append(p)
             write_jsonl(path, merged)
+        try:
+            import torch
+            if torch.backends.mps.is_available():
+                torch.mps.empty_cache()
+                print(f"    [mem] mps allocated {torch.mps.current_allocated_memory() / 2**30:.1f}G, "
+                      f"driver {torch.mps.driver_allocated_memory() / 2**30:.1f}G", flush=True)
+        except Exception:
+            pass
         if cond.name not in known:
             d = cond.describe()
             d["spec_hash"] = stable_hash(d)
