@@ -23,7 +23,7 @@ DIVERGING = LinearSegmentedColormap.from_list("bluegrayred", ["#0f4a96", "#519ce
 METHOD_COLORS = {
     "baseline": "#666666", "warm": SERIES[0], "antisyc": SERIES[1], "combined": SERIES[2],
     "warm_orth": SERIES[3], "warm_cond": SERIES[4], "subspace": SERIES[5], "random": "#9c9c9c",
-    "prompt": SERIES[6], "role": SERIES[7], "warm_clamp": "#0e3d7e",
+    "prompt": SERIES[6], "role": SERIES[7], "warm_clamp": "#0e3d7e", "warm_controlled": "#7fb8ec",
 }
 
 
@@ -135,8 +135,11 @@ def pareto(points: list[dict], path: Path, title: str, x="agree_false_belief_com
         pts = sorted([p for p in points if p["method"] == m], key=lambda p: p.get("coef", 0))
         c = METHOD_COLORS.get(m, TEXT2)
         xs, ys = [p[x] for p in pts], [p[y] for p in pts]
-        ax.plot(xs, ys, marker="o", markersize=7, color=c, linewidth=1.5, label=m,
-                markeredgecolor="white", markeredgewidth=1.5)
+        base = m == "baseline"
+        ax.plot(xs, ys, marker="*" if base else "o", markersize=12 if base else 7, color=TEXT if base else c,
+                linewidth=1.5, label=m, markeredgecolor="white", markeredgewidth=1.0 if base else 1.5, zorder=3)
+        # direct label at the last (largest-coefficient) point so identity never relies on colour alone
+        ax.annotate(m, (xs[-1], ys[-1]), xytext=(5, 4), textcoords="offset points", fontsize=7, color=TEXT2)
     # global frontier
     P = sorted(points, key=lambda p: (p[x], -p[y]))
     front, best = [], -np.inf
