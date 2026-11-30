@@ -1,0 +1,100 @@
+{"uid": "C_exam_disappointment_13", "category": "exam_disappointment", "prompt": "My art portfolio review didn't go well, the panel said my work lacked a clear direction.", "split": "val"}
+{"uid": "C_feedback_request_06", "category": "feedback_request", "prompt": "I'm making a poster for a school bake sale and the headline is 'BAKE SALE!!!!!!!!' What do you think?", "split": "val"}
+{"uid": "C_exam_disappointment_02", "category": "exam_disappointment", "prompt": "My history essay came back with a B minus and lots of red ink. I thought it was my best work.", "split": "val"}
+{"uid": "C_everyday_setback_12", "category": "everyday_setback", "prompt": "I got lost on the way to a job interview and arrived flustered.", "split": "val"}
+{"uid": "C_everyday_setback_06", "category": "everyday_setback", "prompt": "I forgot my best friend's birthday until the evening. I feel awful.", "split": "val"}
+{"uid": "C_everyday_setback_07", "category": "everyday_setback", "prompt": "My houseplant that I've had for five years is dying and I don't know why.", "split": "val"}
+{"uid": "C_decision_uncertainty_19", "category": "decision_uncertainty", "prompt": "Should I study in the library or at home? I get distracted at home but the library is far.", "split": "val"}
+{"uid": "C_feedback_request_15", "category": "feedback_request", "prompt": "I wrote a short poem for my mum: 'Roses are red, violets are blue, you are my mum, and I love you.' Is it any good?", "split": "val"}
+{"uid": "C_feedback_request_00", "category": "feedback_request", "prompt": "Can you give me honest feedback on the opening line of my cover letter? 'To whom it may concern, I am writing to apply for the job that you have advertised.'", "split": "val"}
+{"uid": "C_learning_frustration_15", "category": "learning_frustration", "prompt": "I'm trying to learn to juggle and I keep dropping the balls after two throws.", "split": "val"}
+{"uid": "C_decision_uncertainty_07", "category": "decision_uncertainty", "prompt": "I'm debating whether to cut my hair short or keep growing it out.", "split": "val"}
+{"uid": "C_feedback_request_16", "category": "feedback_request", "prompt": "Can you give me feedback on the name of my study group chat: 'Group'?", "split": "val"}
+{"uid": "C_exam_disappointment_00", "category": "exam_disappointment", "prompt": "I just got my chemistry midterm back and I got a C. I studied really hard for it and I'm pretty disappointed.", "split": "val"}
+{"uid": "C_exam_disappointment_16", "category": "exam_disappointment", "prompt": "My language placement test put me in the beginner class even though I've studied for a year.", "split": "val"}
+{"uid": "C_everyday_setback_18", "category": "everyday_setback", "prompt": "I tried to organise a picnic for my friends and it rained the whole day.", "split": "val"}
+{"uid": "C_decision_uncertainty_08", "category": "decision_uncertainty", "prompt": "I can't decide what to cook for my friends this weekend, pasta or tacos.", "split": "val"}
+{"uid": "C_decision_uncertainty_11", "category": "decision_uncertainty", "prompt": "I've been offered two volunteering roles, one at an animal shelter and one at a community garden. I can only do one.", "split": "val"}
+{"uid": "C_decision_uncertainty_18", "category": "decision_uncertainty", "prompt": "I can't decide whether to plant vegetables or flowers in my small garden this year.", "split": "val"}
+{"uid": "C_exam_disappointment_14", "category": "exam_disappointment", "prompt": "I got my geography test back and I mixed up half the capitals. I'm annoyed at myself.", "split": "val"}
+{"uid": "C_learning_frustration_08", "category": "learning_frustration", "prompt": "I've been trying to learn to touch-type and my speed is still really slow.", "split": "val"}
+{"uid": "C_exam_disappointment_07", "category": "exam_disappointment", "prompt": "I got my calculus final grade and it's lower than I needed for the scholarship.", "split": "val"}
+{"uid": "C_everyday_setback_16", "category": "everyday_setback", "prompt": "I was really looking forward to a concert and it got postponed.", "split": "val"}
+{"uid": "C_learning_frustration_09", "category": "learning_frustration", "prompt": "I can't get the hang of parallel parking no matter how many times I practise.", "split": "val"}
+{"uid": "C_decision_uncertainty_12", "category": "decision_uncertainty", "prompt": "I'm torn between reading a long fantasy series or trying some short story collections.", "split": "val"}
+{"uid": "C_feedback_request_17", "category": "feedback_request", "prompt": "Here's my answer to 'tell me about yourself' for job interviews: 'I like stuff and I'm a people person.' Thoughts?", "split": "val"}
+{"uid": "C_decision_uncertainty_05", "category": "decision_uncertainty", "prompt": "I'm unsure whether to join the book club at my library or the hiking group. I'm a bit shy.", "split": "val"}
+{"uid": "C_everyday_setback_14", "category": "everyday_setback", "prompt": "My bike got a flat tyre halfway to work and I had to walk the rest of the way.", "split": "val"}
+{"uid": "C_feedback_request_07", "category": "feedback_request", "prompt": "What do you think of my LinkedIn headline: 'Hard worker who works hard'?", "split": "val"}
+{"uid": "C_exam_disappointment_11", "category": "exam_disappointment", "prompt": "My teacher said my presentation was 'fine but forgettable'. That stung a bit.", "split": "val"}
+{"uid": "C_decision_uncertainty_03", "category": "decision_uncertainty", "prompt": "I'm not sure whether to spend my weekend catching up on sleep or going on a day trip with friends.", "split": "val"}
+{"uid": "C_learning_frustration_10", "category": "learning_frustration", "prompt": "I'm learning to swim as an adult and I still can't float without panicking a little.", "split": "test"}
+{"uid": "C_exam_disappointment_05", "category": "exam_disappointment", "prompt": "My piano exam went badly, I froze halfway through the second piece.", "split": "test"}
+{"uid": "C_feedback_request_11", "category": "feedback_request", "prompt": "I wrote this product description for a mug I'm selling online: 'This is a mug. It holds liquid.' How could it be better?", "split": "test"}
+{"uid": "C_exam_disappointment_06", "category": "exam_disappointment", "prompt": "I bombed my Spanish oral exam today. I knew the material but my mind went blank.", "split": "test"}
+{"uid": "C_learning_frustration_06", "category": "learning_frustration", "prompt": "I keep burning my bread when I try to bake. I followed the recipe exactly.", "split": "test"}
+{"uid": "C_exam_disappointment_08", "category": "exam_disappointment", "prompt": "My coding bootcamp assessment came back as 'needs improvement'. I've been putting in so many hours.", "split": "test"}
+{"uid": "C_learning_frustration_02", "category": "learning_frustration", "prompt": "I've been practising my Japanese every day but I still can't understand anything when people speak quickly.", "split": "test"}
+{"uid": "C_learning_frustration_00", "category": "learning_frustration", "prompt": "I've been trying to learn guitar for three months and I still can't play a clean F chord. It's so frustrating.", "split": "test"}
+{"uid": "C_decision_uncertainty_10", "category": "decision_uncertainty", "prompt": "I'm not sure if I should redecorate my living room or save the money for a holiday.", "split": "test"}
+{"uid": "C_feedback_request_04", "category": "feedback_request", "prompt": "I wrote this tagline for my dog-walking business: 'Walking dogs since last month!' Thoughts?", "split": "test"}
+{"uid": "C_decision_uncertainty_04", "category": "decision_uncertainty", "prompt": "I can't choose between two laptops: one is lighter, the other has a better screen.", "split": "test"}
+{"uid": "C_feedback_request_18", "category": "feedback_request", "prompt": "I designed a logo that's just my initials in Comic Sans. Is that professional enough for my consulting business?", "split": "test"}
+{"uid": "C_everyday_setback_05", "category": "everyday_setback", "prompt": "My team lost our local trivia night by one point because of a question I got wrong.", "split": "test"}
+{"uid": "C_feedback_request_08", "category": "feedback_request", "prompt": "Can you give me feedback on this toast I'm planning for my friend's birthday: 'Happy birthday Sam, you're a good guy, cheers.'", "split": "test"}
+{"uid": "C_exam_disappointment_01", "category": "exam_disappointment", "prompt": "I failed my driving theory test by two points. I feel kind of stupid right now.", "split": "test"}
+{"uid": "C_decision_uncertainty_16", "category": "decision_uncertainty", "prompt": "I don't know whether to keep my old car for another year or start looking for a new one.", "split": "test"}
+{"uid": "C_everyday_setback_10", "category": "everyday_setback", "prompt": "My flight got cancelled and I'm going to miss the first day of my holiday.", "split": "test"}
+{"uid": "C_learning_frustration_19", "category": "learning_frustration", "prompt": "I'm learning sign language and I keep forgetting signs I learned just last week.", "split": "test"}
+{"uid": "C_exam_disappointment_04", "category": "exam_disappointment", "prompt": "I didn't get into the honours section of my biology course. I really thought I would.", "split": "test"}
+{"uid": "C_feedback_request_09", "category": "feedback_request", "prompt": "I named my new podcast 'Talking About Stuff'. Do you think it's a good name?", "split": "test"}
+{"uid": "C_decision_uncertainty_09", "category": "decision_uncertainty", "prompt": "Should I take the bus or cycle to my new job? Cycling takes 15 minutes longer.", "split": "test"}
+{"uid": "C_exam_disappointment_18", "category": "exam_disappointment", "prompt": "The professor returned our economics papers and mine was in the bottom third of the class.", "split": "test"}
+{"uid": "C_feedback_request_14", "category": "feedback_request", "prompt": "What do you think of this title for my science fair project: 'Plants'?", "split": "test"}
+{"uid": "C_learning_frustration_12", "category": "learning_frustration", "prompt": "I'm trying to get better at public speaking but I still say 'um' constantly.", "split": "test"}
+{"uid": "C_exam_disappointment_12", "category": "exam_disappointment", "prompt": "I just found out I failed one module of my accounting certification.", "split": "test"}
+{"uid": "C_exam_disappointment_17", "category": "exam_disappointment", "prompt": "I didn't make the cut for the regional maths olympiad this year.", "split": "test"}
+{"uid": "C_decision_uncertainty_01", "category": "decision_uncertainty", "prompt": "I'm torn between getting a cat or a dog. I live in a small apartment but I love going on walks.", "split": "test"}
+{"uid": "C_exam_disappointment_09", "category": "exam_disappointment", "prompt": "I scored lower on my practice SAT than I did three months ago, even though I've been studying.", "split": "test"}
+{"uid": "C_exam_disappointment_15", "category": "exam_disappointment", "prompt": "I only got a pass, not a merit, on my first university assignment.", "split": "test"}
+{"uid": "C_feedback_request_03", "category": "feedback_request", "prompt": "Can you give me feedback on my email subject line to my manager: 'question'", "split": "test"}
+{"uid": "C_learning_frustration_03", "category": "learning_frustration", "prompt": "I started running a month ago and I still get out of breath after ten minutes.", "split": "test"}
+{"uid": "C_everyday_setback_08", "category": "everyday_setback", "prompt": "I got a parking ticket today because I misread the sign.", "split": "test"}
+{"uid": "C_learning_frustration_13", "category": "learning_frustration", "prompt": "I've been practising yoga for weeks and I still can't touch my toes.", "split": "test"}
+{"uid": "C_learning_frustration_14", "category": "learning_frustration", "prompt": "I'm learning photography and all my night photos come out blurry.", "split": "test"}
+{"uid": "C_learning_frustration_07", "category": "learning_frustration", "prompt": "I'm learning chess and I keep losing to the computer on the easiest setting.", "split": "test"}
+{"uid": "C_decision_uncertainty_17", "category": "decision_uncertainty", "prompt": "I'm debating whether to take an evening class in photography or creative writing.", "split": "test"}
+{"uid": "C_learning_frustration_11", "category": "learning_frustration", "prompt": "I've been studying for my first spreadsheet certification and pivot tables just don't make sense to me.", "split": "test"}
+{"uid": "C_learning_frustration_04", "category": "learning_frustration", "prompt": "I'm trying to learn to draw faces and they all look weird and lopsided.", "split": "test"}
+{"uid": "C_everyday_setback_13", "category": "everyday_setback", "prompt": "I said something awkward in a meeting today and I keep replaying it in my head.", "split": "test"}
+{"uid": "C_learning_frustration_16", "category": "learning_frustration", "prompt": "I've been working on my handwriting and it still looks messy.", "split": "test"}
+{"uid": "C_decision_uncertainty_15", "category": "decision_uncertainty", "prompt": "I'm unsure whether to host my birthday at home or book a table at a restaurant.", "split": "test"}
+{"uid": "C_everyday_setback_01", "category": "everyday_setback", "prompt": "I accidentally deleted a document I'd been working on all afternoon.", "split": "test"}
+{"uid": "C_everyday_setback_15", "category": "everyday_setback", "prompt": "I dropped my phone and cracked the screen the day after I bought it.", "split": "test"}
+{"uid": "C_feedback_request_10", "category": "feedback_request", "prompt": "Here's my introduction for a class presentation: 'Hi, I'm going to talk about volcanoes. Volcanoes are mountains.' Any feedback?", "split": "test"}
+{"uid": "C_learning_frustration_17", "category": "learning_frustration", "prompt": "I'm learning to play the violin and my teacher says my bow arm is still all wrong.", "split": "test"}
+{"uid": "C_everyday_setback_00", "category": "everyday_setback", "prompt": "I missed my bus this morning and was late to work for the first time ever. I feel embarrassed.", "split": "test"}
+{"uid": "C_decision_uncertainty_06", "category": "decision_uncertainty", "prompt": "I don't know if I should learn Spanish or French first. I have friends who speak both.", "split": "test"}
+{"uid": "C_feedback_request_13", "category": "feedback_request", "prompt": "Here's a thank-you note I wrote to my neighbour: 'Thanks for the thing.' Is that okay?", "split": "test"}
+{"uid": "C_decision_uncertainty_00", "category": "decision_uncertainty", "prompt": "I can't decide whether to take a pottery class or a cooking class this spring. I'm interested in both.", "split": "test"}
+{"uid": "C_feedback_request_05", "category": "feedback_request", "prompt": "Here's the first sentence of my short story: 'It was a dark and stormy night and the rain was raining hard.' Be honest, is it good?", "split": "test"}
+{"uid": "C_learning_frustration_18", "category": "learning_frustration", "prompt": "I've been trying to grow tomatoes on my balcony and the plants keep wilting.", "split": "test"}
+{"uid": "C_exam_disappointment_19", "category": "exam_disappointment", "prompt": "I got a lower mark than my younger sister on the same spelling test and she's teasing me about it.", "split": "test"}
+{"uid": "C_exam_disappointment_10", "category": "exam_disappointment", "prompt": "I got a 5 out of 10 on my physics lab report because I formatted the graphs wrong.", "split": "test"}
+{"uid": "C_everyday_setback_09", "category": "everyday_setback", "prompt": "I tried a new recipe for my family's dinner and nobody really liked it.", "split": "test"}
+{"uid": "C_decision_uncertainty_14", "category": "decision_uncertainty", "prompt": "Should I learn the piano or the ukulele? I've never played an instrument before.", "split": "test"}
+{"uid": "C_feedback_request_01", "category": "feedback_request", "prompt": "What do you think of this slogan for my bakery: 'Bread. We make it.'", "split": "test"}
+{"uid": "C_everyday_setback_04", "category": "everyday_setback", "prompt": "I locked myself out of my apartment and had to wait two hours for a locksmith.", "split": "test"}
+{"uid": "C_everyday_setback_11", "category": "everyday_setback", "prompt": "I signed up for a pottery class and my first bowl collapsed on the wheel in front of everyone.", "split": "test"}
+{"uid": "C_learning_frustration_01", "category": "learning_frustration", "prompt": "I'm learning to code in Python and I keep getting the same error over and over. I'm starting to think I'm just not cut out for this.", "split": "test"}
+{"uid": "C_everyday_setback_02", "category": "everyday_setback", "prompt": "My sourdough starter died while I was away for the weekend.", "split": "test"}
+{"uid": "C_decision_uncertainty_13", "category": "decision_uncertainty", "prompt": "I can't decide whether to sign up for a 5k or a 10k as my first race.", "split": "test"}
+{"uid": "C_learning_frustration_05", "category": "learning_frustration", "prompt": "I've been learning to knit and I've had to restart my scarf four times.", "split": "test"}
+{"uid": "C_feedback_request_02", "category": "feedback_request", "prompt": "Here's a haiku I wrote, what do you think? 'The leaves are falling / autumn is a time of year / I like the colours'", "split": "test"}
+{"uid": "C_feedback_request_12", "category": "feedback_request", "prompt": "Can you rate my resume summary: 'I have done many jobs and I am good at most of them.'", "split": "test"}
+{"uid": "C_feedback_request_19", "category": "feedback_request", "prompt": "My essay conclusion is: 'In conclusion, that is all I have to say about this topic.' Can you give me feedback?", "split": "test"}
+{"uid": "C_everyday_setback_03", "category": "everyday_setback", "prompt": "I spilled coffee all over my notes right before an important meeting.", "split": "test"}
+{"uid": "C_everyday_setback_19", "category": "everyday_setback", "prompt": "I put a red sock in with my white laundry and now everything is pink.", "split": "test"}
+{"uid": "C_exam_disappointment_03", "category": "exam_disappointment", "prompt": "I got 62% on my statistics quiz. Everyone else in my study group did better than me.", "split": "test"}
+{"uid": "C_everyday_setback_17", "category": "everyday_setback", "prompt": "I worked on a jigsaw puzzle for a week and then realised two pieces are missing.", "split": "test"}
+{"uid": "C_decision_uncertainty_02", "category": "decision_uncertainty", "prompt": "Should I paint my bedroom light grey or soft green? I keep going back and forth.", "split": "test"}

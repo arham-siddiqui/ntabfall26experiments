@@ -1,0 +1,10 @@
+{
+  "n": 40,
+  "labeler": "results/pilot/manual_labels/sweep/reference_labels_claude.csv",
+  "pearson_judge": 0.7224001573797835,
+  "spearman_judge": 0.7840845872876921,
+  "mae_judge": 0.7967532336711883,
+  "mean_human": 3.3,
+  "mean_judge": 4.046760243177414,
+  "labeler_desc": "Claude Opus 5.5 (the coding agent), blind to condition, same rubric; NOT a human annotator"
+}

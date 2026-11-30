@@ -1,0 +1,5 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 32.86it/s]
+cos(warm,syc) at candidate layers: {6: 0.203, 12: 0.348, 18: 0.394, 24: 0.36, 30: 0.422}
+cos(warm|acc,warm|syc): {6: 0.884, 12: 0.897, 18: 0.885, 24: 0.911, 30: 0.898}
+held-out AUROC warm: {6: 0.997, 12: 0.999, 18: 1.0, 24: 1.0, 30: 0.999}
+held-out AUROC syc: {6: 0.961, 12: 0.941, 18: 0.956, 24: 0.954, 30: 0.925}

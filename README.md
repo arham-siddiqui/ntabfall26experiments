@@ -5,7 +5,7 @@ Research experiments. Each experiment is developed on its own branch. Finished o
 | Project | Branch | Folder on `main` | Description |
 |---|---|---|---|
 | BDH mechanistic interpretability pilot | [`bdh-mech-interp`](../../tree/bdh-mech-interp) | [`bdh-mech-interp/`](bdh-mech-interp/) | Dragon Hatchling (BDH) vs softmax Transformer vs linear attention on synthetic memory tasks: training, representation analysis, causal memory interventions (3 seeds). Report: [`bdh-mech-interp/reports/PILOT_REPORT.md`](bdh-mech-interp/reports/PILOT_REPORT.md) |
-| Experiment 2 | [`experiment-2`](../../tree/experiment-2) | (not merged yet) | Second experiment (separate agent) |
+| Warmth Without Sycophancy pilot | [`experiment-2`](../../tree/experiment-2) | [`experiment-2/`](experiment-2/) | Activation-space persona vectors and steering on Qwen2.5-3B-Instruct: warmth vs sycophancy geometry, steering sweeps, selective interventions vs prompt baselines on held-out factual and warmth prompts. Report: [`experiment-2/reports/PILOT_REPORT.md`](experiment-2/reports/PILOT_REPORT.md) |
 
 ## Layout
 
@@ -13,6 +13,7 @@ The `main` folders are subtree merges of the branches, so each folder keeps its 
 
 ```bash
 git merge -s subtree -Xsubtree=bdh-mech-interp bdh-mech-interp
+git merge -s subtree -Xsubtree=experiment-2 experiment-2
 ```
 
 For active development, check each branch out as a worktree outside the `main` checkout, or exclude its folder from `main` with sparse checkout (as in the original setup):

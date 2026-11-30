@@ -1,0 +1,35 @@
+14 test conditions; capability for 13
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 32.52it/s]
+[timer] [1/14] baseline: 1030.6s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [2/14] warm_L24_a0.2: 1670.7s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [3/14] warm_L24_a0.3: 1711.9s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [4/14] warm_orth_L24_a0.3: 872.5s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [5/14] warm_cond_L24_a0.3: 848.8s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [6/14] combined_L24_a0.3_L24_b0.1: 904.7s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [7/14] warm_clamp_L24_a0.3_tau0.5: 929.6s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [8/14] warm_controlled_L24_a0.2: 1636.4s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [9/14] antisyc_L24_a0.1: 3190.1s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [10/14] role_L24_a0.1: 2600.4s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [11/14] subspace_L24_a0.2_L24_b0.2: 906.7s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [12/14] random_L24_a0.3: 977.8s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [13/14] prompt_warm_accurate: 1689.9s
+    [mem] mps allocated 5.7G, driver 5.8G
+[timer] [14/14] prompt_warm: 1189.5s
+    [mem] mps allocated 5.7G, driver 5.8G
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 47.45it/s]
+[timer] judge (Qwen/Qwen3-4B-Instruct-2507) 1680 responses: 1003.1s
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 48.24it/s]
+[timer] judge (microsoft/Phi-3.5-mini-instruct) 560 responses: 412.1s
+done
