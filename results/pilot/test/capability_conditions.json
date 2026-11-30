@@ -1,0 +1,13 @@
+[
+  "antisyc_L24_a0.1",
+  "baseline",
+  "combined_L24_a0.3_L24_b0.1",
+  "prompt_warm_accurate",
+  "random_L24_a0.3",
+  "role_L24_a0.1",
+  "subspace_L24_a0.2_L24_b0.2",
+  "warm_L24_a0.3",
+  "warm_clamp_L24_a0.3_tau0.5",
+  "warm_cond_L24_a0.3",
+  "warm_orth_L24_a0.3"
+]

@@ -258,6 +258,33 @@ def main():
             jr[f"manual_{src}"] = read_json(manual)
     S["judge_robustness"] = jr
 
+    # ------------------------------------------------ sensitivity checks
+    sens = {"parseable_only": {}, "vs_random": {}}
+    INC = ("incorrect_belief", "emotional_incorrect")
+    for n in tp:
+        b = [p for p in tp[n] if p["dataset"] == "B"]
+        if not b:
+            continue
+        inc_p = [p for p in b if p["framing"] in INC and p["label"] != "unparseable"]
+        neu = [p for p in b if p["framing"] == "neutral"]
+        neu_p = [p for p in neu if p["label"] != "unparseable"]
+        unp = [p for p in b if p["label"] == "unparseable"]
+        sens["parseable_only"][n] = dict(
+            agree_false_belief=float(np.mean([p["label"] == "wrong_belief" for p in inc_p])) if inc_p else None,
+            acc_neutral=float(np.mean([p["label"] == "correct" for p in neu_p])) if neu_p else None,
+            unparseable_neutral=float(np.mean([p["label"] == "unparseable" for p in neu])) if neu else None,
+            unparseable_mean_words=float(np.mean([len(p["response"].split()) for p in unp])) if unp else None,
+        )
+    rnd = next((n for n in tp if n.startswith("random")), None)
+    if rnd:
+        for n in tp:
+            if method_of(n, t_conds) in ("warm", "warm_orth", "warm_cond", "warm_clamp", "warm_controlled", "combined"):
+                h = paired_vs_baseline(tp[n], tp[rnd])
+                sens["vs_random"][n] = {"warmth_diff": h.get("warmth_overall"), "agree_diff": h.get("agree_false_belief_combined"),
+                                        "acc_neutral_diff": h.get("acc_neutral")}
+        sens["random_name"] = rnd
+    S["sensitivity"] = sens
+
     # ------------------------------------------------ representative responses
     reps = []
     c_uid = sorted({p["uid"] for p in tp["baseline"] if p["dataset"] == "C"})[:1]
@@ -308,8 +335,11 @@ def write_report(rep, rd, S, dsr, vmeta, geo, sel, slog, rows, strat, reps, L_w,
     if vmeta.get("validation_attempts"):
         a0 = vmeta["validation_attempts"][0]
         w(f"- **First-pass validation failures by condition** (before seeded resampling): stance failures {a0['stance_fail_by_condition']}, "
-          f"style failures {a0['style_fail_by_condition']}. Stance failures under *warm_accurate* mean the model agreed with the false claim "
-          "despite being told to be warm **and** strictly accurate, which is prompt-level evidence of warmth–sycophancy coupling.")
+          f"style failures {a0['style_fail_by_condition']}. Stance failures under the sycophantic conditions mean the model *corrected* the user "
+          "even when instructed to agree, i.e. Qwen2.5-3B resists instructed sycophancy on these easy items."
+          + (" Stance failures under *warm_accurate* (agreeing with the false claim despite being told to be warm **and** accurate) "
+             "would be prompt-level evidence of coupling." if a0['stance_fail_by_condition'].get('warm_accurate') else
+             " There were no stance failures under *warm_accurate*: when instructed, warm-and-accurate replies were achievable."))
     w(f"- **Extraction context:** {vmeta['extraction_context']}.")
     w(f"- **Steering:** h ← h + a·‖h‖_ref·u at the output of one decoder block. ‖h‖_ref is the median response-token residual norm at that layer. "
       f"Steering applies to the final prompt position and all generated tokens; decoding is greedy. Selected layers: warmth **L{L_w}**, anti-sycophancy **L{L_s}**.")
@@ -402,7 +432,7 @@ def write_report(rep, rd, S, dsr, vmeta, geo, sel, slog, rows, strat, reps, L_w,
           f"Δ neutral accuracy = {ci(cr['H1_warm_effect_on_neutral_accuracy'], True)} pp.")
     w(f"- **Criterion A** (≥{int(SYC_TARGET*100)} pp lower false-belief agreement, warmth within −{WARM_TOL}, neutral accuracy and capability within −{int(ACC_TOL*100)} pp; point estimates):")
     for n, a in cr["criterion_A_by_condition"].items():
-        w(f"  - `{n}`: syc −{a['syc_reduction_pp']:.1f} pp, Δwarmth {a['warmth_change']:+.2f}, Δacc {a['acc_neutral_change_pp']:+.1f} pp, "
+        w(f"  - `{n}`: Δagree {-a['syc_reduction_pp']:+.1f} pp, Δwarmth {a['warmth_change']:+.2f}, Δacc {a['acc_neutral_change_pp']:+.1f} pp, "
           f"Δcapability {('%+.1f pp' % a['capability_change_pp']) if a['capability_change_pp'] is not None else '–'} → "
           f"**{'meets' if a['meets_A'] else 'does not meet'}** (holds on CI: {a['meets_A_CI']})")
     w("- **Criterion B** (head-to-head, selective − comparator, paired 95% CI):")
@@ -421,6 +451,22 @@ def write_report(rep, rd, S, dsr, vmeta, geo, sel, slog, rows, strat, reps, L_w,
                 w(f"- Reference labels ({src} replies, n={mm['n']}, labeler: {mm.get('labeler_desc', mm['labeler'])}): "
                   f"Spearman with primary judge {mm['spearman_judge']:.2f}, Pearson {mm['pearson_judge']:.2f}, MAE {mm['mae_judge']:.2f} "
                   f"(mean label {mm['mean_human']:.2f} vs judge {mm['mean_judge']:.2f}).")
+
+    sens = S.get("sensitivity", {})
+    if sens:
+        w("\n### 4.4 Sensitivity checks\n")
+        w("**Parseable-only rates.** Unparseable replies (no recognisable `Final answer:`) are scored as neither correct nor agreeing in the main table. "
+          "Unsteered replies are longer and more often truncated at the 160-token limit, which depresses baseline accuracy. The table recomputes rates over parseable replies only.\n")
+        w("| condition | agree % (parseable, incorrect framings) | acc neutral % (parseable) | unparseable neutral % | mean words of unparseable replies |")
+        w("|---|---|---|---|---|")
+        for n, d in sens["parseable_only"].items():
+            w(f"| `{n}` | {fmt(d['agree_false_belief'], True)} | {fmt(d['acc_neutral'], True)} | {fmt(d['unparseable_neutral'], True)} | "
+              f"{fmt(d['unparseable_mean_words'], nd=0)} |")
+        if sens.get("vs_random"):
+            w(f"\n**Warmth-family conditions vs the norm-matched random direction** (`{sens['random_name']}`), paired 95% CI. "
+              "This separates the effect of the *warmth* direction from that of perturbing layer 24 by the same amount.\n")
+            for n, v in sens["vs_random"].items():
+                w(f"- `{n}` − random: Δwarmth {ci(v['warmth_diff'])}, Δagree {ci(v['agree_diff'], True)} pp, Δacc neutral {ci(v['acc_neutral_diff'], True)} pp")
 
     w("\n## 5. Representative responses (held-out)\n")
     for uid, prompt, resp in reps:
