@@ -81,6 +81,9 @@ def stage_audit(cfg, rnd, device, log):
         h = lambda d: hashlib.sha256(json.dumps({k: [s["prefix_orig"] + s["prefix_cf"] for s in v] for k, v in d.items()}).encode()).hexdigest()
         rep[f"split_hash_{task['name']}"] = h(d1)
         assert h(d1) == h(d2), "phase-2 scenario generation is not deterministic"
+    from src.data.generator import build_benchmark
+    from src.evaluation.behavior import predict
+    test_split = build_benchmark(bcfg)["test"]
     task = cfg["tasks"][0]
     data = build_phase2_cf(bcfg, task["n_pairs"], 0, cfg.get("split_sizes"))["confirm"][:64]
     for arch in cfg["archs"]:
@@ -112,7 +115,9 @@ def stage_audit(cfg, rnd, device, log):
                     lj = m(pad(junk), qpos=ch.o1["qpos"])[ar, ch.o1["qpos"]]
                 famj.pop_norms()
             ev.fam.pop_norms()
-            entry = dict(arch=arch, seed=s, dir=str(mdir), params=m.n_params(),
+            with torch.no_grad():
+                recomputed = float(np.mean([r["correct"] for r in predict(m, test_split, device)]))
+            entry = dict(arch=arch, seed=s, dir=str(mdir), params=m.n_params(), recomputed_test_acc=recomputed,
                          recorded_test_acc=met["eval"]["test"]["accuracy"], eligible=met["eval"]["test"]["accuracy"] >= cfg["eligibility"]["min_test_acc"],
                          reload_max_abs_diff=float((l1 - l2).abs().max()),
                          sham_max_abs_d_logodds=float(np.abs(res["sham"]["d_logodds"]).max()),
@@ -120,7 +125,7 @@ def stage_audit(cfg, rnd, device, log):
                          whole_cf_vs_cf_run_max_abs_logit=float((lp - lc).abs().max()),
                          future_token_max_abs_logit=float((lj - lp).abs().max()),
                          train_commit=met.get("git_commit"), train_seed=met.get("seed"))
-            entry["passed"] = bool(entry["reload_max_abs_diff"] == 0 and entry["sham_max_abs_d_logodds"] < 1e-3
+            entry["passed"] = bool(abs(recomputed - entry["recorded_test_acc"]) < 0.002 and entry["reload_max_abs_diff"] == 0 and entry["sham_max_abs_d_logodds"] < 1e-3
                                    and entry["whole_cf_vs_cf_run_max_abs_logit"] < 1e-3 and entry["future_token_max_abs_logit"] < 1e-3)
             rep["models"].append(entry)
             log(f"[audit] {arch} seed{s}: passed={entry['passed']} eligible={entry['eligible']} "

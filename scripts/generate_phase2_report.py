@@ -305,7 +305,7 @@ def main():
         au = json.loads(p.read_text())
         w(f"Round `{r}`: git `{au['git_commit'][:10]}`, torch {au['torch']}, device `{au['device']}`. "
           + ", ".join(f"split hash {k[11:]} `{v[:12]}`" for k, v in au.items() if k.startswith("split_hash_")) + "\n")
-        df = pd.DataFrame(au["models"])[["arch", "seed", "params", "recorded_test_acc", "eligible", "reload_max_abs_diff", "sham_max_abs_d_logodds",
+        df = pd.DataFrame(au["models"])[["arch", "seed", "params", "recorded_test_acc", "recomputed_test_acc", "eligible", "reload_max_abs_diff", "sham_max_abs_d_logodds",
                                          "whole_cf_vs_cf_run_max_abs_logit", "future_token_max_abs_logit", "passed"]]
         df["arch"] = df.arch.map(LABEL)
         w(md(df, "{:.3g}"))
