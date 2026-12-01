@@ -92,6 +92,8 @@ def discover(cfg, arch, seed, task, data, gen_cfg, device, out_dir, log):
     exact = ev2.evaluate([(f"{r}|{l}", make_rule([(r, l)]), "donor") for r, l in cells], data["disc"], "source_discovery", "atpval")
     out["atp_validation"] = [dict(cell=f"{r}|{l}", atp=atp[(r, l)], exact_d_logodds=float(exact[f"{r}|{l}"]["d_logodds"].mean()),
                                   exact_se=float(exact[f"{r}|{l}"]["se"].mean())) for r, l in cells]
+    # source-side heuristic selection (E*): SE of each architecture-only heuristic on the disc split
+    out["heuristic_disc_se"] = ev2.se(heuristic_rules(model.n_layer), data["disc"], "source_discovery", "heur")
     out["seconds_total"] = time.time() - t0
     path.parent.mkdir(parents=True, exist_ok=True)
     write_json(path, out)
