@@ -14,7 +14,7 @@ tasks:
   - {name: D4, n_pairs: 4}
   - {name: D8, n_pairs: 8}
 split_sizes: {confirm: 300, calib: 500, disc: 200, dev: 200}
-greedy: {max_cells: 8, min_gain: 0.005}
+greedy: {max_cells: 8, min_gain: 0.005, prefilter_k: 16, validate_exact_seeds: [0]}
 atp_prefix: {kmax: 12}
 bootstrap: {n: 3}
 bootstrap_seed: 0

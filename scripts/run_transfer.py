@@ -69,7 +69,7 @@ def discover(cfg, arch, seed, task, data, gen_cfg, device, out_dir, log):
     ev = Evaluator(model, gen_cfg, device, meter, task["n_pairs"], cfg.get("spc", 16))
     t0 = time.time()
     rule, trace = greedy_discover(ev, data["disc"], "source_discovery", f"{arch}{seed}/disc",
-                                  g["max_cells"], g["min_gain"], name="greedy_full")
+                                  g["max_cells"], g["min_gain"], name="greedy_full", prefilter_k=g.get("prefilter_k"))
     rule = rule.with_cells(rule.cells, "greedy_full", model=f"{arch}_seed{seed}", split="disc", task=task["name"])
     out = dict(arch=arch, seed=seed, task=task["name"], rule=rule_json(rule), trace=trace,
                cost=meter.summary(flops_per_token(model, ev.T, device)), seconds=time.time() - t0)
@@ -79,11 +79,21 @@ def discover(cfg, arch, seed, task, data, gen_cfg, device, out_dir, log):
     for b in range(cfg["bootstrap"]["n"]):
         idx = rng.integers(0, len(data["disc"]), len(data["disc"]))
         res = [dict(data["disc"][i], scenario_id=k) for k, i in enumerate(idx)]  # re-id duplicates
-        r, _ = greedy_discover(ev, res, "source_discovery", f"{arch}{seed}/boot{b}", g["max_cells"], g["min_gain"])
+        r, _ = greedy_discover(ev, res, "source_discovery", f"{arch}{seed}/boot{b}", g["max_cells"], g["min_gain"],
+                               prefilter_k=g.get("prefilter_k"))
         boots.append(r.spec())
     out["bootstrap_rules"] = boots
     out["bootstrap_jaccard_to_full"] = [jaccard(b, out["rule"]["cells"]) for b in boots]
     out["bootstrap_pairwise_jaccard"] = [jaccard(boots[i], boots[j]) for i in range(len(boots)) for j in range(i + 1, len(boots))]
+    # prefilter validity: full exact greedy (no prefilter) on selected seeds, analysis cost only
+    if g.get("prefilter_k") is not None and seed in g.get("validate_exact_seeds", []):
+        t1 = time.time()
+        re_, tr_ = greedy_discover(Evaluator(model, gen_cfg, device, CostMeter(device), task["n_pairs"], cfg.get("spc", 16)),
+                                   data["disc"], "source_discovery", f"{arch}{seed}/exact", g["max_cells"], g["min_gain"])
+        out["prefilter_validation"] = dict(exact_rule=re_.spec(), exact_trace=tr_, jaccard=jaccard(re_.spec(), out["rule"]["cells"]),
+                                           exact_se=tr_[-1]["se"], prefilter_se=trace[-1]["se"], seconds=time.time() - t1)
+        log(f"[transfer] prefilter check {arch} seed{seed} {task['name']}: jaccard={out['prefilter_validation']['jaccard']:.2f} "
+            f"se exact={tr_[-1]['se']:.3f} prefilter={trace[-1]['se']:.3f}")
     # AtP validity: AtP cell scores vs exact single-cell donor effects (disc split; analysis meter)
     am = CostMeter(device)
     ev2 = Evaluator(model, gen_cfg, device, am, task["n_pairs"], cfg.get("spc", 16))

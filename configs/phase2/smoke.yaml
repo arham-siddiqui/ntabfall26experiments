@@ -17,7 +17,7 @@ train:
     transformer: {n_layer: 2, d_model: 32, n_head: 2, d_ff: 64}
 tasks: [{name: D4, n_pairs: 4}]
 split_sizes: {confirm: 16, calib: 24, disc: 16, dev: 8}
-greedy: {max_cells: 2, min_gain: 0.0}
+greedy: {max_cells: 2, min_gain: 0.0, prefilter_k: 4, validate_exact_seeds: [0]}
 atp_prefix: {kmax: 3}
 bootstrap: {n: 1}
 calib_budgets: [1, 5]

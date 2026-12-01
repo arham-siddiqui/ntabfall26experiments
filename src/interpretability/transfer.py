@@ -272,19 +272,36 @@ def present_cells(ev: Evaluator, scenarios) -> list:
 
 
 def greedy_discover(ev: Evaluator, scenarios, phase: str, tag: str, max_cells: int = 8,
-                    min_gain: float = 0.005, start: Rule | None = None, name: str = "greedy") -> tuple[Rule, list]:
-    """Exact greedy forward selection maximising mean SE on ``scenarios`` (donor source)."""
+                    min_gain: float = 0.005, start: Rule | None = None, name: str = "greedy",
+                    prefilter_k: int | None = None) -> tuple[Rule, list]:
+    """Greedy forward selection maximising mean SE on ``scenarios`` (donor source), every
+    candidate scored by exact patching.
+
+    prefilter_k: if set, the first step scores every present cell exactly; later steps only
+    consider the ``prefilter_k`` cells ranked highest by that first step (SE, then mean
+    d_logodds). None = full exact greedy over all cells at every step."""
     cur = set(start.cells) if start else set()
     cand = [c for c in present_cells(ev, scenarios) if c not in cur]
     best = ev.se({"cur": make_rule(cur)}, scenarios, phase, tag)["cur"] if cur else 0.0
     trace = [dict(step=0, cells=sorted(cur), se=best)]
+    first = True
     while len(cur) < max_cells and cand:
-        rules = {i: make_rule(cur | {c}) for i, c in enumerate(cand)}
-        scores = ev.se(rules, scenarios, phase, tag)
-        i = max(scores, key=lambda j: (scores[j], -j))
+        rules = [(i, make_rule(cur | {c}), "donor") for i, c in enumerate(cand)]
+        res = ev.evaluate(rules, scenarios, phase, tag)
+        scores = {i: float(v["se"].mean()) for i, v in res.items()}
+        i = max(scores, key=lambda j: (scores[j], -j))  # same choice as exact greedy
         if scores[i] - best < min_gain:
             break
-        cur.add(cand.pop(i))
+        chosen = cand[i]
+        if first and prefilter_k is not None and len(cand) > prefilter_k + 1:
+            # keep the chosen cell plus the prefilter_k best remaining cells (SE, then d_logodds, then order)
+            dlo = {j: float(v["d_logodds"].mean()) for j, v in res.items()}
+            keep = sorted((j for j in scores if j != i), key=lambda j: (-scores[j], -dlo[j], j))[:prefilter_k]
+            cand = [cand[j] for j in sorted(keep + [i])]
+            trace[0]["prefilter"] = sorted(c for c in cand if c != chosen)
+        first = False
+        cand.remove(chosen)
+        cur.add(chosen)
         best = scores[i]
         trace.append(dict(step=len(trace), cells=sorted(cur), se=best))
     return make_rule(cur, name, n_scen=len(scenarios)), trace

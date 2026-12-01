@@ -130,3 +130,23 @@ def test_discovery_procedures_and_accounting(arch):
     r3, info3 = source_init_calibrate(ev, rule, scs[:8], "target_adaptation", "t")
     assert info3["choice"] in info3["se"]
     assert ev.meter.c["evaluation"].forward_passes == 0
+
+
+@pytest.mark.parametrize("arch", list(SMALL))
+def test_greedy_prefilter(arch):
+    """Prefiltered greedy: identical to exact when k covers all cells; always the same first
+    pick as exact greedy; later steps only score the k kept cells."""
+    from src.interpretability.transfer import present_cells
+    ev = _ev(arch)
+    scs = _split(16)
+    exact, tr_e = greedy_discover(ev, scs, "source_discovery", "e", max_cells=3, min_gain=-1.0)
+    P = len(present_cells(ev, scs))
+    full, _ = greedy_discover(ev, scs, "source_discovery", "f", max_cells=3, min_gain=-1.0, prefilter_k=P)
+    assert full.cells == exact.cells
+    k = 2
+    before = ev.meter.c["source_discovery"].interventions
+    pf, tr_p = greedy_discover(ev, scs, "source_discovery", "p", max_cells=3, min_gain=-1.0, prefilter_k=k)
+    assert tr_p[1]["cells"] == tr_e[1]["cells"]
+    assert len(tr_p[0]["prefilter"]) == k and len(pf) == 3
+    # step 1 scores all P cells; steps 2 and 3 score k and k-1 remaining candidates (2 chunks each)
+    assert ev.meter.c["source_discovery"].interventions - before == 2 * (P + k + k - 1)

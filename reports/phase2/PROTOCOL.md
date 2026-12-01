@@ -70,11 +70,11 @@ Hypotheses addressed: H1 (cross-seed reproducibility), H2 (transferability) and 
 | scrambled | source rule with its roles permuted across its layers (5 draws) | none |
 | I | source-initialised calibration: keep the source rule unless adding the top-1..4 target-AtP cells or dropping the 1–2 lowest-AtP source cells scores strictly higher SE on the calibration subset | b calibration scenarios |
 | J | target-only calibration: AtP-rank cells on the same calibration subset, choose the best nested prefix (≤ 12 cells) by SE (ties → fewer cells) | b calibration scenarios |
-| D | full target discovery: exact greedy forward selection of cells maximising SE on the target's 200 disc scenarios (≤ 8 cells; stop when the gain is < 0.005) | 200 scenarios, many interventions |
+| D | full target discovery: greedy forward selection of cells maximising SE on the target's 200 disc scenarios (≤ 8 cells; stop when the gain is < 0.005). Every candidate is scored by exact patching. Step 1 scores all present cells; later steps consider only the 16 best step-1 cells (prefilter, see Section 10) | 200 scenarios, many interventions |
 
 - **Source discovery** uses the same greedy procedure on the source's disc split.
 - **Calibration budgets:** b ∈ {1, 5, 10, 25, 50, 100, 500}, with 5 random calibration subsets per budget (1 at b = 500). I and J share the subsets.
-- **Fixed hyper-parameters:** greedy (8 cells, 0.005), J's k_max = 12, I's 4 additions and 2 prunings. All were chosen a priori, not tuned.
+- **Fixed hyper-parameters:** greedy (8 cells, 0.005, prefilter 16), J's k_max = 12, I's 4 additions and 2 prunings. All were chosen a priori, not tuned.
 - **Not in this round:** regime B (activation alignment) and Procedures 2–3 (functional components, state-only). Raw component-index transfer (F) is also not run, because token-role rules have no index space (planned for native components, Section 9).
 
 **Cost accounting:**
@@ -154,4 +154,6 @@ Proceed to the expanded study (≥ 10 confirmation seeds per architecture, repai
 
 ## 10. Amendments
 
-(none yet)
+- **2026-12-01, before freezing, from dev-round timing (no results inspected).** On the M-series GPU an exact cell evaluation over 200 disc scenarios takes about 1.9 s (BDH D4) and 4.85 s (BDH D8). Larger batches were not faster. At these speeds, full exact greedy with 3 bootstrap re-runs would cost about 10 h of BDH source discovery in the dev round alone.
+  - **Change:** greedy step 1 still scores every present cell exactly and picks exactly what exact greedy would pick. Steps 2–8 consider only the 16 best remaining step-1 cells, ranked by SE, then mean d_logodds. All candidates are still scored by exact patching. The same procedure is used for source discovery, condition D and the bootstrap noise floor.
+  - **Validity check:** on seed 0 of each architecture and task, full exact greedy is also run (analysis cost, not charged to any condition). The report includes its rule, SE and Jaccard similarity to the prefiltered rule.
