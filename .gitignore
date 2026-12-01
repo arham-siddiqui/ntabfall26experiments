@@ -7,3 +7,5 @@ results/**/*.pt
 .pytest_cache/
 results/smoke/
 results/pilot/**/last.pt
+results/phase2/smoke/
+results/phase2/models/**/*.pt

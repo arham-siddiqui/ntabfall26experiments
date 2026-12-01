@@ -1,0 +1,27 @@
+# Phase 2 viability pilot: cross-seed transfer of token-role localization rules.
+# Frozen settings are documented in reports/phase2/PROTOCOL.md (any change after freezing = amendment).
+defaults: [../data.yaml]
+run_dir: results/phase2/pilot
+models_root: {dev: results/pilot, confirm: results/phase2/models}
+archs: [bdh, transformer]
+dev_seeds: [0, 1, 2]          # Phase-1 models: exploratory development + transfer sources
+confirm_seeds: [1000, 1001]   # fresh models: confirmation targets only
+round: dev
+device: auto
+spc: 16
+eligibility: {min_test_acc: 0.95}
+tasks:
+  - {name: D4, n_pairs: 4}
+  - {name: D8, n_pairs: 8}
+split_sizes: {confirm: 300, calib: 500, disc: 200, dev: 200}
+greedy: {max_cells: 8, min_gain: 0.005}
+atp_prefix: {kmax: 12}
+bootstrap: {n: 3}
+bootstrap_seed: 0
+calib_budgets: [1, 5, 10, 25, 50, 100, 500]
+calib_reps: 5
+calib_seed: 0
+control_draws: 5
+signatures: {n_scenarios: 200}
+replicate: {scenarios_per_batch: 16, families: [kv_pos], layers: multi_only, parts_multi: [controls], n_cf_val: 16, n_cf_test: 300}
+stages: [audit, replicate, signatures, transfer]

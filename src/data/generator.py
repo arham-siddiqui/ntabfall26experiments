@@ -365,3 +365,33 @@ def batches(examples: list[dict], batch_size: int, shuffle_rng: np.random.Genera
         shuffle_rng.shuffle(order)
     for i in range(0, len(order), batch_size):
         yield [examples[j] for j in order[i : i + batch_size]]
+
+
+# ---------------------------------------------------------------------------- Phase 2 splits
+PHASE2_SPLITS = (("confirm", 300), ("calib", 500), ("disc", 200), ("dev", 200))
+
+
+def build_phase2_cf(cfg: BenchmarkConfig, n_pairs: int, n_distractors: int = 0,
+                    sizes: dict | None = None) -> dict[str, list[dict]]:
+    """Phase-2 counterfactual scenario splits for one task setting, disjoint from each other and
+    from the Phase-1 cf_train/cf_val/cf_test scenarios.
+
+      disc     source-model rule discovery (and full target discovery, regime D)
+      calib    target-model few-shot calibration pool (regimes C/I and J)
+      dev      source-side selection of fixed hyper-parameters (never used on targets)
+      confirm  frozen evaluation set for every reported transfer number
+
+    The confirmation split is generated first so that it never depends on the sizes of the
+    other splits."""
+    sizes = {**dict(PHASE2_SPLITS), **(sizes or {})}
+    seen: set = set()
+    for split in build_cf_benchmark(cfg).values():  # exclude every Phase-1 scenario
+        for sc in split:
+            seen.add(tuple(sc["prefix_orig"]) + (-1,) + tuple(sc["prefix_cf"]))
+    rng = np.random.default_rng(cfg.seed + 20_000 + 97 * n_pairs + 13 * n_distractors)
+    out = {}
+    for split, _ in PHASE2_SPLITS:
+        out[split] = generate_cf_split(rng, cfg.gen, sizes[split], [n_pairs], [n_distractors], seen)
+        for sc in out[split]:
+            sc["split"] = split
+    return out
