@@ -16,11 +16,10 @@ git merge -s subtree -Xsubtree=bdh-mech-interp bdh-mech-interp
 git merge -s subtree -Xsubtree=experiment-2 experiment-2
 ```
 
-For active development, check each branch out as a worktree outside the `main` checkout, or exclude its folder from `main` with sparse checkout (as in the original setup):
+For active development, check each branch out as a worktree in `.worktrees/` (ignored on `main`), never at the path of its `main` folder. A worktree at the same path as a tracked `main` folder lets `main` checkouts overwrite or delete the branch's files:
 
 ```bash
 git clone https://github.com/<user>/ntabfall26experiments.git && cd ntabfall26experiments
-git sparse-checkout set --no-cone '/*' '!/bdh-mech-interp/' '!/experiment-2/'
-git worktree add bdh-mech-interp bdh-mech-interp
-git worktree add experiment-2 experiment-2
+git worktree add .worktrees/bdh-mech-interp bdh-mech-interp
+git worktree add .worktrees/experiment-2 experiment-2
 ```
