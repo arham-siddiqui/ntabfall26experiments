@@ -373,6 +373,14 @@ def main():
               "and AtP validity (Spearman of AtP cell scores vs exact single-cell donor Δlog-odds):\n")
             w(md(dd))
             w("")
+            pv = [dict(arch=LABEL[a], seed=s, exact_rule=json.dumps(d["prefilter_validation"]["exact_rule"]),
+                       exact_SE=d["prefilter_validation"]["exact_se"], prefilter_SE=d["prefilter_validation"]["prefilter_se"],
+                       jaccard=d["prefilter_validation"]["jaccard"], exact_seconds=d["prefilter_validation"]["seconds"])
+                  for (a, s), d in sorted(disc.items()) if "prefilter_validation" in d]
+            if pv:
+                w("**Greedy prefilter check (amendment, Section 10):** full exact greedy vs the prefiltered greedy used above (same disc split):\n")
+                w(md(pd.DataFrame(pv)))
+                w("")
             cross = []
             for arch in dd.arch.unique():
                 ks = [k for k in disc if LABEL[k[0]] == arch]
