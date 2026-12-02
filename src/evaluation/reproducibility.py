@@ -34,6 +34,15 @@ def spearman(a, b) -> float:
     return float(np.corrcoef(_rank(a), _rank(b))[0, 1])
 
 
+def pearson(a, b) -> float:
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    ok = np.isfinite(a) & np.isfinite(b)
+    a, b = a[ok], b[ok]
+    if len(a) < 3 or a.std() == 0 or b.std() == 0:
+        return float("nan")
+    return float(np.corrcoef(a, b)[0, 1])
+
+
 def cosine(a, b) -> float:
     a, b = np.asarray(a, float), np.asarray(b, float)
     na, nb = np.linalg.norm(a), np.linalg.norm(b)
@@ -45,7 +54,7 @@ def cell_vector(sig: dict, keys: list[str]) -> np.ndarray:
 
 
 def pairwise_similarity(sigs: dict, confirm_seeds: set) -> pd.DataFrame:
-    """All within-architecture model pairs: Spearman of cell effects, cosine of layer profiles."""
+    """All within-architecture model pairs: Pearson / Spearman of cell effects, cosine of layer profiles."""
     rows = []
     archs = sorted({a for a, _ in sigs})
     for arch in archs:
@@ -55,6 +64,7 @@ def pairwise_similarity(sigs: dict, confirm_seeds: set) -> pd.DataFrame:
             keys = sorted(set(A["cells"]) & set(B["cells"]))
             rows.append(dict(arch=arch, pair=f"{s1}–{s2}", **{"involves confirm": bool({s1, s2} & set(confirm_seeds))},
                              **{"cells spearman": spearman(cell_vector(A, keys), cell_vector(B, keys)),
+                                "cells pearson": pearson(cell_vector(A, keys), cell_vector(B, keys)),
                                 "write cos": cosine(A["write_resid"], B["write_resid"]),
                                 "state cos": cosine(A["state"], B["state"]),
                                 "read cos": cosine(A["read"], B["read"]),

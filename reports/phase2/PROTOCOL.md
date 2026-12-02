@@ -1,6 +1,6 @@
 # Phase 2 Protocol: Discover Once, Interpret Many (viability round)
 
-Status: DRAFT (to be frozen before any confirmation-seed model is analysed)
+Status: FROZEN (2026-12-01, after the development round and before any confirmation-seed model was analysed; the freezing commit is the first commit containing this line)
 
 This protocol governs the first, cheapest Phase-2 experiment: cross-seed transfer of causal memory-localization rules between independently trained BDH and softmax-Transformer models. Everything not listed under "Viability round" is planned, not executed (Section 9). Settings fixed here are mirrored in `configs/phase2/transfer_pilot.yaml`. Any change after freezing is logged as a dated amendment in Section 10, and the affected analyses are labelled exploratory.
 
@@ -98,6 +98,7 @@ Every quantity is computed per target model on the confirm split (D4 primary, D8
     - cosine similarity of the write, state and read layer profiles;
     - Jaccard overlap of independently discovered regime-D rules across seeds, against the within-seed bootstrap Jaccard floor (3 bootstrap resamples per model);
     - SD across seeds of SE for E1 and D.
+    - Pearson correlation of the same cell-effect vectors (dev-informed secondary; Section 10).
 - **P2 (H2, transfer), for each target t and source s:**
   - SE_A(s→t), SE_D(t), transfer gap = SE_D − SE_A, and TE = SE_A / SE_D. TE is computed only when SE_D ≥ 0.20, is not clipped, and is reported with its numerator and denominator.
   - **Value of source knowledge:** SE_A − SE_E*, where E* is the heuristic with the highest SE on the *source* model's disc split. It is chosen on the source side, never on the target.
@@ -114,13 +115,15 @@ Every quantity is computed per target model on the confirm split (D4 primary, D8
 Proceed to the expanded study (≥ 10 confirmation seeds per architecture, repaired linear attention, architectural ablations) if at least one holds on D4:
 
 - **A.** BDH's mean zero-shot transfer gap (SE_D − SE_A) is at least 10 pp smaller than the Transformer's, and BDH's gap is smaller on each BDH target than the Transformer's mean gap.
-- **B.** At equal SE (90% of SE_D) and SE-defined collateral, BDH needs ≤ ½ the Transformer's target-adaptation computations (interventions + forward + backward passes), using the best of A, I or J per architecture.
+- **B.** At equal SE (90% of SE_D) and SE-defined collateral, BDH needs ≤ ½ the Transformer's estimated target-adaptation FLOPs (forward, intervention and backward rows × tokens × measured per-token cost), using the best of A (0 FLOPs), I or J per architecture.
 
 **Interpretation constraints**, applied regardless of A/B:
 
 - If E* ≥ A for an architecture (within 2 pp), its transfer reflects predictable architectural structure, not knowledge learned from the source model. If BDH's advantage under A/B is fully reproduced by heuristics, the go decision is reported as "go for the reproducibility / predictable-structure question", not for learned-mechanism transfer.
 - If R1 fails for BDH (< 95% on any fresh seed), the Phase-1 token-locality claim is reported as not replicated, and the transfer hypothesis is reassessed before any scaling.
 - If neither A nor B holds, we report a null transfer result and do not scale the original hypothesis.
+- **Ceiling:** if, for an architecture on a task, mean SE_D, SE_A and SE_E* are all ≥ 98%, that task cannot separate source knowledge from a model-free heuristic for that architecture. Any A/B outcome that depends on it is reported as uninformative about learned-mechanism transfer.
+- Discovery rules and signatures are compared across seeds only within an architecture; a BDH–Transformer difference in reproducibility is a descriptive contrast between 2 confirmation targets per architecture, not a test.
 
 ## 8. Implementation plan (this round)
 
@@ -161,3 +164,11 @@ Proceed to the expanded study (≥ 10 confirmation seeds per architecture, repai
   - **Validity check:** on seed 0 of each architecture and task, full exact greedy is also run (analysis cost, not charged to any condition). The report includes its rule, SE and Jaccard similarity to the prefiltered rule.
 - **2026-12-01, before freezing, dev-round bug in a control.** The original scrambled control permuted a rule's roles across its own layers. All three BDH D4 dev rules use a single role (tgt_value at layers 2–5), so that permutation was the identity and the control equalled the source rule. It is replaced by scrambled_roles and scrambled_layers (table above), which are guaranteed to change the rule. The superseded BDH D4 dev target results are kept in results/phase2/pilot/superseded/ and are not reported.
 - **2026-12-01, before freezing, heuristic E5 added (informed by dev data).** In the Transformer D4 dev round, discovered rules used the token immediately after the target value (post_tgt), which none of E1–E4 cover. E5 = {tgt_value, post_tgt} at all layers. It is evaluated on every target in the confirm round and is eligible for source-side E* selection. Because it was chosen after seeing dev seeds, E5 is labelled dev-informed in the report. It makes the heuristic baseline stronger and therefore the test of source-knowledge advantage stricter. The dev-round result files were produced before E5 existed and do not contain it.
+- **2026-12-01, freeze-time changes from dev-round review.**
+  - *Dev observations (exploratory, seeds 0–2):*
+    - All three BDH seeds gave the same discovered rule on D4 and D8 (tgt_value at layers 2–5). SE_A, SE_D and E1 were all ≥ 99.4%, a ceiling.
+    - Transformer rules differed across seeds (tgt_value vs post_tgt at layers 2–3). Zero-shot transfer ranged from 2% to 100% depending on the source. Source-initialised calibration (I) reached a given SE with fewer target scenarios than target-only calibration (J).
+    - The prefilter check matched exact greedy in 4 of 4 cases.
+  - *Report fixes (no change to any measurement):* percent values were scaled ×100 twice, now fixed. Calibration cost was summarised as a count of batched passes, which does not grow with budget below the batch size. It is now reported as estimated FLOPs and rows, and decision rule B is stated in FLOPs.
+  - *Ceiling interpretation rule* added to Section 7. It makes no claim easier to reach.
+  - *Pearson cell-effect correlation* added as a secondary H1 metric. In the dev round, BDH seeds with identical discovered rules had low Spearman correlations (0.08–0.58), because the ranking is dominated by many near-zero cells. Spearman remains the pre-specified primary metric. Pearson was added after seeing that it is higher for BDH, so it is labelled dev-informed and may not be used as the primary basis of any claim.

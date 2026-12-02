@@ -41,7 +41,8 @@ def md(df: pd.DataFrame, fmt="{:.3f}") -> str:
 
 
 def pct(ci):
-    return fmt_ci({k: 100 * v for k, v in ci.items()})
+    """Fraction-valued CI dict -> 'mean [lo, hi]' in percent (fmt_ci scales by 100)."""
+    return fmt_ci(ci)
 
 
 def load_round(rd, rnd, task):
@@ -115,6 +116,7 @@ def calibration(res, costs, disc):
                 c = costs[(costs.arch == arch) & (costs.target == t) & (costs.method == m) & (costs.budget == b)]
                 curves.append(dict(arch=arch, target=t, method=m, budget=int(b), se=se.mean(), se_min=se.min(), se_max=se.max(),
                                    interventions=c.interventions.mean(), fwd=c.forward_passes.mean(), bwd=c.backward_passes.mean(),
+                                   rows=(c.forward_rows + c.backward_rows).mean(),
                                    flops=c.est_flops.mean(), seconds=c.seconds.mean(), SE_D=sd))
         cv = pd.DataFrame([c for c in curves if c["arch"] == arch and c["target"] == t])
         a = g[g.method == "A_zero_shot"].se.mean()
@@ -126,10 +128,12 @@ def calibration(res, costs, disc):
                 if len(hit):
                     h = hit.iloc[0]
                     r[f"{m[:1]}: budget"] = int(h.budget)
-                    r[f"{m[:1]}: interv+fwd+bwd"] = int(round(h.interventions + h.fwd + h.bwd))
+                    r[f"{m[:1]}: GFLOPs"] = round(h.flops / 1e9, 1)
+                    r[f"{m[:1]}: rows"] = int(round(h.rows))
                 else:
                     r[f"{m[:1]}: budget"] = "not reached"
-                    r[f"{m[:1]}: interv+fwd+bwd"] = "—"
+                    r[f"{m[:1]}: GFLOPs"] = "—"
+                    r[f"{m[:1]}: rows"] = "—"
             reach.append(r)
     return pd.DataFrame(curves), pd.DataFrame(reach)
 
@@ -340,7 +344,7 @@ def main():
         if sigs:
             w("### H1. Cross-seed reproducibility of causal signatures\n")
             ps = pairwise_similarity(sigs, set(cfg["confirm_seeds"]))
-            w("Pairwise similarity between models of the same architecture. `cells`: Spearman correlation of single (role, layer) cell effects. "
+            w("Pairwise similarity between models of the same architecture. `cells spearman` (pre-specified primary) and `cells pearson` (secondary, dev-informed; Protocol Section 10): correlation of normalised single (role, layer) cell effects. "
               "Profiles: cosine similarity of per-layer write / state / read effects. `involves confirm` marks pairs that include a confirmation model.\n")
             w(md(ps))
             w("")
@@ -491,10 +495,14 @@ def decision_rules(summary, cfg) -> str:
     if cal:
         reach = pd.DataFrame(cal["reach"])
         r90 = reach[reach.level == "90% of SE_D"]
-        out.append("- **B (≤ ½ target-adaptation computations at 90% of SE_D):** per target: " + "; ".join(
-            f"{r['arch']} t{r['target']}: A zero-shot reaches={r['zero_shot_A']}, I budget={r['I: budget']} ({r['I: interv+fwd+bwd']}), J budget={r['J: budget']} ({r['J: interv+fwd+bwd']})"
+        out.append("- **B (≤ ½ target-adaptation FLOPs at 90% of SE_D):** per target: " + "; ".join(
+            f"{r['arch']} t{r['target']}: A zero-shot reaches={r['zero_shot_A']}, I budget={r['I: budget']} ({r['I: GFLOPs']} GFLOPs), J budget={r['J: budget']} ({r['J: GFLOPs']} GFLOPs)"
             for _, r in r90.iterrows()) + ". Assessed in the analyst notes using the best of A / I / J per architecture.")
     arch = pd.DataFrame(tr["arch"])
+    for _, r in arch.iterrows():
+        if min(r["mean SE_D %"], r["mean SE_A %"], r["mean SE_E* %"]) >= 98:
+            out.append(f"- **Ceiling ({r['arch']}):** SE_D, SE_A and SE_E* are all ≥ 98%, so this task cannot separate source knowledge "
+                       "from a model-free heuristic for this architecture (Protocol Section 7). A/B outcomes involving it are reported as uninformative about learned-mechanism transfer.")
     out.append("- **Heuristic check (A − E*):** " + "; ".join(f"{r['arch']}: {r['mean A−E* (pp)']:.1f} pp" for _, r in arch.iterrows())
                + ". Within 2 pp means the transfer reflects predictable architectural structure rather than learned source knowledge.")
     rep = summary.get(f"replication_{t}")
