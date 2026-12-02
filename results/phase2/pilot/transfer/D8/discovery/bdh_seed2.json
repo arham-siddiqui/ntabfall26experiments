@@ -610,7 +610,11 @@
     "E1_value_all_layers": 1.0,
     "E2_key_value_all_layers": 1.0,
     "E3_value_upper_half": 0.574999988079071,
-    "E4_write_span_all_layers": 1.0
+    "E4_write_span_all_layers": 1.0,
+    "E5_value_next_all_layers": 1.0
   },
-  "seconds_total": 2333.6750781536102
+  "seconds_total": 2333.6750781536102,
+  "heuristic_disc_se_added_later": [
+    "E5_value_next_all_layers"
+  ]
 }
