@@ -62,7 +62,16 @@ def jaccard(a, b):
 def discover(cfg, arch, seed, task, data, gen_cfg, device, out_dir, log):
     path = out_dir / "discovery" / f"{arch}_seed{seed}.json"
     if path.exists():
-        return json.loads(path.read_text())
+        out = json.loads(path.read_text())
+        if set(heuristic_rules(1)) - set(out["heuristic_disc_se"]):  # heuristics added after caching: score on the same disc split
+            model, _ = load(cfg, arch, seed, device)
+            missing = {k: v for k, v in heuristic_rules(model.n_layer).items() if k not in out["heuristic_disc_se"]}
+            ev2 = Evaluator(model, gen_cfg, device, CostMeter(device), task["n_pairs"], cfg.get("spc", 16))
+            out["heuristic_disc_se"].update(ev2.se(missing, data["disc"], "source_discovery", "heur"))
+            out.setdefault("heuristic_disc_se_added_later", []).extend(sorted(missing))
+            write_json(path, out)
+            log(f"[transfer] added heuristics {sorted(missing)} to cached discovery {arch} seed{seed} {task['name']}")
+        return out
     model, _ = load(cfg, arch, seed, device)
     g = cfg["greedy"]
     meter = CostMeter(device)

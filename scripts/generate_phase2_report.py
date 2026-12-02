@@ -67,7 +67,7 @@ def per_target_table(res, disc):
     """Main condition table per target: SE / edit / collateral (mean over sources and draws)."""
     rows = []
     order = ["none", "sham", "whole_donor", "whole_cf", "E1_value_all_layers", "E2_key_value_all_layers",
-             "E3_value_upper_half", "E4_write_span_all_layers", "D_target_greedy", "A_zero_shot",
+             "E3_value_upper_half", "E4_write_span_all_layers", "E5_value_next_all_layers", "D_target_greedy", "A_zero_shot",
              "C_random_cells", "D_random_layer_matched", "scrambled_roles", "scrambled_layers"]
     for (arch, t), g in res[res.patch_source != "zero"].groupby(["arch", "target"]):
         for m in order:
@@ -87,7 +87,8 @@ def transfer_table(res, disc):
         d = g[(g.method == "D_target_greedy") & (g.patch_source == "donor")].set_index("scenario_id").se
         for s, h in g[(g.method == "A_zero_shot") & (g.patch_source == "donor")].groupby("source_seed"):
             a = h.set_index("scenario_id").se.reindex(d.index)
-            hs = disc[(arch, int(s))]["heuristic_disc_se"]
+            present = set(g.method)
+            hs = {k: v for k, v in disc[(arch, int(s))]["heuristic_disc_se"].items() if k in present}
             estar = max(hs, key=hs.get)
             e = g[(g.method == estar) & (g.patch_source == "donor")].set_index("scenario_id").se.reindex(d.index)
             gap = paired_bootstrap_diff(d.values, a.values)
@@ -393,7 +394,8 @@ def main():
                 w("Cross-seed Jaccard of independently discovered rules (compare with the bootstrap floor above): "
                   + "; ".join(f"{a}: mean {g.jaccard.mean():.2f} over {len(g)} pairs" for a, g in cj.groupby("arch")) + "\n")
             pt = per_target_table(res, disc)
-            w("**Conditions on each target (confirm split, donor source unless noted; SE = selective edit success):**\n")
+            w("**Conditions on each target (confirm split, donor source unless noted; SE = selective edit success).** "
+              "E5_value_next_all_layers is a dev-informed heuristic added before freezing (Protocol Section 10):\n")
             w(md(pt))
             w("")
             tt = transfer_table(res, disc)

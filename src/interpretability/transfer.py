@@ -108,6 +108,8 @@ def heuristic_rules(n_layer: int) -> dict[str, Rule]:
         "E2_key_value_all_layers": make_rule([(r, l) for l in L for r in ("tgt_key", "tgt_value")], "E2_key_value_all_layers", regime="E"),
         "E3_value_upper_half": make_rule([("tgt_value", l) for l in upper], "E3_value_upper_half", regime="E"),
         "E4_write_span_all_layers": make_rule([(r, l) for l in L for r in ("tgt_write", "tgt_key", "tgt_value")], "E4_write_span_all_layers", regime="E"),
+        # added after the dev round (Transformer dev rules used the token after the value); see PROTOCOL Section 10
+        "E5_value_next_all_layers": make_rule([(r, l) for l in L for r in ("tgt_value", "post_tgt")], "E5_value_next_all_layers", regime="E", dev_informed=True),
     }
 
 

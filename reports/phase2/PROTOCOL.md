@@ -64,6 +64,7 @@ Hypotheses addressed: H1 (cross-seed reproducibility), H2 (transferability) and 
 | none / sham | no patch / patch all memory with its own values | none |
 | L / M | whole-memory donor / whole-memory matched counterfactual | none |
 | E1–E4 | architecture-only heuristics: tgt_value at all layers; tgt_key+tgt_value at all layers; tgt_value at layers with normalised depth ≥ 0.5; WRITE+key+value at all layers | none |
+| E5 | tgt_value + post_tgt at all layers (dev-informed, added before freezing; Section 10) | none |
 | A | zero-shot transfer of the source rule | none |
 | C | random cells, count-matched to the source rule (5 draws) | none |
 | D-ctrl | random roles at the source rule's layers (5 draws) | none |
@@ -159,3 +160,4 @@ Proceed to the expanded study (≥ 10 confirmation seeds per architecture, repai
   - **Change:** greedy step 1 still scores every present cell exactly and picks exactly what exact greedy would pick. Steps 2–8 consider only the 16 best remaining step-1 cells, ranked by SE, then mean d_logodds. All candidates are still scored by exact patching. The same procedure is used for source discovery, condition D and the bootstrap noise floor.
   - **Validity check:** on seed 0 of each architecture and task, full exact greedy is also run (analysis cost, not charged to any condition). The report includes its rule, SE and Jaccard similarity to the prefiltered rule.
 - **2026-12-01, before freezing, dev-round bug in a control.** The original scrambled control permuted a rule's roles across its own layers. All three BDH D4 dev rules use a single role (tgt_value at layers 2–5), so that permutation was the identity and the control equalled the source rule. It is replaced by scrambled_roles and scrambled_layers (table above), which are guaranteed to change the rule. The superseded BDH D4 dev target results are kept in results/phase2/pilot/superseded/ and are not reported.
+- **2026-12-01, before freezing, heuristic E5 added (informed by dev data).** In the Transformer D4 dev round, discovered rules used the token immediately after the target value (post_tgt), which none of E1–E4 cover. E5 = {tgt_value, post_tgt} at all layers. It is evaluated on every target in the confirm round and is eligible for source-side E* selection. Because it was chosen after seeing dev seeds, E5 is labelled dev-informed in the report. It makes the heuristic baseline stronger and therefore the test of source-knowledge advantage stricter. The dev-round result files were produced before E5 existed and do not contain it.
