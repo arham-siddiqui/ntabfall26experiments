@@ -112,7 +112,8 @@ def heuristic_rules(n_layer: int) -> dict[str, Rule]:
 
 
 def control_rules(rule: Rule, n_layer: int, n_draws: int, seed: int) -> list[Rule]:
-    """Count-matched random cells (C), layer-matched random roles (D), scrambled source rule."""
+    """Count-matched random cells (C), layer-matched random roles (D), and the source rule with
+    its roles (scrambled_roles) or its layers (scrambled_layers) randomly relabelled."""
     rng = np.random.default_rng(seed)
     pool = all_cells(n_layer)
     out = []
@@ -127,8 +128,23 @@ def control_rules(rule: Rule, n_layer: int, n_draws: int, seed: int) -> list[Rul
             free = [r for r in ROLES if (r, l) not in cells]
             cells.add((free[rng.integers(len(free))], l))
         out.append(rule.with_cells(cells, f"D_random_layer_matched#{d}", regime="control"))
-        perm = rng.permutation(len(roles))
-        out.append(rule.with_cells({(roles[perm[i]], layers[i]) for i in range(k)}, f"scrambled_source#{d}", regime="control"))
+        out.append(rule.with_cells(_relabel(rule.cells, rng, n_layer, "role"), f"scrambled_roles#{d}", regime="control"))
+        out.append(rule.with_cells(_relabel(rule.cells, rng, n_layer, "layer"), f"scrambled_layers#{d}", regime="control"))
+    return out
+
+
+def _relabel(cells, rng, n_layer: int, axis: str, tries: int = 100) -> set:
+    """Apply a uniformly random bijection to one axis of every cell (roles over ROLES, or
+    layers over range(n_layer)), keeping the other axis. Redrawn until the cell set changes
+    (impossible only if the rule covers every value of that axis for its fixed coordinates)."""
+    cells = set(cells)
+    vals = list(ROLES) if axis == "role" else list(range(n_layer))
+    out = cells
+    for _ in range(tries):
+        m = dict(zip(vals, (vals[i] for i in rng.permutation(len(vals)))))
+        out = {(m[r], l) for r, l in cells} if axis == "role" else {(r, m[l]) for r, l in cells}
+        if out != cells:
+            break
     return out
 
 

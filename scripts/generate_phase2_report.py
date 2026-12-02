@@ -68,7 +68,7 @@ def per_target_table(res, disc):
     rows = []
     order = ["none", "sham", "whole_donor", "whole_cf", "E1_value_all_layers", "E2_key_value_all_layers",
              "E3_value_upper_half", "E4_write_span_all_layers", "D_target_greedy", "A_zero_shot",
-             "C_random_cells", "D_random_layer_matched", "scrambled_source"]
+             "C_random_cells", "D_random_layer_matched", "scrambled_roles", "scrambled_layers"]
     for (arch, t), g in res[res.patch_source != "zero"].groupby(["arch", "target"]):
         for m in order:
             h = g[(g.method == m) & (g.patch_source == ("cf" if m == "whole_cf" else ("orig" if m == "sham" else "donor")))]
@@ -256,7 +256,7 @@ def plot_amortized(cost_rows, path, title):
 def plot_edit_collateral(res, path, title):
     fig, ax = plt.subplots(figsize=(5.2, 3.4))
     marks = {"A_zero_shot": "o", "D_target_greedy": "s", "E1_value_all_layers": "^", "E2_key_value_all_layers": "v",
-             "C_random_cells": "x", "scrambled_source": "+", "whole_donor": "D", "I_source_init": "P", "J_target_only": "*"}
+             "C_random_cells": "x", "scrambled_roles": "+", "scrambled_layers": "1", "whole_donor": "D", "I_source_init": "P", "J_target_only": "*"}
     for (a, m), g in res[(res.patch_source == "donor") & res.method.isin(marks)].groupby(["arch", "method"]):
         per = g.groupby(["target", "source_seed"])[["edit", "collateral"]].mean()
         ax.scatter(100 * per.collateral, 100 * per.edit, marker=marks[m], color=COLOR[a], s=26, alpha=0.8,

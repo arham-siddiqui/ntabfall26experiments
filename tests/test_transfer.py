@@ -73,11 +73,20 @@ def test_rule_alpha_and_controls(arch):
     for h in heuristic_rules(ev.L).values():
         h.validate(ev.L)
     cs = control_rules(r, ev.L, 3, seed=1)
-    assert len(cs) == 9 and all(len(c) == len(r) for c in cs)
+    assert len(cs) == 12 and all(len(c) == len(r) for c in cs)
     for c in cs:
         c.validate(ev.L)
-        if c.name.startswith(("D_", "scrambled")):
+        if c.name.startswith(("D_", "scrambled_roles")):
             assert sorted(l for _, l in c.cells) == sorted(l for _, l in r.cells)
+        if c.name.startswith("scrambled_layers"):
+            assert sorted(x for x, _ in c.cells) == sorted(x for x, _ in r.cells)
+        if c.name.startswith("scrambled"):
+            assert c.cells != r.cells
+    # a single-role rule (the dev-round failure case) must still be changed by both scrambles
+    one = make_rule([("tgt_value", l) for l in range(1, ev.L)])
+    for c in control_rules(one, ev.L, 5, seed=2):
+        if c.name.startswith("scrambled"):
+            assert c.cells != one.cells and len(c) == len(one)
 
 
 @pytest.mark.parametrize("arch", list(SMALL))

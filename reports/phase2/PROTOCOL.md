@@ -67,7 +67,8 @@ Hypotheses addressed: H1 (cross-seed reproducibility), H2 (transferability) and 
 | A | zero-shot transfer of the source rule | none |
 | C | random cells, count-matched to the source rule (5 draws) | none |
 | D-ctrl | random roles at the source rule's layers (5 draws) | none |
-| scrambled | source rule with its roles permuted across its layers (5 draws) | none |
+| scrambled_roles | source rule with its role labels changed by a random relabelling of all roles; layers kept; redrawn until the rule changes (5 draws) | none |
+| scrambled_layers | source rule moved to randomly permuted layers; roles kept; redrawn until the rule changes (5 draws) | none |
 | I | source-initialised calibration: keep the source rule unless adding the top-1..4 target-AtP cells or dropping the 1–2 lowest-AtP source cells scores strictly higher SE on the calibration subset | b calibration scenarios |
 | J | target-only calibration: AtP-rank cells on the same calibration subset, choose the best nested prefix (≤ 12 cells) by SE (ties → fewer cells) | b calibration scenarios |
 | D | full target discovery: greedy forward selection of cells maximising SE on the target's 200 disc scenarios (≤ 8 cells; stop when the gain is < 0.005). Every candidate is scored by exact patching. Step 1 scores all present cells; later steps consider only the 16 best step-1 cells (prefilter, see Section 10) | 200 scenarios, many interventions |
@@ -99,7 +100,7 @@ Every quantity is computed per target model on the confirm split (D4 primary, D8
 - **P2 (H2, transfer), for each target t and source s:**
   - SE_A(s→t), SE_D(t), transfer gap = SE_D − SE_A, and TE = SE_A / SE_D. TE is computed only when SE_D ≥ 0.20, is not clipped, and is reported with its numerator and denominator.
   - **Value of source knowledge:** SE_A − SE_E*, where E* is the heuristic with the highest SE on the *source* model's disc split. It is chosen on the source side, never on the target.
-  - Comparisons against controls C, D-ctrl and scrambled.
+  - Comparisons against controls C, D-ctrl, scrambled_roles and scrambled_layers.
 - **P3 (H3, cost):**
   - SE-versus-budget curves for I and J (mean over subsets).
   - b80, b90 and b95: the smallest budget whose mean SE ≥ 0.80 / 0.90 / 0.95 × SE_D(t). Values are "not reached" when that holds.
@@ -157,3 +158,4 @@ Proceed to the expanded study (≥ 10 confirmation seeds per architecture, repai
 - **2026-12-01, before freezing, from dev-round timing (no results inspected).** On the M-series GPU an exact cell evaluation over 200 disc scenarios takes about 1.9 s (BDH D4) and 4.85 s (BDH D8). Larger batches were not faster. At these speeds, full exact greedy with 3 bootstrap re-runs would cost about 10 h of BDH source discovery in the dev round alone.
   - **Change:** greedy step 1 still scores every present cell exactly and picks exactly what exact greedy would pick. Steps 2–8 consider only the 16 best remaining step-1 cells, ranked by SE, then mean d_logodds. All candidates are still scored by exact patching. The same procedure is used for source discovery, condition D and the bootstrap noise floor.
   - **Validity check:** on seed 0 of each architecture and task, full exact greedy is also run (analysis cost, not charged to any condition). The report includes its rule, SE and Jaccard similarity to the prefiltered rule.
+- **2026-12-01, before freezing, dev-round bug in a control.** The original scrambled control permuted a rule's roles across its own layers. All three BDH D4 dev rules use a single role (tgt_value at layers 2–5), so that permutation was the identity and the control equalled the source rule. It is replaced by scrambled_roles and scrambled_layers (table above), which are guaranteed to change the rule. The superseded BDH D4 dev target results are kept in results/phase2/pilot/superseded/ and are not reported.
