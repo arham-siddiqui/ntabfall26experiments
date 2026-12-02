@@ -1,0 +1,8 @@
+[transfer] prefilter check bdh seed0 D4: jaccard=1.00 se exact=1.000 prefilter=1.000
+[transfer] discovered bdh seed0 D4: [['tgt_value', 2], ['tgt_value', 3], ['tgt_value', 4], ['tgt_value', 5]] se=1.000 (1395s)
+[transfer] discovered bdh seed1 D4: [['tgt_value', 2], ['tgt_value', 3], ['tgt_value', 4], ['tgt_value', 5]] se=1.000 (922s)
+[transfer] discovered bdh seed2 D4: [['tgt_value', 2], ['tgt_value', 3], ['tgt_value', 4], ['tgt_value', 5]] se=1.000 (1017s)
+[transfer] bdh target seed0 D4: 41 unique conditions x 300 scenarios (108s eval)
+[transfer] bdh target seed1 D4: 42 unique conditions x 300 scenarios (111s eval)
+[transfer] bdh target seed2 D4: 42 unique conditions x 300 scenarios (111s eval)
+[transfer] wrote /Users/arhamsiddiqui/Desktop/ntabfall26experiments/.worktrees/bdh-mech-interp/results/phase2/pilot/transfer/D4/results_dev_bdh.csv.gz

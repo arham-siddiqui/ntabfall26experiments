@@ -1,0 +1,4 @@
+arch,target,task,forward_passes,forward_rows,forward_tokens,backward_passes,backward_rows,backward_tokens,interventions,intervention_rows,components_inspected,seconds,peak_mem_mb,n_scenarios,est_flops,n_conditions
+transformer,0,D4,1178,71700,1075500,0,0,0,1102,69600,0,36.861926125129685,4286.0625,300,6795095040000.0,59
+transformer,1,D4,1235,75300,1129500,0,0,0,1159,73200,0,38.25168416695669,4286.0625,300,7136271360000.0,62
+transformer,2,D4,1311,80100,1201500,0,0,0,1235,78000,0,41.92587383300997,4286.0625,300,7591173120000.0,66

@@ -1,0 +1,4 @@
+arch,target,task,forward_passes,forward_rows,forward_tokens,backward_passes,backward_rows,backward_tokens,interventions,intervention_rows,components_inspected,seconds,peak_mem_mb,n_scenarios,est_flops,n_conditions
+bdh,0,D4,836,50100,751500,0,0,0,760,48000,0,108.37972450000234,4365.25,300,29555569152000.0,41
+bdh,1,D4,855,51300,769500,0,0,0,779,49200,0,111.34036050015129,5389.25,300,30263486976000.0,42
+bdh,2,D4,855,51300,769500,0,0,0,779,49200,0,111.35962724988349,5389.25,300,30263486976000.0,42

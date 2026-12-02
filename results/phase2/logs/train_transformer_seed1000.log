@@ -1,0 +1,31 @@
+[data] built splits in 2.4s: test=2000, val=2000, heldout_length=1000, heldout_composition=1000, heldout_kv=1000, train=30000
+[model] transformer params=3,182,080 device=mps
+/Users/arhamsiddiqui/Desktop/ntabfall26experiments/.worktrees/bdh-mech-interp/src/training/trainer.py:132: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:837.)
+  rec = dict(step=step, train_loss=float(loss), val_loss=s["loss"], val_acc=s["accuracy"],
+[step 250] train_loss=1.6883 val_loss=1.8230 val_acc=0.3620 by_task={'interference': 0.402, 'overwrite': 0.318, 'recall': 0.366} t=9s
+[step 500] train_loss=1.6728 val_loss=1.6649 val_acc=0.3700 by_task={'interference': 0.423, 'overwrite': 0.314, 'recall': 0.374} t=18s
+[step 750] train_loss=1.5029 val_loss=1.5916 val_acc=0.3600 by_task={'interference': 0.389, 'overwrite': 0.314, 'recall': 0.37} t=26s
+[step 1000] train_loss=1.4705 val_loss=1.5060 val_acc=0.3790 by_task={'interference': 0.439, 'overwrite': 0.28, 'recall': 0.402} t=35s
+[step 1250] train_loss=1.4919 val_loss=1.5154 val_acc=0.3740 by_task={'interference': 0.423, 'overwrite': 0.318, 'recall': 0.38} t=43s
+[step 1500] train_loss=1.3800 val_loss=1.4386 val_acc=0.3880 by_task={'interference': 0.469, 'overwrite': 0.273, 'recall': 0.41} t=51s
+[step 1750] train_loss=1.3264 val_loss=1.4069 val_acc=0.4010 by_task={'interference': 0.51, 'overwrite': 0.341, 'recall': 0.38} t=59s
+[step 2000] train_loss=1.4182 val_loss=1.3749 val_acc=0.4400 by_task={'interference': 0.628, 'overwrite': 0.356, 'recall': 0.394} t=68s
+[step 2250] train_loss=1.3498 val_loss=1.3140 val_acc=0.4470 by_task={'interference': 0.644, 'overwrite': 0.345, 'recall': 0.406} t=76s
+[step 2500] train_loss=1.2410 val_loss=1.3118 val_acc=0.4870 by_task={'interference': 0.678, 'overwrite': 0.405, 'recall': 0.439} t=84s
+[step 2750] train_loss=1.2081 val_loss=1.2247 val_acc=0.5180 by_task={'interference': 0.665, 'overwrite': 0.409, 'recall': 0.505} t=93s
+[step 3000] train_loss=0.9484 val_loss=0.8407 val_acc=0.7010 by_task={'interference': 0.849, 'overwrite': 0.636, 'recall': 0.664} t=101s
+[step 3250] train_loss=0.4943 val_loss=0.4908 val_acc=0.8280 by_task={'interference': 0.95, 'overwrite': 0.742, 'recall': 0.815} t=109s
+[step 3500] train_loss=0.1796 val_loss=0.1859 val_acc=0.9460 by_task={'interference': 0.987, 'overwrite': 0.902, 'recall': 0.95} t=117s
+[step 3750] train_loss=0.1201 val_loss=0.1403 val_acc=0.9670 by_task={'interference': 0.992, 'overwrite': 0.939, 'recall': 0.97} t=126s
+[step 4000] train_loss=0.2030 val_loss=0.0308 val_acc=0.9870 by_task={'interference': 1.0, 'overwrite': 0.973, 'recall': 0.988} t=134s
+[step 4250] train_loss=0.0025 val_loss=0.0123 val_acc=0.9950 by_task={'interference': 1.0, 'overwrite': 0.989, 'recall': 0.996} t=142s
+[step 4500] train_loss=0.0011 val_loss=0.0279 val_acc=0.9920 by_task={'interference': 1.0, 'overwrite': 0.973, 'recall': 0.998} t=150s
+[step 4750] train_loss=0.0079 val_loss=0.0131 val_acc=0.9930 by_task={'interference': 1.0, 'overwrite': 0.985, 'recall': 0.994} t=159s
+[step 5000] train_loss=0.0002 val_loss=0.0706 val_acc=0.9830 by_task={'interference': 1.0, 'overwrite': 0.977, 'recall': 0.978} t=167s
+[step 5250] train_loss=0.0022 val_loss=0.0028 val_acc=0.9990 by_task={'interference': 1.0, 'overwrite': 1.0, 'recall': 0.998} t=175s
+[step 5500] train_loss=0.0010 val_loss=0.0052 val_acc=0.9990 by_task={'interference': 1.0, 'overwrite': 0.996, 'recall': 1.0} t=184s
+[step 5750] train_loss=0.0005 val_loss=0.0134 val_acc=0.9960 by_task={'interference': 1.0, 'overwrite': 0.989, 'recall': 0.998} t=192s
+[step 6000] train_loss=0.0049 val_loss=0.0086 val_acc=0.9970 by_task={'interference': 1.0, 'overwrite': 0.992, 'recall': 0.998} t=200s
+[early stop] val_acc >= 0.995 for 4 evals
+[done] test acc=0.9985 simple_recall=1.0000 -> /Users/arhamsiddiqui/Desktop/ntabfall26experiments/.worktrees/bdh-mech-interp/results/phase2/models/transformer/seed1000
