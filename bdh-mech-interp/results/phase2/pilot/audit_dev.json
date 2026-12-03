@@ -1,0 +1,305 @@
+{
+  "git_commit": "b9240eda9cd2bd229bb3f21e20fd42b02cf5e5c0",
+  "python": "3.13.6 (v3.13.6:4e665351082, Aug  6 2025, 11:22:35) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "torch": "2.11.0",
+  "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+  "device": "mps",
+  "config": {
+    "data": {
+      "seed": 0,
+      "gen": {
+        "n_keys": 24,
+        "n_values": 16,
+        "n_fill": 8,
+        "kv_holdout_mod": 5,
+        "overwrite_query_prob": 0.5
+      },
+      "n_train": 30000,
+      "n_val": 2000,
+      "n_test": 2000,
+      "n_heldout": 1000,
+      "train_mixture": [
+        {
+          "task": "recall",
+          "weight": 0.5,
+          "n_pairs": [
+            2,
+            4,
+            8,
+            16
+          ]
+        },
+        {
+          "task": "overwrite",
+          "weight": 0.25,
+          "n_pairs": [
+            2,
+            4,
+            8
+          ],
+          "n_overwrites": [
+            1,
+            2
+          ]
+        },
+        {
+          "task": "interference",
+          "weight": 0.25,
+          "n_pairs": [
+            2,
+            4,
+            8
+          ],
+          "n_distractors": [
+            2,
+            4,
+            8
+          ]
+        }
+      ],
+      "heldout": {
+        "heldout_length": [
+          {
+            "task": "interference",
+            "n_pairs": [
+              4,
+              8
+            ],
+            "n_distractors": [
+              16,
+              24
+            ]
+          }
+        ],
+        "heldout_composition": [
+          {
+            "task": "overwrite_interference",
+            "n_pairs": [
+              4,
+              8
+            ],
+            "n_overwrites": [
+              1,
+              2
+            ],
+            "n_distractors": [
+              2,
+              4,
+              8
+            ]
+          }
+        ],
+        "heldout_kv": [
+          {
+            "task": "recall",
+            "n_pairs": [
+              2,
+              4,
+              8,
+              16
+            ]
+          }
+        ]
+      },
+      "n_cf_train": 1000,
+      "n_cf_val": 300,
+      "n_cf_test": 300,
+      "cf_n_pairs": [
+        4
+      ],
+      "cf_n_distractors": [
+        0
+      ]
+    },
+    "run_dir": "results/phase2/pilot",
+    "models_root": {
+      "dev": "results/pilot",
+      "confirm": "results/phase2/models"
+    },
+    "archs": [
+      "bdh",
+      "transformer"
+    ],
+    "dev_seeds": [
+      0,
+      1,
+      2
+    ],
+    "confirm_seeds": [
+      1000,
+      1001
+    ],
+    "round": "dev",
+    "device": "auto",
+    "spc": 16,
+    "eligibility": {
+      "min_test_acc": 0.95
+    },
+    "tasks": [
+      {
+        "name": "D4",
+        "n_pairs": 4
+      },
+      {
+        "name": "D8",
+        "n_pairs": 8
+      }
+    ],
+    "split_sizes": {
+      "confirm": 300,
+      "calib": 500,
+      "disc": 200,
+      "dev": 200
+    },
+    "greedy": {
+      "max_cells": 8,
+      "min_gain": 0.005
+    },
+    "atp_prefix": {
+      "kmax": 12
+    },
+    "bootstrap": {
+      "n": 3
+    },
+    "bootstrap_seed": 0,
+    "calib_budgets": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      100,
+      500
+    ],
+    "calib_reps": 5,
+    "calib_seed": 0,
+    "control_draws": 5,
+    "signatures": {
+      "n_scenarios": 200
+    },
+    "replicate": {
+      "scenarios_per_batch": 16,
+      "families": [
+        "kv_pos"
+      ],
+      "layers": "multi_only",
+      "parts_multi": [
+        "controls"
+      ],
+      "n_cf_val": 16,
+      "n_cf_test": 300
+    },
+    "stages": [
+      "audit",
+      "replicate",
+      "signatures",
+      "transfer"
+    ]
+  },
+  "models": [
+    {
+      "arch": "bdh",
+      "seed": 0,
+      "dir": "/Users/arhamsiddiqui/Desktop/ntabfall26experiments/.worktrees/bdh-mech-interp/results/pilot/bdh/seed0",
+      "params": 3159040,
+      "recomputed_test_acc": 0.995,
+      "recorded_test_acc": 0.995,
+      "eligible": true,
+      "reload_max_abs_diff": 0.0,
+      "sham_max_abs_d_logodds": 3.814697265625e-06,
+      "whole_cf_vs_ones_max_abs": 0.0,
+      "whole_cf_vs_cf_run_max_abs_logit": 4.76837158203125e-06,
+      "future_token_max_abs_logit": 4.76837158203125e-06,
+      "train_commit": "c3965f7c0fb85ec54c4e3776a5f0d610b403b708",
+      "train_seed": 0,
+      "passed": true
+    },
+    {
+      "arch": "bdh",
+      "seed": 1,
+      "dir": "/Users/arhamsiddiqui/Desktop/ntabfall26experiments/.worktrees/bdh-mech-interp/results/pilot/bdh/seed1",
+      "params": 3159040,
+      "recomputed_test_acc": 0.998,
+      "recorded_test_acc": 0.998,
+      "eligible": true,
+      "reload_max_abs_diff": 0.0,
+      "sham_max_abs_d_logodds": 3.814697265625e-06,
+      "whole_cf_vs_ones_max_abs": 0.0,
+      "whole_cf_vs_cf_run_max_abs_logit": 6.67572021484375e-06,
+      "future_token_max_abs_logit": 6.67572021484375e-06,
+      "train_commit": "b33288a474a35104fc45faf4f32bd99cfe6e113a",
+      "train_seed": 1,
+      "passed": true
+    },
+    {
+      "arch": "bdh",
+      "seed": 2,
+      "dir": "/Users/arhamsiddiqui/Desktop/ntabfall26experiments/.worktrees/bdh-mech-interp/results/pilot/bdh/seed2",
+      "params": 3159040,
+      "recomputed_test_acc": 0.9985,
+      "recorded_test_acc": 0.9985,
+      "eligible": true,
+      "reload_max_abs_diff": 0.0,
+      "sham_max_abs_d_logodds": 3.814697265625e-06,
+      "whole_cf_vs_ones_max_abs": 0.0,
+      "whole_cf_vs_cf_run_max_abs_logit": 3.814697265625e-06,
+      "future_token_max_abs_logit": 5.7220458984375e-06,
+      "train_commit": "b33288a474a35104fc45faf4f32bd99cfe6e113a",
+      "train_seed": 2,
+      "passed": true
+    },
+    {
+      "arch": "transformer",
+      "seed": 0,
+      "dir": "/Users/arhamsiddiqui/Desktop/ntabfall26experiments/.worktrees/bdh-mech-interp/results/pilot/transformer/seed0",
+      "params": 3182080,
+      "recomputed_test_acc": 0.9975,
+      "recorded_test_acc": 0.9975,
+      "eligible": true,
+      "reload_max_abs_diff": 0.0,
+      "sham_max_abs_d_logodds": 3.814697265625e-06,
+      "whole_cf_vs_ones_max_abs": 0.0,
+      "whole_cf_vs_cf_run_max_abs_logit": 5.245208740234375e-06,
+      "future_token_max_abs_logit": 5.7220458984375e-06,
+      "train_commit": "c3965f7c0fb85ec54c4e3776a5f0d610b403b708",
+      "train_seed": 0,
+      "passed": true
+    },
+    {
+      "arch": "transformer",
+      "seed": 1,
+      "dir": "/Users/arhamsiddiqui/Desktop/ntabfall26experiments/.worktrees/bdh-mech-interp/results/pilot/transformer/seed1",
+      "params": 3182080,
+      "recomputed_test_acc": 0.9995,
+      "recorded_test_acc": 0.9995,
+      "eligible": true,
+      "reload_max_abs_diff": 0.0,
+      "sham_max_abs_d_logodds": 3.814697265625e-06,
+      "whole_cf_vs_ones_max_abs": 0.0,
+      "whole_cf_vs_cf_run_max_abs_logit": 3.814697265625e-06,
+      "future_token_max_abs_logit": 4.291534423828125e-06,
+      "train_commit": "b33288a474a35104fc45faf4f32bd99cfe6e113a",
+      "train_seed": 1,
+      "passed": true
+    },
+    {
+      "arch": "transformer",
+      "seed": 2,
+      "dir": "/Users/arhamsiddiqui/Desktop/ntabfall26experiments/.worktrees/bdh-mech-interp/results/pilot/transformer/seed2",
+      "params": 3182080,
+      "recomputed_test_acc": 1.0,
+      "recorded_test_acc": 1.0,
+      "eligible": true,
+      "reload_max_abs_diff": 0.0,
+      "sham_max_abs_d_logodds": 1.9073486328125e-06,
+      "whole_cf_vs_ones_max_abs": 0.0,
+      "whole_cf_vs_cf_run_max_abs_logit": 4.76837158203125e-06,
+      "future_token_max_abs_logit": 5.245208740234375e-06,
+      "train_commit": "b33288a474a35104fc45faf4f32bd99cfe6e113a",
+      "train_seed": 2,
+      "passed": true
+    }
+  ],
+  "split_hash_D4": "5a36ad539965b9fde894f9e5bc5fc1a3503abf366e58def91d8c2c699f05d53c",
+  "split_hash_D8": "1f5b455b56547aebfe97340ea6b53d96d031c250d4d08849813e9081d7361703"
+}

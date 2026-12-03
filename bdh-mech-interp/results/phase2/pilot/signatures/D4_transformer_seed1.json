@@ -1,0 +1,260 @@
+{
+  "n_layer": 4,
+  "arch": "transformer",
+  "whole_d_logodds": 30.016000747680664,
+  "cells": {
+    "bos|0": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "tgt_write|0": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "tgt_key|0": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "tgt_value|0": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 0.009769655973500461
+    },
+    "post_tgt|0": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "post_other|0": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "other_write|0": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "other_key|0": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "other_value|0": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "bos|1": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "tgt_write|1": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.653802826637816e-09
+    },
+    "tgt_key|1": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "tgt_value|1": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 1.4891152502756199e-05
+    },
+    "post_tgt|1": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 0.07646399615836001
+    },
+    "post_other|1": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 1.8953070153739788e-05
+    },
+    "other_write|1": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "other_key|1": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": -3.082046118457799e-05
+    },
+    "other_value|1": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 1.6993360249368405e-06
+    },
+    "bos|2": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "tgt_write|2": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "tgt_key|2": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "tgt_value|2": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 2.2132514231914224e-06
+    },
+    "post_tgt|2": {
+      "edit": 0.004999999888241291,
+      "se": 0.004999999888241291,
+      "norm_effect": 0.17017559349989125
+    },
+    "post_other|2": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": -2.2656278449148702e-05
+    },
+    "other_write|2": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "other_key|2": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": -3.831409230353792e-06
+    },
+    "other_value|2": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 1.0611913831287061e-07
+    },
+    "bos|3": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "tgt_write|3": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 2.8594979260786353e-09
+    },
+    "tgt_key|3": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.653802826637816e-09
+    },
+    "tgt_value|3": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 1.296686925839647e-05
+    },
+    "post_tgt|3": {
+      "edit": 0.7049999833106995,
+      "se": 0.7049999833106995,
+      "norm_effect": 0.6089406710758428
+    },
+    "post_other|3": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": -3.972207733176041e-05
+    },
+    "other_write|3": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "other_key|3": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 5.675149836642847e-06
+    },
+    "other_value|3": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 2.5303379196100563e-05
+    }
+  },
+  "roles": {
+    "bos": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "tgt_write": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.0183587641576788e-09
+    },
+    "tgt_key": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.653802826637816e-09
+    },
+    "tgt_value": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 0.009805199134156771
+    },
+    "post_tgt": {
+      "edit": 1.0,
+      "se": 1.0,
+      "norm_effect": 0.989045581602474
+    },
+    "post_other": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": -4.3348715483448705e-05
+    },
+    "other_write": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 3.3360806770370867e-09
+    },
+    "other_key": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": -2.79330036828217e-05
+    },
+    "other_value": {
+      "edit": 0.0,
+      "se": 0.0,
+      "norm_effect": 2.7200972940953468e-05
+    }
+  },
+  "state": [
+    0.0,
+    0.0,
+    0.004999999888241291,
+    0.699999988079071
+  ],
+  "write_resid": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "read": [
+    0.0,
+    0.0,
+    0.004999999888241291,
+    0.7049999833106995
+  ],
+  "read_ablation": [
+    0.30000001192092896,
+    0.0,
+    0.0,
+    0.20999999344348907
+  ],
+  "seed": 1,
+  "task": "D4"
+}

@@ -1,0 +1,28 @@
+# CPU smoke test of the full Phase-2 pipeline on tiny freshly trained models (results are meaningless).
+defaults: [transfer_pilot.yaml]
+run_dir: results/phase2/smoke
+models_root: {dev: results/phase2/smoke/models, confirm: results/phase2/smoke/models}
+dev_seeds: [0, 1]
+confirm_seeds: [7]
+device: cpu
+allow_unfrozen: true
+eligibility: {min_test_acc: 0.0}
+data_overrides: {n_train: 400, n_val: 100, n_test: 100, n_heldout: 50, n_cf_train: 32, n_cf_val: 16, n_cf_test: 16}
+data: {n_train: 400, n_val: 100, n_test: 100, n_heldout: 50, n_cf_train: 32, n_cf_val: 16, n_cf_test: 16}
+train:
+  configs: {bdh: configs/bdh.yaml, transformer: configs/transformer.yaml}
+  overrides: {device: cpu, steps: 40, batch_size: 16, eval_every: 20, warmup: 5, n_val_eval: 100, resume: false}
+  model_overrides:
+    bdh: {n_layer: 2, n_embd: 32, n_head: 2, mlp_internal_dim_multiplier: 8}
+    transformer: {n_layer: 2, d_model: 32, n_head: 2, d_ff: 64}
+tasks: [{name: D4, n_pairs: 4}]
+split_sizes: {confirm: 16, calib: 24, disc: 16, dev: 8}
+greedy: {max_cells: 2, min_gain: 0.0, prefilter_k: 4, validate_exact_seeds: [0]}
+atp_prefix: {kmax: 3}
+bootstrap: {n: 1}
+calib_budgets: [1, 5]
+calib_reps: 2
+control_draws: 1
+signatures: {n_scenarios: 8}
+replicate: {scenarios_per_batch: 8, families: [kv_pos], layers: multi_only, parts_multi: [controls], n_cf_val: 8, n_cf_test: 16}
+stages: [train, audit, replicate, signatures, transfer]

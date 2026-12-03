@@ -1,0 +1,42 @@
+[audit] bdh seed0: passed=True eligible=True (whole-cf vs cf 4.77e-06, future 4.77e-06)
+[audit] bdh seed1: passed=True eligible=True (whole-cf vs cf 6.68e-06, future 6.68e-06)
+[audit] bdh seed2: passed=True eligible=True (whole-cf vs cf 3.81e-06, future 5.72e-06)
+[audit] bdh seed1000: passed=True eligible=True (whole-cf vs cf 3.81e-06, future 4.77e-06)
+[audit] bdh seed1001: passed=True eligible=True (whole-cf vs cf 4.77e-06, future 5.72e-06)
+[audit] transformer seed0: passed=True eligible=True (whole-cf vs cf 5.25e-06, future 5.72e-06)
+[audit] transformer seed1: passed=True eligible=True (whole-cf vs cf 3.81e-06, future 4.29e-06)
+[audit] transformer seed2: passed=True eligible=True (whole-cf vs cf 4.77e-06, future 5.25e-06)
+[audit] transformer seed1000: passed=True eligible=True (whole-cf vs cf 5.72e-06, future 8.58e-06)
+[audit] transformer seed1001: passed=True eligible=True (whole-cf vs cf 6.20e-06, future 6.68e-06)
+[interv] bdh seed1000 kv_pos_all_layers L-1 C=90 parts=controls done in 165.6s
+[interv] bdh seed1001 kv_pos_all_layers L-1 C=90 parts=controls done in 178.2s
+[interv] transformer seed1000 kv_pos_all_layers L-1 C=60 parts=controls done in 4.4s
+[interv] transformer seed1001 kv_pos_all_layers L-1 C=60 parts=controls done in 4.0s
+[signature] D4 bdh seed1000
+[signature] D4 bdh seed1001
+[signature] D4 transformer seed1000
+[signature] D4 transformer seed1001
+[signature] D8 bdh seed1000
+[signature] D8 bdh seed1001
+[signature] D8 transformer seed1000
+[signature] D8 transformer seed1001
+[transfer] added heuristics ['E5_value_next_all_layers'] to cached discovery bdh seed0 D4
+[transfer] added heuristics ['E5_value_next_all_layers'] to cached discovery bdh seed1 D4
+[transfer] added heuristics ['E5_value_next_all_layers'] to cached discovery bdh seed2 D4
+[transfer] discovered bdh seed1000 D4: [['tgt_value', 2], ['tgt_value', 3], ['tgt_value', 4], ['tgt_value', 5]] se=0.995 (926s)
+[transfer] discovered bdh seed1001 D4: [['tgt_value', 2], ['tgt_value', 3], ['tgt_value', 4], ['tgt_value', 5]] se=1.000 (2008s)
+[transfer] bdh target seed1000 D4: 71 unique conditions x 300 scenarios (195s eval)
+[transfer] bdh target seed1001 D4: 72 unique conditions x 300 scenarios (194s eval)
+[transfer] wrote /Users/arhamsiddiqui/Desktop/ntabfall26experiments/.worktrees/bdh-mech-interp/results/phase2/pilot/transfer/D4/results_confirm_bdh.csv.gz
+[transfer] added heuristics ['E5_value_next_all_layers'] to cached discovery transformer seed0 D4
+[transfer] added heuristics ['E5_value_next_all_layers'] to cached discovery transformer seed1 D4
+[transfer] added heuristics ['E5_value_next_all_layers'] to cached discovery transformer seed2 D4
+[transfer] discovered transformer seed1000 D4: [['post_tgt', 1], ['post_tgt', 2], ['post_tgt', 3]] se=1.000 (152s)
+[transfer] discovered transformer seed1001 D4: [['tgt_value', 0], ['tgt_value', 1], ['tgt_value', 2], ['post_other', 2], ['tgt_key', 3], ['tgt_value', 3], ['post_tgt', 3]] se=0.970 (222s)
+[transfer] transformer target seed1000 D4: 83 unique conditions x 300 scenarios (50s eval)
+[transfer] transformer target seed1001 D4: 96 unique conditions x 300 scenarios (60s eval)
+[transfer] wrote /Users/arhamsiddiqui/Desktop/ntabfall26experiments/.worktrees/bdh-mech-interp/results/phase2/pilot/transfer/D4/results_confirm_transformer.csv.gz
+[transfer] added heuristics ['E5_value_next_all_layers'] to cached discovery bdh seed0 D8
+[transfer] added heuristics ['E5_value_next_all_layers'] to cached discovery bdh seed1 D8
+[transfer] added heuristics ['E5_value_next_all_layers'] to cached discovery bdh seed2 D8
+[transfer] discovered bdh seed1000 D8: [['tgt_value', 2], ['tgt_value', 3], ['tgt_value', 4], ['tgt_value', 5]] se=1.000 (2340s)

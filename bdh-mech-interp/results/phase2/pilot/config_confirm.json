@@ -1,0 +1,199 @@
+{
+  "config": {
+    "data": {
+      "seed": 0,
+      "gen": {
+        "n_keys": 24,
+        "n_values": 16,
+        "n_fill": 8,
+        "kv_holdout_mod": 5,
+        "overwrite_query_prob": 0.5
+      },
+      "n_train": 30000,
+      "n_val": 2000,
+      "n_test": 2000,
+      "n_heldout": 1000,
+      "train_mixture": [
+        {
+          "task": "recall",
+          "weight": 0.5,
+          "n_pairs": [
+            2,
+            4,
+            8,
+            16
+          ]
+        },
+        {
+          "task": "overwrite",
+          "weight": 0.25,
+          "n_pairs": [
+            2,
+            4,
+            8
+          ],
+          "n_overwrites": [
+            1,
+            2
+          ]
+        },
+        {
+          "task": "interference",
+          "weight": 0.25,
+          "n_pairs": [
+            2,
+            4,
+            8
+          ],
+          "n_distractors": [
+            2,
+            4,
+            8
+          ]
+        }
+      ],
+      "heldout": {
+        "heldout_length": [
+          {
+            "task": "interference",
+            "n_pairs": [
+              4,
+              8
+            ],
+            "n_distractors": [
+              16,
+              24
+            ]
+          }
+        ],
+        "heldout_composition": [
+          {
+            "task": "overwrite_interference",
+            "n_pairs": [
+              4,
+              8
+            ],
+            "n_overwrites": [
+              1,
+              2
+            ],
+            "n_distractors": [
+              2,
+              4,
+              8
+            ]
+          }
+        ],
+        "heldout_kv": [
+          {
+            "task": "recall",
+            "n_pairs": [
+              2,
+              4,
+              8,
+              16
+            ]
+          }
+        ]
+      },
+      "n_cf_train": 1000,
+      "n_cf_val": 300,
+      "n_cf_test": 300,
+      "cf_n_pairs": [
+        4
+      ],
+      "cf_n_distractors": [
+        0
+      ]
+    },
+    "run_dir": "results/phase2/pilot",
+    "models_root": {
+      "dev": "results/pilot",
+      "confirm": "results/phase2/models"
+    },
+    "archs": [
+      "bdh",
+      "transformer"
+    ],
+    "dev_seeds": [
+      0,
+      1,
+      2
+    ],
+    "confirm_seeds": [
+      1000,
+      1001
+    ],
+    "round": "confirm",
+    "device": "auto",
+    "spc": 16,
+    "eligibility": {
+      "min_test_acc": 0.95
+    },
+    "tasks": [
+      {
+        "name": "D4",
+        "n_pairs": 4
+      },
+      {
+        "name": "D8",
+        "n_pairs": 8
+      }
+    ],
+    "split_sizes": {
+      "confirm": 300,
+      "calib": 500,
+      "disc": 200,
+      "dev": 200
+    },
+    "greedy": {
+      "max_cells": 8,
+      "min_gain": 0.005,
+      "prefilter_k": 16,
+      "validate_exact_seeds": [
+        0
+      ]
+    },
+    "atp_prefix": {
+      "kmax": 12
+    },
+    "bootstrap": {
+      "n": 3
+    },
+    "bootstrap_seed": 0,
+    "calib_budgets": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      100,
+      500
+    ],
+    "calib_reps": 5,
+    "calib_seed": 0,
+    "control_draws": 5,
+    "signatures": {
+      "n_scenarios": 200
+    },
+    "replicate": {
+      "scenarios_per_batch": 16,
+      "families": [
+        "kv_pos"
+      ],
+      "layers": "multi_only",
+      "parts_multi": [
+        "controls"
+      ],
+      "n_cf_val": 16,
+      "n_cf_test": 300
+    },
+    "stages": [
+      "audit",
+      "replicate",
+      "signatures",
+      "transfer"
+    ]
+  },
+  "git_commit": "45a118a4e9b69cf6064cfe460509ed878fd2b8ec"
+}
